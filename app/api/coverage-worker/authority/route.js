@@ -32,7 +32,9 @@ export async function GET(req) {
   ].filter(Boolean);
 
   const fp = fingerprintSnapshot(snapshot);
-  const cardano = await recordCheckIfNeeded(snapshot).catch(() => null);
+  // Written right away (not batched): the proof links to this record, so a
+  // broker clicking through should find it. Costs one small network fee.
+  const cardano = await recordCheckIfNeeded(snapshot, { env: { ...process.env, CARDANO_BATCH: "0" }, timeoutMs: 20000 }).catch(() => null);
   return Response.json({
     dot,
     found: true,
