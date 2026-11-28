@@ -1,5 +1,6 @@
 import { getServiceClient } from "../../../lib/supabase";
 import { getCarrierIdFromRequest } from "../../../lib/carrier-auth";
+import { documentStatus, fingerprintBytes, queueDocumentFingerprint } from "../../../lib/documentFingerprint";
 
 // Private, per-carrier document storage. A driver uploads a file once and
 // gets a reliable, timestamped record of it - fast, no wallet, no minting.
@@ -12,7 +13,7 @@ export async function GET(req) {
   const supabase = getServiceClient();
   const { data, error } = await supabase
     .from("driver_documents")
-    .select("id, document_type, file_url, original_filename, notes, submitted_at")
+    .select("*")
     .eq("carrier_id", carrierId)
     .order("submitted_at", { ascending: false });
 
@@ -34,7 +35,8 @@ export async function GET(req) {
     }
   }
 
-  const documents = (data || []).map((d) => ({ ...d, sends: sendsByDocument[d.id] || [] }));
+  const chain = await Promise.all((data || []).map((d) => (d.sha256 ? documentStatus(d.sha256).catch(() => null) : null)));
+  const documents = (data || []).map((d, i) => ({ ...d, chain: chain[i], sends: sendsByDocument[d.id] || [] }));
   return Response.json({ documents });
 }
 
@@ -53,6 +55,7 @@ export async function POST(req) {
 
   const supabase = getServiceClient();
   const filePath = `${carrierId}/${Date.now()}-${file.name}`;
+  const sha256 = fingerprintBytes(Buffer.from(await file.arrayBuffer()));
 
   const { error: uploadError } = await supabase.storage
     .from("driver-documents")
@@ -78,5 +81,13 @@ export async function POST(req) {
     .single();
 
   if (error) return Response.json({ error: error.message }, { status: 500 });
+
+  // Fingerprint: saved with the document (needs the sha256 column, see
+  // supabase-migration-document-fingerprints.sql) and queued for Cardano.
+  const { error: shaError } = await supabase.from("driver_documents").update({ sha256 }).eq("id", data.id);
+  if (!shaError) {
+    data.sha256 = sha256;
+    await queueDocumentFingerprint(sha256);
+  }
   return Response.json({ document: data }, { status: 201 });
 }

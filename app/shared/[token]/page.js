@@ -1,3 +1,4 @@
+import { documentStatus } from "../../../lib/documentFingerprint";
 import { getServiceClient } from "../../../lib/supabase";
 
 // Private, single-recipient view of a carrier's verification status and
@@ -50,12 +51,14 @@ async function getDocuments(carrierId, documentIds) {
   const supabase = getServiceClient();
   let query = supabase
     .from("driver_documents")
-    .select("id, document_type, file_url, original_filename, notes, submitted_at")
+    .select("*")
     .eq("carrier_id", carrierId)
     .order("submitted_at", { ascending: false });
   if (documentIds) query = query.in("id", documentIds);
   const { data } = await query;
-  return data || [];
+  const docs = data || [];
+  const chain = await Promise.all(docs.map((d) => (d.sha256 ? documentStatus(d.sha256).catch(() => null) : null)));
+  return docs.map((d, i) => ({ ...d, chain: chain[i] }));
 }
 
 function NoticeCard({ children }) {
@@ -129,6 +132,11 @@ export default async function SharedDocuments({ params }) {
             </span>
           </div>
           {d.notes && <p style={{ color: "#4b5568", fontSize: 13, margin: "4px 0 0" }}>{d.notes}</p>}
+          {d.chain?.status === "recorded" && (
+            <p style={{ color: "#166534", fontSize: 12, margin: "6px 0 0" }}>
+              ✓ Fingerprint recorded on Cardano on {d.chain.on}. Check this file is unchanged at nightlaneloads.com/verify/document
+            </p>
+          )}
           <p style={{ color: "#1d4ed8", fontSize: 12, margin: "6px 0 0", fontWeight: 700 }}>
             View / download &rarr;
           </p>
