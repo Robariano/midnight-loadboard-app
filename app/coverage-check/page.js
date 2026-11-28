@@ -91,10 +91,12 @@ export default async function CoverageCheckPage({ searchParams }) {
     <div style={{ maxWidth: 720 }}>
       <h1 style={{ color: "#14181f", marginBottom: 8 }}>Private Coverage Check</h1>
       <p style={p}>
-        Carriers can prove their insurance meets your minimum <b>without sending you their certificate of insurance</b>.
-        Nightlane confirms the coverage with the carrier&apos;s insurance agent once. After that, the carrier answers
-        your request with a zero-knowledge proof on the Midnight blockchain. You see whether they meet your numbers,
-        and nothing else: no policy, insurer or exact limits that could be stolen or misused.
+        Confirm a carrier&apos;s insurance, van and driver <b>privately, in seconds</b>, before you book. Nightlane
+        confirms the coverage with the carrier&apos;s insurance agent once. After that, the carrier answers your request
+        with a zero-knowledge proof on the Midnight blockchain. You see whether they meet your numbers, and that FMCSA
+        shows them allowed to operate, and nothing else: no policy, insurer or exact limits passed around in emails where
+        they could be stolen or misused. When you need the COI for your files, you can{" "}
+        <a href="/verify/document">check it&apos;s real and unchanged</a>.
       </p>
 
       {demo && (
@@ -208,9 +210,9 @@ export default async function CoverageCheckPage({ searchParams }) {
         <li>You type the same request name in the Check box and see the answer.</li>
       </ol>
       <p style={{ ...p, fontSize: 14 }}>
-        Why it&apos;s safer than a COI: cargo thieves use stolen certificates to pose as real carriers. A coverage proof
-        is tied to the carrier&apos;s own key, so a copy is useless to anyone else, and Nightlane can revoke it if a
-        policy is cancelled.
+        Why it helps: cargo thieves use stolen or edited certificates to pose as real carriers. A coverage proof is
+        tied to the carrier&apos;s own key, so a copy is useless to anyone else, and Nightlane can revoke it if a policy
+        is cancelled. Fewer COIs in inboxes means fewer to steal, and the ones you do get can be checked.
       </p>
       <p style={{ fontSize: 12, color: "#6b7280", marginTop: 16, wordBreak: "break-all" }}>
         Insurance proofs: contract {stats?.config?.contractAddressV2 || stats?.config?.contractAddress || "(unavailable)"} on Midnight {stats?.config?.network || "preview"}.
