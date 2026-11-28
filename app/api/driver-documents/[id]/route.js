@@ -1,7 +1,7 @@
 import { getServiceClient } from "../../../../lib/supabase";
 import { getCarrierIdFromRequest } from "../../../../lib/carrier-auth";
 
-const DOCUMENT_TYPES = ["Bill of Lading", "Rate Confirmation", "Lumper Receipt", "Invoice", "Proof of Delivery", "Inspection Report", "Insurance Certificate", "W-9", "MC Authority Letter", "Notice of Assignment (Factoring)", "Medical Card", "Other"];
+const DOCUMENT_TYPES = ["Bill of Lading", "Rate Confirmation", "Lumper Receipt", "Invoice", "Proof of Delivery", "Inspection Report", "Insurance Certificate", "W-9", "MC Authority Letter", "Notice of Assignment (Factoring)", "Medical Card", "Carrier Profile", "Other"];
 
 async function ownDocument(supabase, carrierId, id) {
   const { data } = await supabase.from("driver_documents").select("id, carrier_id, file_url").eq("id", id).maybeSingle();
