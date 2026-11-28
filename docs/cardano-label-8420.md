@@ -99,3 +99,15 @@ SHA-256: `ddc937972ed5826e4e9208ce2deed49ffbff06574af788be4f66b46d3996d25d`
 `facts.v` is the layout version. Any change to the fields or rules above gets a new version; records under older versions stay verifiable with that version's rules.
 
 A record shows what FMCSA's public data said on that date. It is not a guarantee of a carrier's current status.
+
+## Document fingerprints (kind "document")
+
+Since 28 Nov 2026, batches can also hold fingerprints of files carriers save in Nightlane's My Documents:
+
+```json
+{ "kind": "document", "on": "2026-11-28", "sha256": "<64 hex characters>" }
+```
+
+`sha256` is the SHA-256 of the file's exact bytes and `on` is the UTC date it was saved. Nothing else is published: no file, name, DOT or document type. Anyone holding the file can recompute its SHA-256 and find it in a Nightlane label-8420 transaction to show the file existed on that date and has not changed. Public checker (the file is hashed in the browser and never uploaded): https://www.nightlaneloads.com/verify/document
+
+Carrier-check readers should skip entries whose `kind` is not `"carrier-check"`.

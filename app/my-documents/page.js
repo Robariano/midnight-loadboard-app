@@ -239,6 +239,17 @@ export default function MyDocuments() {
           <p style={{ fontSize: 12, color: "#8a92a0", margin: "0 0 6px" }}>
             Saved {new Date(d.submitted_at).toLocaleString()}
           </p>
+          {d.chain?.status === "recorded" && (
+            <p style={{ fontSize: 12, color: "#166534", margin: "0 0 6px" }}>
+              ✓ Fingerprint on Cardano since {d.chain.on}: anyone with this file can check it&apos;s unchanged.{" "}
+              <a href={d.chain.url} target="_blank" rel="noopener noreferrer" style={{ color: "#166534" }}>View record</a>
+            </p>
+          )}
+          {d.chain?.status === "waiting" && (
+            <p style={{ fontSize: 12, color: "#8a6d1d", margin: "0 0 6px" }}>
+              Fingerprint going on Cardano in the next batch (usually within an hour).
+            </p>
+          )}
           {d.notes && <p style={{ fontSize: 13, color: "#4b5568", margin: "0 0 6px" }}>{d.notes}</p>}
           <div style={{ display: "flex", gap: 14, alignItems: "center", marginBottom: (d.sends && d.sends.length) ? 8 : 0 }}>
             <a href={d.file_url} target="_blank" rel="noopener noreferrer" style={{
