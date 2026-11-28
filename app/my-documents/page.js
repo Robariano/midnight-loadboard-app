@@ -33,6 +33,24 @@ export default function MyDocuments() {
   const [shareStatus, setShareStatus] = useState(null);
   const [shareError, setShareError] = useState(null);
 
+  async function changeType(id, documentType) {
+    const res = await fetch(`/api/driver-documents/${id}`, {
+      method: "PATCH", headers: { "Content-Type": "application/json" }, credentials: "include",
+      body: JSON.stringify({ document_type: documentType }),
+    });
+    const body = await res.json().catch(() => ({}));
+    if (!res.ok) setError(body.error || "Couldn't change the type.");
+    loadDocuments();
+  }
+
+  async function deleteDocument(id, label) {
+    if (!window.confirm(`Delete "${label}"? The file is removed from Nightlane. This can't be undone.`)) return;
+    const res = await fetch(`/api/driver-documents/${id}`, { method: "DELETE", credentials: "include" });
+    const body = await res.json().catch(() => ({}));
+    if (!res.ok) setError(body.error || "Couldn't delete the document.");
+    loadDocuments();
+  }
+
   function loadShares() {
     fetch("/api/document-shares")
       .then((r) => r.json())
@@ -263,6 +281,16 @@ export default function MyDocuments() {
             }}>
               Send
             </button>
+            <select value={d.document_type} onChange={(e) => changeType(d.id, e.target.value)} title="Change type"
+              style={{ border: "1px solid #e2e5ea", borderRadius: 6, padding: "3px 6px", fontSize: 12, color: "#4b5568", background: "#fff" }}>
+              {DOCUMENT_TYPES.map((t) => <option key={t} value={t}>{t}</option>)}
+            </select>
+            <button onClick={() => deleteDocument(d.id, d.notes || d.document_type)} style={{
+              background: "none", border: "1px solid #f3c7c7", borderRadius: 6,
+              padding: "3px 10px", fontSize: 12, color: "#991b1b", cursor: "pointer",
+            }}>
+              Delete
+            </button>
           </div>
 
           {d.sends && d.sends.length > 0 && (
@@ -400,7 +428,9 @@ export default function MyDocuments() {
       })}
 
       <DispatchNudge
-        title="Your W-9, insurance and authority letter are already here"
+        title={["W-9", "Insurance Certificate", "MC Authority Letter"].every((t) => (documents || []).some((d) => d.document_type === t))
+          ? "Your W-9, insurance and authority letter are already here"
+          : "Keep your W-9, insurance and authority letter here"}
         body="That's everything a dispatcher needs to start booking. Steady Wake Dispatch finds the loads, negotiates the rates and handles broker setup."
       />
     </div>
