@@ -125,7 +125,7 @@ export async function GET(req) {
   }
 
   // Once a day, also check the Cardano records system and email Rob only if
-  // something needs attention (low wallet, Blockfrost or Dandelion down).
+  // something needs attention (low wallet, Dandelion or the Demeter backup down).
   let cardano = null;
   try {
     cardano = await Promise.race([cardanoHealth(), new Promise((r) => setTimeout(() => r(null), 10_000))]);

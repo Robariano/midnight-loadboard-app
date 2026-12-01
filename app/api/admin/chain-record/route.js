@@ -10,10 +10,12 @@ export const dynamic = "force-dynamic";
 // Admin-only, for testing the Cardano records before anything is public.
 // GET  ?dot=123  -> the fingerprint Nightlane would record (no blockchain call)
 // GET  ?compare=1&dot=123 -> read that carrier's records and the counts from
-//                   both Blockfrost and the Dandelion backup, side by side,
-//                   plus a read-only check of the Dandelion write backup
+//                   the main connection (Dandelion) and the backup (Demeter,
+//                   then Blockfrost while it lasts), side by side, plus a
+//                   read-only check of the Dandelion write path
+// GET  ?health=1  -> the daily Cardano health check
 // POST {dot}     -> checks the carrier now and records the fingerprint on
-//                   Cardano (only when CARDANO_* and BLOCKFROST_* are set)
+//                   Cardano (only when Cardano recording is set up)
 async function snapshotFor(dot) {
   const clean = String(dot || "").replace(/\D/g, "");
   if (!clean) throw Object.assign(new Error("Send a DOT number."), { status: 400 });
@@ -54,7 +56,7 @@ export async function GET(req) {
         run(async () => ({ stats: await recordStats({ source: "dandelion" }) })),
         cfg.enabled ? run(writeCheck) : null,
       ]);
-      return Response.json({ dot, blockfrost: { records: bf, stats: bfStats }, dandelion: { records: dd, stats: ddStats, writeCheck: ddWrite } });
+      return Response.json({ dot, main: { records: dd, stats: ddStats, writeCheck: ddWrite }, backup: { providers: cfg.rest.map((p) => p.name), records: bf, stats: bfStats } });
     }
     const snap = await snapshotFor(params.get("dot"));
     const { record, hash } = fingerprintSnapshot(snap);
