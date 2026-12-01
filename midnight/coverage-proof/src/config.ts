@@ -58,9 +58,48 @@ function withBlockfrostKey(url: string, projectId: string): string {
   return `${url}${sep}project_id=${encodeURIComponent(projectId)}`;
 }
 
+// Blockfrost is shutting down its Cardano service, and Midnight's own hosted
+// preprod/mainnet endpoints were retired in autumn 2026. So any provider can
+// replace Blockfrost for Midnight without a code change: set all four of
+// MIDNIGHT_<NET>_INDEXER, MIDNIGHT_<NET>_INDEXER_WS, MIDNIGHT_<NET>_NODE and
+// MIDNIGHT_<NET>_NODE_WS (NET = PREPROD or MAINNET) in the gitignored
+// .env.<network>, and they are used instead of Blockfrost. Put any access key
+// in the URLs the way that provider asks. Half a set is an error, so a typo
+// can't silently mix two providers.
+function overrideEndpoints(net: 'PREPROD' | 'MAINNET'): Pick<NetworkConfig, 'indexer' | 'indexerWS' | 'node' | 'nodeWS'> | null {
+  const names = {
+    indexer: `MIDNIGHT_${net}_INDEXER`,
+    indexerWS: `MIDNIGHT_${net}_INDEXER_WS`,
+    node: `MIDNIGHT_${net}_NODE`,
+    nodeWS: `MIDNIGHT_${net}_NODE_WS`,
+  } as const;
+  const value = (name: string): string | undefined => process.env[name]?.trim() || undefined;
+  const set = Object.values(names).filter((n) => value(n) !== undefined);
+  if (set.length === 0) return null;
+  const missing = Object.values(names).filter((n) => value(n) === undefined);
+  if (missing.length > 0) {
+    throw new Error(`To use another ${net.toLowerCase()} provider, also set ${missing.join(', ')} (or remove ${set.join(', ')} to use Blockfrost).`);
+  }
+  return {
+    indexer: value(names.indexer)!,
+    indexerWS: value(names.indexerWS)!,
+    node: value(names.node)!,
+    nodeWS: value(names.nodeWS)!,
+  };
+}
+
 // Built on demand rather than at import time so it sees the env that vitest
 // loads from .env.preprod.
 export function preprodConfig(): NetworkConfig {
+  const custom = overrideEndpoints('PREPROD');
+  if (custom) {
+    return {
+      networkId: 'preprod',
+      ...custom,
+      proofServer: process.env['MIDNIGHT_PROOF_SERVER'] ?? 'http://127.0.0.1:6300',
+      faucet: 'https://midnight-tmnight-preprod.nethermind.dev/',
+    };
+  }
   const projectId = process.env['BLOCKFROST_PROJECT_ID']?.trim();
   if (!projectId) {
     throw new Error(
@@ -83,6 +122,15 @@ export function preprodConfig(): NetworkConfig {
 // token (it starts with "nightmainnet"). Read from BLOCKFROST_MAINNET_PROJECT_ID
 // in the gitignored repo-root .env.mainnet; never written into a source file.
 export function mainnetConfig(): NetworkConfig {
+  const custom = overrideEndpoints('MAINNET');
+  if (custom) {
+    return {
+      networkId: 'mainnet',
+      ...custom,
+      proofServer: process.env['MIDNIGHT_PROOF_SERVER'] ?? 'http://127.0.0.1:6300',
+      faucet: '(none on mainnet: send real NIGHT to this address)',
+    };
+  }
   const projectId = process.env['BLOCKFROST_MAINNET_PROJECT_ID']?.trim();
   if (!projectId) {
     throw new Error(

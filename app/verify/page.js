@@ -158,7 +158,8 @@ export default async function Verify({ searchParams }) {
           <p style={{ fontSize: 12, color: "#6b7280", marginTop: 16, wordBreak: "break-all" }}>
             Records count as genuine only if they were sent from Nightlane&apos;s wallet ({result.wallet}) and their
             facts match their fingerprint. <a href="/verify/how">Check it yourself →</a>
-            {result.source === "dandelion" && " Read through a backup Cardano node (Dandelion, by GameChanger)."}
+            {result.source === "dandelion" && " Read through a Dandelion Cardano node (GameChanger's public node)."}
+            {result.source && result.source !== "dandelion" && " Read through a backup Cardano data service."}
           </p>
         </>
       )}
