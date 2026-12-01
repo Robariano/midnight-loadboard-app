@@ -3,7 +3,9 @@ import { isCoverageWorker } from "../../../../lib/midnight/coverageRequests";
 
 export const dynamic = "force-dynamic";
 
-const NEXT = { approved: ["proving", "failed"], proving: ["proved", "failed"] };
+// proving -> proving: the worker picked a stuck request back up (see the queue
+// route); it just refreshes updated_at so it isn't handed out again meanwhile.
+const NEXT = { approved: ["proving", "failed"], proving: ["proving", "proved", "failed"] };
 
 // The worker reports progress: proving -> proved, or failed with a reason.
 export async function POST(req) {
