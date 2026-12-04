@@ -5,7 +5,8 @@ import { sendAuthorityWatchAlertEmail, sendAuthorityWatchRecoveredEmail } from "
 import { watchStatus, compareStatus } from "../../../../lib/authorityWatch";
 import { cardanoHealth } from "../../../../lib/cardanoRecord";
 import { flushBatch } from "../../../../lib/cardanoBatch";
-import { sendCardanoHealthAlertEmail } from "../../../../lib/email";
+import { sendCardanoHealthAlertEmail, sendCoverageWatchEmail } from "../../../../lib/email";
+import { dueReminders } from "../../../../lib/coverageWatch";
 
 export const dynamic = "force-dynamic";
 export const maxDuration = 60;
@@ -124,6 +125,15 @@ export async function GET(req) {
     }
   }
 
+  // Once a day, remind Rob before a dispatched carrier's insurance dates
+  // (Coverage Watch). One email for everything due; each reminder goes once.
+  let coverage = null;
+  try {
+    coverage = await coverageReminders(supabase);
+  } catch (e) {
+    coverage = { error: String(e.message).slice(0, 200) };
+  }
+
   // Once a day, also check the Cardano records system and email Rob only if
   // something needs attention (low wallet, Dandelion or the Demeter backup down).
   let cardano = null;
@@ -145,5 +155,34 @@ export async function GET(req) {
   } catch (e) {
     batches.push({ error: String(e.message).slice(0, 200) });
   }
-  return Response.json({ checked: results.length, results, cardano, batches });
+  return Response.json({ checked: results.length, results, coverage, cardano, batches });
+}
+
+async function coverageReminders(supabase) {
+  const { data: watches, error } = await supabase
+    .from("coverage_watches")
+    .select("id, carrier_name, dot_number, policy_expires, confirmed_through, note, alerts_sent")
+    .eq("active", true);
+  if (error) throw error;
+
+  const items = [];
+  for (const w of watches) {
+    for (const r of dueReminders(w)) items.push({ ...r, watch: w });
+  }
+  if (!items.length) return { due: 0 };
+
+  await sendCoverageWatchEmail(items.map((i) => ({
+    carrier_name: i.watch.carrier_name, dot_number: i.watch.dot_number,
+    label: i.label, date: i.date, daysLeft: i.daysLeft, note: i.watch.note,
+  })));
+
+  // Mark sent only after the email went out, so a failed send retries tomorrow.
+  for (const w of watches) {
+    const keys = items.filter((i) => i.watch.id === w.id).map((i) => i.key);
+    if (!keys.length) continue;
+    await supabase.from("coverage_watches")
+      .update({ alerts_sent: [...(w.alerts_sent || []), ...keys].slice(-50) })
+      .eq("id", w.id);
+  }
+  return { due: items.length };
 }
