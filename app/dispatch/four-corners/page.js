@@ -7,7 +7,7 @@ import { SteadyWakePage, PhoneRibbon, dispatchHref } from "../_shared";
 export const metadata = {
   title: "Truck Dispatch in the Four Corners: Farmington, Durango, Cortez, Gallup | Steady Wake Dispatch",
   description:
-    "Local truck dispatch for owner-operators in Farmington, Aztec, Bloomfield, Durango, Cortez, Pagosa Springs, Gallup and Grand Junction. Flatbed, hotshot, dry van, reefer and box truck. First load free, then 7% after you're paid.",
+    "Local truck dispatch for owner-operators in Farmington, Aztec, Bloomfield, Durango, Cortez, Pagosa Springs, Gallup and Grand Junction. Flatbed, hotshot, dry van, reefer and box truck. First load free, then $100 a week plus 5% per load.",
 };
 
 const towns = [
@@ -55,7 +55,7 @@ export default function FourCorners() {
           </p>
           <p>
             Every load is booked under your authority, and nothing books without your OK. Your first load is free. After
-            that it&apos;s 7%, only after the broker pays you, with no fee on detention or lumper pay.
+            that it&apos;s $100 a week plus 5% of each load, with the 5% paid after the broker pays you and no fee on detention or lumper pay.
           </p>
         </div>
       </section>

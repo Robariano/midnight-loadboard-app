@@ -3,7 +3,7 @@ import { SteadyWakePage, PhoneRibbon, dispatchHref } from "../_shared";
 export const metadata = {
   title: "Dispatch Services | Steady Wake Dispatch",
   description:
-    "Load booking, rate negotiation, FMCSA broker checks, route planning and paperwork for dry van, flatbed, hotshot, box truck and cargo van owner-operators. 7% per load, paid after the broker pays you.",
+    "Load booking, rate negotiation, FMCSA broker checks, route planning and paperwork for dry van, flatbed, hotshot, box truck and cargo van owner-operators. First load free, then $100 a week plus 5% per load.",
 };
 
 const services = [
@@ -45,14 +45,15 @@ export default function DispatchServices() {
 
       <section aria-labelledby="h-terms">
         <p className="swd-eyebrow">Plain terms</p>
-        <h3 id="h-terms">One fee, paid after you&apos;re paid</h3>
+        <h3 id="h-terms">Simple terms</h3>
         <div className="swd-terms">
-          <div className="big">7%</div>
+          <div className="big" style={{ fontSize: "clamp(2.4rem, 7vw, 3.6rem)", lineHeight: 1.05 }}>$100/wk<br />+ 5%</div>
           <ul>
-            <li>7% of each load I book for you.</li>
-            <li>No fee on detention or lumper pay.</li>
-            <li>No upfront fees and no setup charges.</li>
-            <li>You pay after the broker pays you, within 3 business days.</li>
+            <li>Your first load is free.</li>
+            <li>Then $100 a week for my time, plus 5% of each load I book for you.</li>
+            <li>No weekly fee for any week you tell me ahead of time you&apos;re not running.</li>
+            <li>No fee on detention or lumper pay. No setup charges.</li>
+            <li>The 5% is billed after the broker pays you.</li>
             <li>A short written agreement so we both know the deal.</li>
           </ul>
         </div>

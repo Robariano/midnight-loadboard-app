@@ -10,7 +10,7 @@ export default function DispatchNudge({ title, body, maxWidth = "none" }) {
     }}>
       <p style={{ color: "#14181f", fontWeight: 700, fontSize: 15, margin: "0 0 6px" }}>{title}</p>
       <p style={{ color: "#4b5568", fontSize: 13, lineHeight: 1.6, margin: "0 0 12px" }}>
-        {body} Your first load is free, then 7%, only after the broker pays you. Every load is booked
+        {body} Your first load is free, then $100 a week plus 5% of each load, paid after the broker pays you. Every load is booked
         under your MC with your OK.
       </p>
       <a href="/dispatch/contact" style={{
