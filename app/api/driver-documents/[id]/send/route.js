@@ -13,6 +13,14 @@ function looksLikeEmail(value) {
 }
 
 export async function POST(req, { params }) {
+  // Turned off: emailing documents is risky when carrier or broker inboxes get
+  // hacked (a common cargo-theft setup). Carriers share documents through
+  // private links (/api/document-shares) that show when they were opened and
+  // can be turned off any time.
+  if (process.env.DOCUMENT_EMAIL_SEND !== "on") {
+    return Response.json({ error: "Emailing documents is turned off. Use a private share link instead." }, { status: 410 });
+  }
+
   const carrierId = getCarrierIdFromRequest(req);
   if (!carrierId) return Response.json({ error: "Not logged in." }, { status: 401 });
 
