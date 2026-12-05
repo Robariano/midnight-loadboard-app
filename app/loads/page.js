@@ -436,7 +436,7 @@ export default function Loads() {
           </p>
           <p style={{ color: "#4b5568", margin: "0 0 12px", fontSize: 14 }}>
             <strong style={{ color: "#14181f" }}>Need loads now?</strong> Steady Wake Dispatch can find
-            them for you. 7%, paid after you&apos;re paid, and you approve every load.{" "}
+            them for you. First load free, then $100 a week plus 5% per load, and you approve every load.{" "}
             <a href="/dispatch" style={{ color: "#1d4ed8", fontWeight: 700 }}>Get a dispatcher &rarr;</a>
           </p>
           <p style={{ color: "#4b5568", margin: 0, fontSize: 14 }}>

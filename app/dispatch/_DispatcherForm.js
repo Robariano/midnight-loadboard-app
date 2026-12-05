@@ -116,7 +116,7 @@ function Pitch({ title, items }) {
 const CORE_TERMS = [
   ["Booked under your authority,", "on your rate cons, with your approval. Nothing books without your OK."],
   ["Every broker checked on FMCSA", "before I book."],
-  ["First load free,", "then 7% per load."],
+  ["First load free,", "then $100 a week plus 5% per load."],
   ["You pay after you're paid.", "No upfront or setup fees."],
   ["No fee on detention or lumper.", null],
 ];

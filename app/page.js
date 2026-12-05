@@ -44,7 +44,7 @@ const tools = [
 ];
 
 const dispatchPoints = [
-  ["First load free.", "Then 7%, only after the broker pays you."],
+  ["First load free.", "Then $100 a week plus 5% of each load, paid after the broker pays you."],
   ["Booked under your MC,", "with your OK on every load."],
   ["Every broker checked on FMCSA", "before I book."],
   ["Every truck and driver confirmed on your insurance", "before I book. No coverage, no load."],

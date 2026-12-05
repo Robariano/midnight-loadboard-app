@@ -3,7 +3,7 @@ import { SteadyWakePage, PhoneRibbon, Ornament, dispatchHref, BRAND } from "./_s
 export const metadata = {
   title: "Steady Wake Dispatch | Semi & Hotshot Dispatch | Four Corners",
   description:
-    "Navy veteran Rob Ariano dispatches flatbed, step deck and hotshot loads, plus dry van, box truck and cargo van, for owner-operators in the Four Corners and Texas. 7% per load. Dedicated to my mom, Alfreda Sue Ariano (Hudson).",
+    "Navy veteran Rob Ariano dispatches flatbed, step deck and hotshot loads, plus dry van, box truck and cargo van, for owner-operators in the Four Corners and Texas. First load free, then $100 a week plus 5% per load. Dedicated to my mom, Alfreda Sue Ariano (Hudson).",
 };
 
 export default function DispatchHome() {
@@ -17,7 +17,7 @@ export default function DispatchHome() {
       <section aria-label="Quick summary" style={{ border: "2px solid currentColor", borderRadius: 12, padding: "18px 20px", margin: "0 0 28px" }}>
         <p style={{ fontSize: 20, fontWeight: 700, margin: "0 0 10px" }}>Dispatch for owner-operators. Flatbed is my specialty.</p>
         <ul style={{ listStyle: "none", padding: 0, margin: "0 0 16px", fontSize: 17, lineHeight: 1.7 }}>
-          <li>✓ <b>First load free</b>, then 7%, paid after you&apos;re paid</li>
+          <li>✓ <b>First load free</b>, then $100 a week + 5% per load</li>
           <li>✓ Loads you can legally finish, and no surprises at pickup</li>
           <li>✓ I keep you looking good to brokers</li>
           <li>✓ You approve every load before it&apos;s booked</li>
@@ -58,8 +58,8 @@ export default function DispatchHome() {
         <h3 id="h-promise">Alfreda&apos;s Promise</h3>
         <p>
           Your first load is on me. Every new client gets their first load with no dispatch fee and no strings
-          attached, in honor of my mom. After that it&apos;s just 7%, paid after
-          you&apos;re paid. I keep a limited number of spots each month so every truck gets my full attention.
+          attached, in honor of my mom. After that it&apos;s $100 a week plus 5% of each
+          load, with the 5% paid after you&apos;re paid. I keep a limited number of spots each month so every truck gets my full attention.
         </p>
         <p className="swd-note">
           Why &quot;Steady Wake&quot;? It comes from my time in the Navy. A ship that holds a steady course leaves a steady wake behind it. That&apos;s how I run every truck: steady, on course, no surprises.
@@ -136,14 +136,15 @@ export default function DispatchHome() {
 
       <section aria-labelledby="h-terms">
         <p className="swd-eyebrow">Plain terms</p>
-        <h3 id="h-terms">One fee, paid after you&apos;re paid</h3>
+        <h3 id="h-terms">Simple terms</h3>
         <div className="swd-terms">
-          <div className="big">7%</div>
+          <div className="big" style={{ fontSize: "clamp(2.4rem, 7vw, 3.6rem)", lineHeight: 1.05 }}>$100/wk<br />+ 5%</div>
           <ul>
-            <li>7% of each load I book for you.</li>
-            <li>No fee on detention or lumper pay.</li>
-            <li>No upfront fees and no setup charges.</li>
-            <li>You pay after the broker pays you, within 3 business days.</li>
+            <li>Your first load is free.</li>
+            <li>Then $100 a week for my time, plus 5% of each load I book for you.</li>
+            <li>No weekly fee for any week you tell me ahead of time you&apos;re not running.</li>
+            <li>No fee on detention or lumper pay. No setup charges.</li>
+            <li>The 5% is billed after the broker pays you.</li>
             <li>A short written agreement so we both know the deal.</li>
           </ul>
         </div>
