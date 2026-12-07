@@ -5,7 +5,8 @@ import { sendAuthorityWatchAlertEmail, sendAuthorityWatchRecoveredEmail } from "
 import { watchStatus, compareStatus } from "../../../../lib/authorityWatch";
 import { cardanoHealth } from "../../../../lib/cardanoRecord";
 import { flushBatch } from "../../../../lib/cardanoBatch";
-import { sendCardanoHealthAlertEmail, sendCoverageWatchEmail } from "../../../../lib/email";
+import { sendCardanoHealthAlertEmail, sendCoverageWatchEmail, sendMidnightHealthAlertEmail } from "../../../../lib/email";
+import { midnightHealth } from "../../../../lib/midnight/coverageProof";
 import { dueReminders } from "../../../../lib/coverageWatch";
 
 export const dynamic = "force-dynamic";
@@ -143,6 +144,16 @@ export async function GET(req) {
   } catch (e) {
     cardano = { ok: false, error: e.message };
   }
+  // Same for Midnight: read the coverage-proof contract from each indexer and
+  // email Rob only if one isn't answering (or, from January 2027, if there's
+  // no backup before Blockfrost's Midnight service closes).
+  let midnight = null;
+  try {
+    midnight = await Promise.race([midnightHealth(), new Promise((r) => setTimeout(() => r(null), 20_000))]);
+    if (midnight && !midnight.ok) await sendMidnightHealthAlertEmail(midnight.problems, midnight.network);
+  } catch (e) {
+    midnight = { ok: false, error: e.message };
+  }
   // Also write any carrier checks still waiting in the Cardano batch queue
   // (during the day batches go out as checks come in; this catches the rest).
   const batches = [];
@@ -155,7 +166,7 @@ export async function GET(req) {
   } catch (e) {
     batches.push({ error: String(e.message).slice(0, 200) });
   }
-  return Response.json({ checked: results.length, results, coverage, cardano, batches });
+  return Response.json({ checked: results.length, results, coverage, cardano, midnight, batches });
 }
 
 async function coverageReminders(supabase) {
