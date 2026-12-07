@@ -41,6 +41,12 @@ export default function PoolPage() {
         independent operators instead of a few big ones.
       </p>
 
+      <p style={p}>
+        I pledge my own ADA to this pool the same way I give every new carrier their first load free: I go first.
+        A new pool has to earn trust before anyone stakes with it, just like a new dispatcher has to earn trust
+        before a carrier runs a load with him.
+      </p>
+
       <h2 style={h2}>Pool details</h2>
       <table style={{ borderCollapse: "collapse", width: "100%", marginBottom: 12 }}>
         <tbody>
