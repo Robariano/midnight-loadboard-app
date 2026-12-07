@@ -4,6 +4,7 @@ import { checkDriverRequest, driverConfig, driverStats, nameCommitmentHex } from
 import { requestKeyOf } from "../../lib/midnight/coverageRequests";
 import { getServiceClient } from "../../lib/supabase";
 import RequestForm from "./RequestForm";
+import { findCoverageReceipt } from "../../lib/coverageReceipt";
 
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
@@ -85,6 +86,12 @@ export default async function CoverageCheckPage({ searchParams }) {
         driver = { ...d.proof, name };
       }
     } catch {}
+  }
+
+  // Public yes/no receipt on Cardano for an answered request (see lib/coverageReceipt.js).
+  let receipt = null;
+  if (q && !demo && !error && ((result && result.found) || vehicle || driver)) {
+    receipt = await findCoverageReceipt(requestKeyOf(q));
   }
 
   return (
@@ -184,6 +191,17 @@ export default async function CoverageCheckPage({ searchParams }) {
             insurer and the carrier&apos;s other drivers stay private.
           </p>
         </div>
+      )}
+
+      {receipt && (
+        <p style={{ fontSize: 13, color: "#374151", margin: "-4px 0 16px" }}>
+          <b>Cardano receipt:</b>{" "}
+          {receipt.pending
+            ? "this \"yes\" is being written to Cardano and usually appears within the hour."
+            : <>this &ldquo;yes&rdquo; is also recorded publicly on Cardano ({receipt.on}).{" "}
+                <a href={receipt.url} target="_blank" rel="noopener noreferrer">View the receipt</a>.</>}{" "}
+          It shows only that this request was answered yes on Midnight, never the policy or limits.
+        </p>
       )}
 
       {result && !result.found && !vehicle && !driver && (

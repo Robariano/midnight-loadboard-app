@@ -1,5 +1,6 @@
 import { getServiceClient } from "../../../../lib/supabase";
 import { isCoverageWorker } from "../../../../lib/midnight/coverageRequests";
+import { queueCoverageReceipt } from "../../../../lib/coverageReceipt";
 
 export const dynamic = "force-dynamic";
 
@@ -25,9 +26,12 @@ export async function POST(req) {
     })
     .eq("id", id)
     .in("status", from)
-    .select("id")
+    .select("*") // includes kind once supabase-migration-vehicle-requests.sql has run
     .maybeSingle();
   if (error) return Response.json({ error: error.message }, { status: 500 });
   if (!data) return Response.json({ error: "Request not in a state that allows this." }, { status: 409 });
+  // Proved on Midnight: also put a public yes/no receipt on Cardano (next batch).
+  // Never blocks or fails the update; the daily cron catches any that miss.
+  if (status === "proved") await queueCoverageReceipt(data).catch(() => null);
   return Response.json({ ok: true });
 }

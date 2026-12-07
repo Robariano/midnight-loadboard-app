@@ -110,4 +110,22 @@ Since 28 Nov 2026, batches can also hold fingerprints of files carriers save in 
 
 `sha256` is the SHA-256 of the file's exact bytes and `on` is the UTC date it was saved. Nothing else is published: no file, name, DOT or document type. Anyone holding the file can recompute its SHA-256 and find it in a Nightlane label-8420 transaction to show the file existed on that date and has not changed. Public checker (the file is hashed in the browser and never uploaded): https://www.nightlaneloads.com/verify/document
 
+## Coverage receipts (kind "coverage-receipt")
+
+Since 7 Dec 2026, batches can also hold a public receipt each time a broker's coverage request is answered (proven) on Midnight:
+
+```json
+{ "kind": "coverage-receipt", "v": 1, "on": "2026-12-07", "req": "<64 hex characters>", "ans": 1, "proof": "insurance", "chain": "midnight" }
+```
+
+| Field | Meaning |
+| --- | --- |
+| `on` | UTC date the request was proven. |
+| `req` | Request id: SHA-256 of the request text (trimmed, single spaces, lower-cased). The same id the Midnight contract already shows publicly. |
+| `ans` | `1` = yes, proven. Only answered requests get a receipt. |
+| `proof` | `"insurance"`, `"vehicle"` or `"driver"`. |
+| `chain` | Where the proof lives: `"midnight"`. |
+
+Nothing else is published: no request text, DOT, limits, insurer, VIN or names. Anyone with the request text can hash it, find the receipt, and see the yes on Cardano; the details stay in the Midnight proof. Today Nightlane's wallet writes the receipt; a cross-chain messenger could later carry the same yes/no from the Midnight contract with the same layout.
+
 Carrier-check readers should skip entries whose `kind` is not `"carrier-check"`.
