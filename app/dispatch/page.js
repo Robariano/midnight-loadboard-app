@@ -15,7 +15,7 @@ export default function DispatchHome() {
       </h1>
 
       <section aria-label="Quick summary" style={{ border: "2px solid currentColor", borderRadius: 12, padding: "18px 20px", margin: "0 0 28px" }}>
-        <p style={{ fontSize: 20, fontWeight: 700, margin: "0 0 10px" }}>Dispatch for owner-operators. Flatbed is my specialty.</p>
+        <p style={{ fontSize: 20, fontWeight: 700, margin: "0 0 10px" }}>Dispatch for owner-operators. Your first load is free.</p>
         <ul style={{ listStyle: "none", padding: 0, margin: "0 0 16px", fontSize: 17, lineHeight: 1.7 }}>
           <li>✓ <b>First load free</b>, then $100 a week + 5% per load</li>
           <li>✓ Loads you can legally finish, and no surprises at pickup</li>
@@ -83,7 +83,7 @@ export default function DispatchHome() {
       </section>
 
       <section aria-labelledby="h-flat">
-        <p className="swd-eyebrow">Flatbed is my specialty</p>
+        <p className="swd-eyebrow">Navy-trained on load securement</p>
         <h3 id="h-flat">I know what holds a load down</h3>
         <p>
           In the Navy I spent two years blocking and bracing loads on civilian flatbed trucks at a Naval Weapons
