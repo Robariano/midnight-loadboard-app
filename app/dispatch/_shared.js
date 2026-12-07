@@ -126,8 +126,16 @@ const CSS = `
 .swd-footer{margin-top:44px;padding-top:16px;border-top:1px solid var(--rule);text-align:center;
   font:700 .76rem/1.7 var(--f-body);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft)}
 .swd-footer .mom{display:block;margin-top:8px;color:var(--amber);text-transform:none;letter-spacing:.02em;font-size:.86rem}
+.swd-sticky{display:none}
 @media (max-width:640px){
-  .swd{font-size:16px}
+  .swd{font-size:16px;padding-bottom:96px}
+  .swd-btn{display:block;width:100%;text-align:center}
+  .swd-sticky{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:50;gap:10px;
+    padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(7,14,36,.97);border-top:1px solid var(--rule)}
+  .swd-sticky a{flex:1;text-align:center;text-decoration:none;color:#fff !important;padding:14px 0;border-radius:10px;
+    font:900 1rem var(--f-body);letter-spacing:.06em;text-transform:uppercase}
+  .swd-sticky .call{background:var(--red);box-shadow:0 0 16px rgba(210,31,53,.5)}
+  .swd-sticky .text{background:#1b3d8a;border:1px solid var(--blue)}
   .swd-services{grid-template-columns:1fr}
   .swd-entry{grid-template-columns:1fr;gap:4px}
   .swd-terms{grid-template-columns:1fr;text-align:center}
@@ -180,6 +188,11 @@ export function SteadyWakePage({ active, children }) {
           <span className="mom">Dedicated to my mom, Alfreda Sue Ariano (Hudson).</span>
         </footer>
       </div>
+      {/* Phones only: Call / Text stay one tap away while reading. */}
+      <nav className="swd-sticky" aria-label="Call or text Rob">
+        <a className="call" href={BRAND.phoneHref}>📞 Call Rob</a>
+        <a className="text" href="sms:+19709039226">💬 Text Rob</a>
+      </nav>
     </div>
   );
 }
