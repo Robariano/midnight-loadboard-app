@@ -8,6 +8,7 @@ import { flushBatch } from "../../../../lib/cardanoBatch";
 import { sendCardanoHealthAlertEmail, sendCoverageWatchEmail, sendMidnightHealthAlertEmail } from "../../../../lib/email";
 import { midnightHealth } from "../../../../lib/midnight/coverageProof";
 import { dueReminders } from "../../../../lib/coverageWatch";
+import { backfillCoverageReceipts } from "../../../../lib/coverageReceipt";
 
 export const dynamic = "force-dynamic";
 export const maxDuration = 60;
@@ -154,6 +155,14 @@ export async function GET(req) {
   } catch (e) {
     midnight = { ok: false, error: e.message };
   }
+  // Cardano receipts for proved coverage requests that don't have one yet
+  // (queued here, written by the batch step just below).
+  let receipts = null;
+  try {
+    receipts = await backfillCoverageReceipts();
+  } catch (e) {
+    receipts = { error: String(e.message).slice(0, 200) };
+  }
   // Also write any carrier checks still waiting in the Cardano batch queue
   // (during the day batches go out as checks come in; this catches the rest).
   const batches = [];
@@ -166,7 +175,7 @@ export async function GET(req) {
   } catch (e) {
     batches.push({ error: String(e.message).slice(0, 200) });
   }
-  return Response.json({ checked: results.length, results, coverage, cardano, midnight, batches });
+  return Response.json({ checked: results.length, results, coverage, cardano, midnight, receipts, batches });
 }
 
 async function coverageReminders(supabase) {
