@@ -1,0 +1,101 @@
+{
+  "title": "Delegate to [NLANE]",
+  "description": "About to delegate your ADA to Nightlane Pool [NLANE], run by Rob Ariano, a Navy veteran and truck dispatcher in Durango, Colorado. Your ADA stays in your wallet and you can change pools any time.",
+  "exportAs": "data",
+  "require": {
+    "not": {
+      "walletTypeIn": [
+        "burner",
+        "gift"
+      ]
+    },
+    "networkTag": "mainnet"
+  },
+  "type": "script",
+  "return": {
+    "mode": "last"
+  },
+  "run": {
+    "dependencies": {
+      "type": "script",
+      "run": {
+        "currentAddress": {
+          "type": "getCurrentAddress"
+        },
+        "addressInfo": {
+          "type": "macro",
+          "run": "{getAddressInfo(get('cache.dependencies.currentAddress'))}"
+        },
+        "poolKeyHash": {
+          "type": "data",
+          "value": "235ff7bf9ca576d1dfb64fd37ab406101698314201be273a39578d65"
+        }
+      }
+    },
+    "registrationCert": {
+      "type": "certificate",
+      "cert": {
+        "kind": "StakeRegistration",
+        "pubKeyHashHex": "{get('cache.dependencies.addressInfo.stakingKeyHash')}"
+      }
+    },
+    "delegationCert": {
+      "type": "certificate",
+      "cert": {
+        "kind": "StakeDelegation",
+        "pubKeyHashHex": "{get('cache.dependencies.addressInfo.stakingKeyHash')}",
+        "poolKeyHashHex": "{get('cache.dependencies.poolKeyHash')}"
+      }
+    },
+    "txs": {
+      "type": "script",
+      "run": {
+        "buildDelegate": {
+          "type": "buildTx",
+          "title": "Delegate to [NLANE]",
+          "tx": {
+            "certificates": [
+              {
+                "certHex": "{get('cache.registrationCert')}"
+              },
+              {
+                "certHex": "{get('cache.delegationCert')}"
+              }
+            ],
+            "options": {
+              "autoProvision": {
+                "workspaceNativeScript": true
+              },
+              "autoOptionalSigners": {
+                "nativeScript": true
+              },
+              "autoClean": {
+                "certReRegistrations": true
+              }
+            }
+          }
+        },
+        "signDelegate": {
+          "type": "signTxs",
+          "detailedPermissions": false,
+          "txs": [
+            "{get('cache.txs.buildDelegate.txHex')}"
+          ]
+        },
+        "submitDelegate": {
+          "type": "submitTxs",
+          "txs": "{get('cache.txs.signDelegate')}"
+        }
+      }
+    },
+    "finally": {
+      "type": "macro",
+      "run": {
+        "address": "{get('cache.dependencies.currentAddress')}",
+        "rewardAddress": "{get('cache.dependencies.addressInfo.rewardAddress')}",
+        "stakePoolKeyHash": "{get('cache.dependencies.poolKeyHash')}",
+        "txHash": "{get('cache.txs.buildDelegate.txHash')}"
+      }
+    }
+  }
+}

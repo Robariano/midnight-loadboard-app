@@ -10,6 +10,13 @@ export const metadata = {
 
 const POOL_ID = "pool1yd0l00uu54mdrhakflfh4dqxzqtfsv2zqxlzww3e27xk2962mhj";
 
+// One-tap delegation for the GameChanger wallet. Built from
+// docs/pool/nlane-delegate.gcscript (the wallet's own "Delegate to pool"
+// example with NLANE's pool key hash 235ff7bf...8d65), gzip + base64url
+// encoded. public/delegate-nlane-qr.svg is a QR code of this same link.
+const GC_DELEGATE_URL =
+  "https://wallet.gamechanger.finance/api/2/run/1-H4sIAAAAAAAC_61UUW_iMAz-K1FftkkIwRiw7a2CkzbdiUMbLye0B7dxS0RJuCRlVKj__ZyUbu3GttPpntrYnz_bXxwfAitshsFtMMUMU7DIrGLL2Y9w9u0p6AQcTazF1golCRNGKrcOwGtwoXLNwmnojDORrmwGEtlcqawm6TCdSxYV7EFFLNQCpOowYDPYFWyHFjVIBpIzq_N4zbgwW7DxCjUTkk1z8qaEn6hMaeCqy37VCY2FwjiQL-EZsgytJ6Izi4k0XlEssi3VYshRMCs22KWecL9V2oaGGuJggSwaf-dCkwqHQCrrPhXfotjiPTW-DKJcS9QETUVig6eyE0i0z0qvF5ASzwaEJENAdksxZKlk89yWYh3nRnHnycB4IMnirBy3KDnKWKBx53fxFSzOtUZpQ841miYwRTtp-4gbqt97magGdAOxVjVlcKDI8BV3TsfzsxhI-26zpm4789nFRekyOFm_Y3EHZtXIcNRzB1nujpeDYZKMo-QmhuF4xPs8iUZXCR-MIbrqjfq9_ujmetC_uuz1I7wcD2BwMxxf89EwKEsnEKbCWA1u-CaobSNPTEeRiJhGkNLFR-daSE7ORwtrfGgEE2SbR8dq73B_bP5ktw3lujRiRJkeA89c46V7En72_6Wo6Uvo_yupdRVfMDWQdTd2_9nURbnIeL0ZGjhvX-wJ-Pn6sHs_u6_CULJlZXhf6tv79iV2PkK3r8FjnzqB8qvKtwS5VXOtdsL45UVvmp4rbZcYZxS2w8eq11taPOieDMF_-mjIHkVKr92zyI-wkwxB1t09tObNHIF-ig1xnVDQmRekvZsnCyJDPke9EcZU8QlkBo-3s2z1TaZu61rIQuo4AdxaMnm0EfZUQu-oUnrad6zNSqvxIL5EkB5Z8dEWOdSr5rOxe7tBSr8Wn0Hz8Ovg5vS3gioe9yBw3lxGfz3-TocTIScFfnkxZfkHaFs_nzMHAAA?networkTag=mainnet";
+
 const wrap = { maxWidth: 760, margin: "0 auto" };
 const p = { color: "#374151", fontSize: 15, lineHeight: 1.65, margin: "0 0 12px" };
 const h2 = { color: "#14181f", fontSize: 20, margin: "28px 0 10px" };
@@ -63,6 +70,23 @@ export default function PoolPage() {
         Open your Cardano wallet (Lace, Eternl, Yoroi, or another), go to staking, and search for{" "}
         <strong>NLANE</strong> or paste the pool ID above. Then confirm the delegation in your wallet.
       </p>
+      <p style={p}>
+        <strong>Using the GameChanger wallet?</strong> Tap the button or scan the code. Your wallet opens with
+        the delegation ready. Check that it says <strong>NLANE</strong>, then sign.
+      </p>
+      <div style={{ ...box, textAlign: "center" }}>
+        <a
+          href={GC_DELEGATE_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          style={{ display: "inline-block", background: "#14181f", color: "#fff", padding: "12px 20px", borderRadius: 8, fontWeight: 700, textDecoration: "none" }}
+        >
+          Delegate to NLANE with GameChanger
+        </a>
+        <div style={{ marginTop: 14 }}>
+          <img src="/delegate-nlane-qr.svg" alt="QR code: delegate to NLANE with the GameChanger wallet" width={240} height={240} />
+        </div>
+      </div>
       <p style={p}>
         Your ADA never leaves your wallet. You can spend it or move your stake to another pool any time. Rewards,
         when the pool makes blocks, are paid automatically to your wallet&apos;s rewards balance.
