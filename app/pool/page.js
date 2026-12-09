@@ -92,6 +92,26 @@ export default function PoolPage() {
         when the pool makes blocks, are paid automatically to your wallet&apos;s rewards balance.
       </p>
 
+      <h2 style={h2}>Already staked with another pool?</h2>
+      <p style={p}>
+        You don&apos;t have to leave it. Cardano lets one wallet split its ADA across more than one pool. Keep your
+        current pool and add NLANE for a slice.
+      </p>
+      <ul style={{ ...p, paddingLeft: 20 }}>
+        <li>
+          <strong>Lace:</strong> go to Staking, choose <strong>Browse pools</strong>, select your current pool and{" "}
+          <strong>NLANE</strong>, then confirm. Lace shows the fee and any deposit before you sign.
+        </li>
+        <li>
+          <strong>Eternl, Yoroi and other wallets:</strong> add a second account in the same wallet, move the amount
+          you want into it, and stake that account to <strong>NLANE</strong>.
+        </li>
+      </ul>
+      <p style={p}>
+        Each extra staking account needs a 2 ADA deposit, which comes back if you ever close it, plus a small network
+        fee. Your ADA never leaves your wallet.
+      </p>
+
       <h2 style={h2}>The honest part</h2>
       <p style={p}>
         NLANE is a new, small pool. Cardano picks block makers in proportion to how much ADA is staked with each
