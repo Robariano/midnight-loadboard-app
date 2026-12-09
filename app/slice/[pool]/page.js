@@ -89,6 +89,11 @@ export default async function SlicePoolPage({ params }) {
         </li>
       </ul>
 
+      <p style={small}>
+        Brand-new pools may not show up in every wallet&apos;s pool search right away, including Lace. If you
+        can&apos;t find {who} by name or pool ID, try another wallet.
+      </p>
+
       <h2 style={h2}>What it costs</h2>
       <p style={p}>
         Each new staking account needs a 2 ADA deposit, which you get back if you ever close it, plus a small network

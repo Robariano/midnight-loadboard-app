@@ -70,6 +70,10 @@ export default function PoolPage() {
         Open your Cardano wallet (Lace, Eternl, Yoroi, or another), go to staking, and search for{" "}
         <strong>NLANE</strong> or paste the pool ID above. Then confirm the delegation in your wallet.
       </p>
+      <p style={{ ...p, fontSize: 13, color: "#6b7280" }}>
+        NLANE is a new pool. As of December 2026 some wallets, including Lace, may not list it in their pool search
+        yet. If you can&apos;t find it, use the GameChanger button below or another wallet such as Eternl.
+      </p>
       <p style={p}>
         <strong>Using the GameChanger wallet?</strong> Tap the button or scan the code. Your wallet opens with
         the delegation ready. Check that it says <strong>NLANE</strong>, then sign. GameChanger shows the costs before you sign: a 2 ADA deposit if this wallet has never staked (you get it back if you stop), a small network fee, and a small contribution GameChanger adds for the node that runs the wallet.
