@@ -5,7 +5,7 @@ const PAGES = [
   "", "/check-broker", "/confirm-coverage", "/roadside", "/carriers", "/loads",
   "/get-verified", "/post-load", "/dispatch", "/nightwatch", "/revoked-carriers",
   "/authority-watch", "/eld-check", "/blog", "/about", "/verify", "/coverage-check", "/blog/new-authority-brokers-wont-work-with-me", "/blog/protect-your-certificate-of-insurance",
-  "/blog/chameleon-carriers-tql-chrobinson-lawsuit", "/pool", "/terms-of-service", "/privacy-policy",
+  "/blog/chameleon-carriers-tql-chrobinson-lawsuit", "/pool", "/slice", "/terms-of-service", "/privacy-policy",
 ];
 
 export default function sitemap() {

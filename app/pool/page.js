@@ -111,6 +111,10 @@ export default function PoolPage() {
         Each extra staking account needs a 2 ADA deposit, which comes back if you ever close it, plus a small network
         fee. Your ADA never leaves your wallet.
       </p>
+      <p style={p}>
+        Run a small pool yourself? <a href="/slice">Make a free Slice page</a> that asks people to add a small slice
+        for your pool.
+      </p>
 
       <h2 style={h2}>The honest part</h2>
       <p style={p}>
