@@ -82,8 +82,10 @@ export default async function SlicePoolPage({ params }) {
           you want into it, then stake that account to {who} using the pool ID above.
         </li>
         <li style={{ marginBottom: 8 }}>
-          <strong>GameChanger:</strong> open Multi-Delegation, create a workspace for a second address, move the
-          amount you want into it, then delegate that address to {who}.
+          <strong>GameChanger (advanced):</strong> under Multi-Delegation, add a Multi Delegation child wallet and
+          choose Save, not Apply. Saving stores your settings on Cardano and needs about 20 ADA in the wallet, part of
+          which stays with the saved settings. Then move the amount you want to the new address and delegate it to{" "}
+          {who}. If GameChanger warns about possible loss of funds, stop.
         </li>
       </ul>
 
