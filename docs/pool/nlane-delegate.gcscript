@@ -63,12 +63,6 @@
               }
             ],
             "options": {
-              "autoProvision": {
-                "workspaceNativeScript": true
-              },
-              "autoOptionalSigners": {
-                "nativeScript": true
-              },
               "autoClean": {
                 "certReRegistrations": true
               }
