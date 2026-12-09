@@ -72,7 +72,7 @@ export default function PoolPage() {
       </p>
       <p style={p}>
         <strong>Using the GameChanger wallet?</strong> Tap the button or scan the code. Your wallet opens with
-        the delegation ready. Check that it says <strong>NLANE</strong>, then sign.
+        the delegation ready. Check that it says <strong>NLANE</strong>, then sign. GameChanger shows the costs before you sign: a 2 ADA deposit if this wallet has never staked (you get it back if you stop), a small network fee, and a small contribution GameChanger adds for the node that runs the wallet.
       </p>
       <div style={{ ...box, textAlign: "center" }}>
         <a
