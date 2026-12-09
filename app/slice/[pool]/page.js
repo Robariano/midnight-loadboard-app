@@ -1,0 +1,120 @@
+import { notFound } from "next/navigation";
+import QRCode from "qrcode";
+import { isPoolId } from "../../../lib/poolId";
+import { koiosPool } from "../../../lib/koios";
+import { wrap, p, h1, h2, mono, box, small } from "../_styles";
+
+export const revalidate = 3600;
+
+const BASE = "https://www.nightlaneloads.com";
+
+function label(info) {
+  if (info?.ticker) return `[${info.ticker}]`;
+  return "this pool";
+}
+
+export async function generateMetadata({ params }) {
+  const id = String(params.pool || "").toLowerCase();
+  if (!isPoolId(id)) return { title: "Slice" };
+  const info = await koiosPool(id);
+  const name = info?.ticker ? `${info.name || info.ticker} [${info.ticker}]` : "a small Cardano pool";
+  return {
+    title: `Add a slice for ${name} | Slice`,
+    description: `Keep your current Cardano pool and add a small slice for ${name}. Wallet-by-wallet steps.`,
+  };
+}
+
+export default async function SlicePoolPage({ params }) {
+  const id = String(params.pool || "").toLowerCase();
+  if (!isPoolId(id)) notFound();
+  const info = await koiosPool(id);
+  const pageUrl = `${BASE}/slice/${id}`;
+  const qr = await QRCode.toString(pageUrl, { type: "svg", margin: 2, errorCorrectionLevel: "M" });
+  const qrData = `data:image/svg+xml;utf8,${encodeURIComponent(qr)}`;
+  const who = label(info);
+  const retired = info?.status && info.status !== "registered";
+
+  return (
+    <div style={wrap}>
+      <p style={{ ...small, marginBottom: 4 }}>Slice (beta), a free tool for small Cardano pools</p>
+      <h1 style={h1}>Keep your pool. Just add a small slice for {who}.</h1>
+      {info?.name ? <p style={{ ...p, fontWeight: 600 }}>{info.name}</p> : null}
+      {retired ? (
+        <p style={{ ...p, color: "#991b1b" }}>
+          Cardano shows this pool as {info.status}. Don&apos;t stake to it until it&apos;s registered again.
+        </p>
+      ) : null}
+      <p style={p}>
+        You don&apos;t have to leave the pool you have now. Cardano lets one wallet stake to more than one pool: put a
+        small part of your ADA in a second staking account and point that account to {who}. Your ADA never leaves
+        your wallet, and you can change it any time.
+      </p>
+
+      <div style={box}>
+        <div style={{ fontSize: 13, color: "#6b7280", marginBottom: 4 }}>Pool ID (search this in your wallet)</div>
+        <div style={mono}>{id}</div>
+        {info ? (
+          <div style={{ fontSize: 13, color: "#374151", marginTop: 8 }}>
+            {info.delegators != null ? `${info.delegators} delegators` : null}
+            {info.liveStake != null ? ` · ${Math.round(info.liveStake).toLocaleString("en-US")} ADA live stake` : null}
+            {info.margin != null ? ` · ${(info.margin * 100).toFixed(2).replace(/\.00$/, "")}% margin` : null}
+            {info.fixedCost != null ? ` · ${Math.round(info.fixedCost)} ADA fixed fee` : null}
+          </div>
+        ) : (
+          <div style={{ fontSize: 13, color: "#6b7280", marginTop: 8 }}>Pool details couldn&apos;t be loaded right now.</div>
+        )}
+        <div style={{ fontSize: 13, marginTop: 8 }}>
+          Check it yourself:{" "}
+          <a href={`https://pool.pm/${id}`} target="_blank" rel="noopener noreferrer">pool.pm</a>
+          {" · "}
+          <a href={`https://cexplorer.io/pool/${id}`} target="_blank" rel="noopener noreferrer">Cexplorer</a>
+        </div>
+      </div>
+
+      <h2 style={h2}>How to add a slice</h2>
+      <ul style={{ ...p, paddingLeft: 20 }}>
+        <li style={{ marginBottom: 8 }}>
+          <strong>Lace:</strong> go to Staking and choose Browse pools. Select the pool you have now and {who}, then
+          confirm. Lace shows the fee and any deposit before you sign.
+        </li>
+        <li style={{ marginBottom: 8 }}>
+          <strong>Eternl, Yoroi and other wallets:</strong> add a second account in the same wallet, move the amount
+          you want into it, then stake that account to {who} using the pool ID above.
+        </li>
+        <li style={{ marginBottom: 8 }}>
+          <strong>GameChanger:</strong> open Multi-Delegation, create a workspace for a second address, move the
+          amount you want into it, then delegate that address to {who}.
+        </li>
+      </ul>
+
+      <h2 style={h2}>What it costs</h2>
+      <p style={p}>
+        Each new staking account needs a 2 ADA deposit, which you get back if you ever close it, plus a small network
+        fee. Some wallets add their own small fee or contribution, and your wallet shows it before you sign.
+      </p>
+
+      <h2 style={h2}>Stay safe</h2>
+      <ul style={{ ...p, paddingLeft: 20 }}>
+        <li>Never type your recovery words or password into any website. Only your wallet asks to sign.</li>
+        <li>Before you sign, check that the pool ID in your wallet matches the one on this page.</li>
+        <li>Rewards depend on the pool making blocks and aren&apos;t guaranteed. This isn&apos;t financial advice.</li>
+      </ul>
+
+      <h2 style={h2}>Share this page</h2>
+      <div style={{ ...box, textAlign: "center" }}>
+        <img src={qrData} alt={`QR code that opens the Slice page for ${who}`} width={200} height={200} />
+        <div style={{ ...mono, marginTop: 8 }}>{pageUrl}</div>
+        <div style={{ marginTop: 8 }}>
+          <a href={qrData} download={`slice-${info?.ticker || "pool"}-qr.svg`} style={{ fontWeight: 700 }}>
+            Download QR code
+          </a>
+        </div>
+      </div>
+
+      <p style={small}>
+        Slice pages are made from public chain data. Anyone can make one for any pool, so check the pool yourself
+        before staking. <a href="/slice">Make a Slice page for your pool</a>.
+      </p>
+    </div>
+  );
+}
