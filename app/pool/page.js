@@ -111,6 +111,20 @@ export default function PoolPage() {
         <a href="/pool.json"><span style={mono}>/pool.json</span></a>.
       </p>
 
+      <h2 style={h2}>Share NLANE</h2>
+      <p style={p}>
+        Know someone who holds ADA? This QR code opens this page, so they can read about the pool and stake from
+        any wallet. Use it on cards, flyers or videos.
+      </p>
+      <div style={{ ...box, textAlign: "center" }}>
+        <img src="/nlane-qr.png" alt="QR code that opens nightlaneloads.com/pool" width={200} height={200} />
+        <div style={{ marginTop: 10 }}>
+          <a href="/nlane-qr.png" download="nlane-pool-qr.png" style={{ fontWeight: 700 }}>
+            Download QR code
+          </a>
+        </div>
+      </div>
+
       <p style={{ ...p, fontSize: 13, color: "#6b7280", marginTop: 28 }}>
         Staking ADA isn&apos;t a bank deposit or an investment product. Rewards aren&apos;t guaranteed and can
         vary from epoch to epoch.
