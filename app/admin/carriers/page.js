@@ -17,10 +17,13 @@ export default function AdminCarriers() {
         fetch("/api/admin/carriers")
           .then((r) => {
                     if (r.status === 401) throw new Error("unauthorized");
-                    return r.json();
+                    return r.json().then((d) => {
+                          if (!r.ok || !Array.isArray(d.carriers)) throw new Error(d.error || `HTTP ${r.status}`);
+                          return d;
+                    });
           })
           .then((d) => setCarriers(d.carriers))
-          .catch(() => setError("unauthorized"));
+          .catch((e) => setError(e.message === "unauthorized" ? "unauthorized" : e.message || "failed"));
   }
 
   useEffect(load, []);
@@ -59,7 +62,16 @@ export default function AdminCarriers() {
   </div>
     );
 }
-  if (!carriers) return <p style={{ color: "#4b5568" }}>Loading...</p>;
+  if (!carriers) return (
+        <div>
+          <p style={{ margin: "0 0 12px" }}>
+            <a href="/admin/prospect-check" style={{ color: "#1d4ed8", fontWeight: 700 }}>Prospect check &rarr;</a>
+          </p>
+          {error
+            ? <p style={{ color: "#991b1b" }}>Couldn&apos;t load carriers: {error}</p>
+            : <p style={{ color: "#4b5568" }}>Loading...</p>}
+        </div>
+  );
 
   return (
         <div>
