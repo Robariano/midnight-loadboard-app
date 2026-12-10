@@ -117,7 +117,7 @@ export default async function SharedDocuments({ params }) {
       {documents.map((d) => (
         <a
           key={d.id}
-          href={d.file_url}
+          href={d.file_url || "/verify/document"}
           target="_blank"
           rel="noopener noreferrer"
           style={{
@@ -132,6 +132,11 @@ export default async function SharedDocuments({ params }) {
             </span>
           </div>
           {d.notes && <p style={{ color: "#4b5568", fontSize: 13, margin: "4px 0 0" }}>{d.notes}</p>}
+          {!d.file_url && (
+            <p style={{ color: "#4b5568", fontSize: 12, margin: "4px 0 0" }}>
+              Kept by the carrier, not stored on Nightlane. Ask them for the file, then check it against its fingerprint here.
+            </p>
+          )}
           {d.chain?.status === "recorded" && (
             <p style={{ color: "#166534", fontSize: 12, margin: "6px 0 0" }}>
               ✓ Fingerprint recorded on Cardano on {d.chain.on}. Check this file is unchanged at nightlaneloads.com/verify/document

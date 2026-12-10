@@ -48,6 +48,10 @@ export async function POST(req, { params }) {
     return Response.json({ error: "Document not found." }, { status: 404 });
   }
 
+  if (!doc.file_url) {
+    return Response.json({ error: "This document is kept on your device (fingerprint only), so there's no file to email. Send the file yourself; the broker can check it at nightlaneloads.com/verify/document." }, { status: 400 });
+  }
+
   const { data: carrier } = await supabase
     .from("carriers")
     .select("company_name")
