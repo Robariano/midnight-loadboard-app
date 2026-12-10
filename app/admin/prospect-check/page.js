@@ -8,9 +8,12 @@ const input = {
 const row = { display: "flex", justifyContent: "space-between", gap: 12, padding: "8px 0", borderBottom: "1px solid #eef0f3", fontSize: 15 };
 
 // Plain-words read of the snapshot: who is this, and is it worth a call?
-function verdict(s) {
+function verdict(s, dockets) {
   if (s.outOfService) return { color: "#991b1b", text: "Out of service. Skip for now." };
   if (!s.allowToOperate) return { color: "#991b1b", text: "Not authorized to operate. Can't haul for brokers right now." };
+  if (!dockets?.length) {
+    return { color: "#991b1b", text: "No MC number. Probably local, in-state or hauling its own goods. Can't book broker loads, so skip." };
+  }
   const pu = s.powerUnits;
   if (pu === 1) return { color: "#166534", text: "1 truck. Likely an owner-operator. Good prospect." };
   if (pu >= 2 && pu <= 5) return { color: "#166534", text: `${pu} trucks. Small fleet. Good prospect.` };
@@ -49,7 +52,7 @@ export default function ProspectCheck() {
   }
 
   const s = result?.snapshot;
-  const v = s && verdict(s);
+  const v = s && verdict(s, result.dockets);
   const name = s && (s.dbaName ? `${s.legalName} (${s.dbaName})` : s.legalName);
   const authLabel = s && (s.authorityUnknown ? "Unknown" : s.authorities.map((a) => a.type).join(", ") || "None");
 
