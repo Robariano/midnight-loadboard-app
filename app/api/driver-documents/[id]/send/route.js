@@ -1,6 +1,7 @@
 import { getServiceClient } from "../../../../../lib/supabase";
 import { getCarrierIdFromRequest } from "../../../../../lib/carrier-auth";
 import { sendDocumentEmail } from "../../../../../lib/email";
+import { freshFileUrl } from "../../../../../lib/documentFiles";
 
 // Lets a carrier email one of their own saved documents (BOL, rate con,
 // lumper receipt, POD, etc.) straight to a factoring company, broker, or
@@ -63,7 +64,7 @@ export async function POST(req, { params }) {
       recipientEmail,
       carrier?.company_name || "A Nightlane carrier",
       doc.document_type,
-      doc.file_url,
+      await freshFileUrl(supabase, doc.file_url, 60 * 60 * 24 * 7),
       note
     );
   } catch (err) {

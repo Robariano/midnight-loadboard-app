@@ -1,5 +1,6 @@
 import { getServiceClient } from "../../../../lib/supabase";
 import { getCarrierIdFromRequest } from "../../../../lib/carrier-auth";
+import { storagePathOf } from "../../../../lib/documentFiles";
 
 const DOCUMENT_TYPES = ["Bill of Lading", "Rate Confirmation", "Lumper Receipt", "Invoice", "Proof of Delivery", "Inspection Report", "Insurance Certificate", "W-9", "MC Authority Letter", "Notice of Assignment (Factoring)", "Medical Card", "Carrier Profile", "Other"];
 
@@ -44,7 +45,7 @@ export async function DELETE(req, { params }) {
   const { error } = await supabase.from("driver_documents").delete().eq("id", doc.id);
   if (error) return Response.json({ error: error.message }, { status: 500 });
 
-  const m = String(doc.file_url || "").match(/\/object\/sign\/driver-documents\/([^?]+)/);
-  if (m) await supabase.storage.from("driver-documents").remove([decodeURIComponent(m[1])]).catch(() => null);
+  const path = storagePathOf(doc.file_url);
+  if (path) await supabase.storage.from("driver-documents").remove([path]).catch(() => null);
   return Response.json({ ok: true });
 }

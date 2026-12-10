@@ -1,5 +1,6 @@
 import { documentStatus } from "../../../lib/documentFingerprint";
 import { getServiceClient } from "../../../lib/supabase";
+import { freshFileUrl } from "../../../lib/documentFiles";
 
 // Private, single-recipient view of a carrier's verification status and
 // documents - reached only via an unguessable link the carrier generated
@@ -58,7 +59,8 @@ async function getDocuments(carrierId, documentIds) {
   const { data } = await query;
   const docs = data || [];
   const chain = await Promise.all(docs.map((d) => (d.sha256 ? documentStatus(d.sha256).catch(() => null) : null)));
-  return docs.map((d, i) => ({ ...d, chain: chain[i] }));
+  const links = await Promise.all(docs.map((d) => freshFileUrl(supabase, d.file_url)));
+  return docs.map((d, i) => ({ ...d, file_url: links[i], chain: chain[i] }));
 }
 
 function NoticeCard({ children }) {

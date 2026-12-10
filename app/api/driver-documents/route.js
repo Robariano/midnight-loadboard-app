@@ -1,6 +1,7 @@
 import { getServiceClient } from "../../../lib/supabase";
 import { getCarrierIdFromRequest } from "../../../lib/carrier-auth";
 import { documentStatus, fingerprintBytes, queueDocumentFingerprint } from "../../../lib/documentFingerprint";
+import { freshFileUrl } from "../../../lib/documentFiles";
 
 // Private, per-carrier document storage. A driver uploads a file once and
 // gets a reliable, timestamped record of it - fast, no wallet, no minting.
@@ -36,7 +37,8 @@ export async function GET(req) {
   }
 
   const chain = await Promise.all((data || []).map((d) => (d.sha256 ? documentStatus(d.sha256).catch(() => null) : null)));
-  const documents = (data || []).map((d, i) => ({ ...d, chain: chain[i], sends: sendsByDocument[d.id] || [] }));
+  const links = await Promise.all((data || []).map((d) => freshFileUrl(supabase, d.file_url)));
+  const documents = (data || []).map((d, i) => ({ ...d, file_url: links[i], chain: chain[i], sends: sendsByDocument[d.id] || [] }));
   return Response.json({ documents });
 }
 
@@ -98,18 +100,12 @@ export async function POST(req) {
 
   if (uploadError) return Response.json({ error: uploadError.message }, { status: 500 });
 
-    const { data: urlData, error: urlError } = await supabase.storage
-    .from("driver-documents")
-    .createSignedUrl(filePath, 60 * 60 * 24 * 365);
-
-  if (urlError) return Response.json({ error: urlError.message }, { status: 500 });
-
   const { data, error } = await supabase
     .from("driver_documents")
     .insert({
       carrier_id: carrierId,
       document_type: documentType,
-      file_url: urlData.signedUrl,      original_filename: file.name,
+      file_url: `path:${filePath}`,      original_filename: file.name,
       notes: notes || null,
     })
     .select()
@@ -124,5 +120,6 @@ export async function POST(req) {
     data.sha256 = sha256;
     await queueDocumentFingerprint(sha256);
   }
+  data.file_url = await freshFileUrl(supabase, data.file_url);
   return Response.json({ document: data }, { status: 201 });
 }
