@@ -123,6 +123,12 @@ export default async function SlicePoolPage({ params }) {
         Slice pages are made from public chain data. Anyone can make one for any pool, so check the pool yourself
         before staking. <a href="/slice">Make a Slice page for your pool</a>.
       </p>
+      {id !== "pool1yd0l00uu54mdrhakflfh4dqxzqtfsv2zqxlzww3e27xk2962mhj" && (
+        <p style={small}>
+          Slice is free. If it helped you, you can also{" "}
+          <a href="/slice/pool1yd0l00uu54mdrhakflfh4dqxzqtfsv2zqxlzww3e27xk2962mhj">add a slice for NLANE</a>, the pool of the dispatcher who built it. Totally optional.
+        </p>
+      )}
     </div>
   );
 }
