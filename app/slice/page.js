@@ -29,6 +29,10 @@ export default function SlicePage() {
         <a href="/slice/pool1yd0l00uu54mdrhakflfh4dqxzqtfsv2zqxlzww3e27xk2962mhj">Nightlane Pool [NLANE]</a>, run by
         the truck dispatcher who started Slice.
       </p>
+      <p style={small}>
+        Slice is free for every pool. If it helped you, you can{" "}
+        <a href="/slice/pool1yd0l00uu54mdrhakflfh4dqxzqtfsv2zqxlzww3e27xk2962mhj">add a slice for NLANE</a> as a thank-you. Totally optional.
+      </p>
     </div>
   );
 }

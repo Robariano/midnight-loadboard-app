@@ -91,6 +91,10 @@ export default function RootLayout({ children }) {
             <a href="/nightwatch" style={footLink}>Nightwatch (for brokers)</a>
           </div>
           <div>
+            These tools are free. If they helped you and you hold ADA, 
+            <a href="/slice/pool1yd0l00uu54mdrhakflfh4dqxzqtfsv2zqxlzww3e27xk2962mhj" style={{ ...footLink, fontWeight: 700 }}>add a slice for NLANE</a>. Totally optional.
+          </div>
+          <div>
             <a href="/privacy-policy" style={footLink}>Privacy Policy &amp; SMS Consent</a>
             {" · "}
             <a href="/terms-of-service" style={footLink}>Terms of Service</a>
