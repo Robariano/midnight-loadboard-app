@@ -90,6 +90,25 @@ export default async function SlicePoolPage({ params }) {
         </li>
       </ul>
 
+      <h2 style={h2}>New to staking?</h2>
+      <p style={p}>
+        If your wallet isn&apos;t staked to any pool yet, you don&apos;t need a slice. You can stake your whole wallet
+        to {who}, or split it between {who} and a bigger pool so rewards come more steadily. Either way:
+      </p>
+      <ul style={{ ...p, paddingLeft: 20 }}>
+        <li style={{ marginBottom: 8 }}>Your ADA stays in your wallet. You can spend or move it any time.</li>
+        <li style={{ marginBottom: 8 }}>
+          Staking needs a one-time 2 ADA deposit (you get it back if you stop) and a small network fee.
+        </li>
+        <li style={{ marginBottom: 8 }}>
+          Rewards start about 15 to 20 days after you stake, then arrive every 5 days when the pool makes blocks.
+          Small pools may skip some epochs.
+        </li>
+        <li style={{ marginBottom: 8 }}>
+          In Lace: go to Staking, choose Browse pools, search for {who}, and follow the steps.
+        </li>
+      </ul>
+
       <p style={small}>
         Brand-new pools may not show up in every wallet&apos;s pool search right away, including Lace. If you
         can&apos;t find {who} by name or pool ID, try another wallet.
