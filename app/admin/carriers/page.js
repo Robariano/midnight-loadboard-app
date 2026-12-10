@@ -68,6 +68,8 @@ export default function AdminCarriers() {
         Approve carriers after checking their submitted CDL, insurance, and authority links.
           </p>
       <p style={{ color: "#4b5568", marginBottom: 20 }}>
+        <a href="/admin/prospect-check" style={{ color: "#1d4ed8", fontWeight: 700 }}>Prospect check &rarr;</a>
+        {" "}&middot;{" "}
         <a href="/admin/flags" style={{ color: "#1d4ed8" }}>View coverage flags &rarr;</a>
         {" "}&middot;{" "}
         <a href="/admin/dispatch-leads" style={{ color: "#1d4ed8" }}>View dispatcher leads &rarr;</a>
