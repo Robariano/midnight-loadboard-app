@@ -1,5 +1,6 @@
 import { documentStatus } from "../../../lib/documentFingerprint";
 import { getServiceClient } from "../../../lib/supabase";
+import { freshFileUrl } from "../../../lib/documentFiles";
 
 // Private, single-recipient view of a carrier's verification status and
 // documents - reached only via an unguessable link the carrier generated
@@ -58,7 +59,8 @@ async function getDocuments(carrierId, documentIds) {
   const { data } = await query;
   const docs = data || [];
   const chain = await Promise.all(docs.map((d) => (d.sha256 ? documentStatus(d.sha256).catch(() => null) : null)));
-  return docs.map((d, i) => ({ ...d, chain: chain[i] }));
+  const links = await Promise.all(docs.map((d) => freshFileUrl(supabase, d.file_url)));
+  return docs.map((d, i) => ({ ...d, file_url: links[i], chain: chain[i] }));
 }
 
 function NoticeCard({ children }) {
@@ -117,7 +119,7 @@ export default async function SharedDocuments({ params }) {
       {documents.map((d) => (
         <a
           key={d.id}
-          href={d.file_url}
+          href={d.file_url || "/verify/document"}
           target="_blank"
           rel="noopener noreferrer"
           style={{
@@ -132,6 +134,11 @@ export default async function SharedDocuments({ params }) {
             </span>
           </div>
           {d.notes && <p style={{ color: "#4b5568", fontSize: 13, margin: "4px 0 0" }}>{d.notes}</p>}
+          {!d.file_url && (
+            <p style={{ color: "#4b5568", fontSize: 12, margin: "4px 0 0" }}>
+              Kept by the carrier, not stored on Nightlane. Ask them for the file, then check it against its fingerprint here.
+            </p>
+          )}
           {d.chain?.status === "recorded" && (
             <p style={{ color: "#166534", fontSize: 12, margin: "6px 0 0" }}>
               ✓ Fingerprint recorded on Cardano on {d.chain.on}. Check this file is unchanged at nightlaneloads.com/verify/document

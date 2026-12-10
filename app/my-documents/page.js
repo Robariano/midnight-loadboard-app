@@ -2,6 +2,15 @@
 import { useState, useEffect } from "react";
 import DispatchNudge from "../shared/DispatchNudge";
 
+// W-9s carry tax IDs or Social Security numbers, so they can only be saved as
+// a fingerprint; the file stays on the carrier's device.
+const FINGERPRINT_ONLY_TYPES = ["W-9"];
+
+async function sha256OfFile(file) {
+  const digest = await crypto.subtle.digest("SHA-256", await file.arrayBuffer());
+  return [...new Uint8Array(digest)].map((b) => b.toString(16).padStart(2, "0")).join("");
+}
+
 const DOCUMENT_TYPES = ["Bill of Lading", "Rate Confirmation", "Lumper Receipt", "Invoice", "Proof of Delivery", "Inspection Report", "Insurance Certificate", "W-9", "MC Authority Letter", "Notice of Assignment (Factoring)", "Medical Card", "Carrier Profile", "Other"];
 
 export default function MyDocuments() {
@@ -9,6 +18,7 @@ export default function MyDocuments() {
     const [documentType, setDocumentType] = useState(DOCUMENT_TYPES[0]);
     const [notes, setNotes] = useState("");
     const [file, setFile] = useState(null);
+    const [keepLocal, setKeepLocal] = useState(false);
     const [status, setStatus] = useState(null);
     const [error, setError] = useState(null);
 
@@ -92,15 +102,22 @@ export default function MyDocuments() {
         if (!file) { setError("Choose a file first."); return; }
         setStatus("uploading");
         setError(null);
+        const fingerprintOnly = keepLocal || FINGERPRINT_ONLY_TYPES.includes(documentType);
         const formData = new FormData();
-        formData.append("file", file);
         formData.append("document_type", documentType);
         formData.append("notes", notes);
+        if (fingerprintOnly) {
+                formData.append("sha256", await sha256OfFile(file));
+                formData.append("original_filename", file.name);
+        } else {
+                formData.append("file", file);
+        }
         const res = await fetch("/api/driver-documents", { method: "POST", body: formData });
         const data = await res.json().catch(() => ({}));
         if (res.ok) {
                 setFile(null);
                 setNotes("");
+                setKeepLocal(false);
                 setStatus("done");
                 loadDocuments();
         } else {
@@ -114,8 +131,9 @@ export default function MyDocuments() {
       <div>
         <h1 style={{ color: "#14181f" }}>My Documents</h1>
         <p style={{ color: "#4b5568", marginBottom: 24 }}>
-          A private, timestamped record of your own paperwork: W-9, insurance, authority letter, rate
-          confirmations, delivery receipts. Only you can see these, and you can send a broker a private
+          A private, timestamped record of your own paperwork: insurance, authority letter, rate
+          confirmations, delivery receipts. Sensitive files like a W-9 stay on your device; Nightlane keeps
+          only their fingerprint. Only you can see these, and you can send a broker a private
           link instead of emailing attachments.
         </p>
         <div style={{
@@ -183,6 +201,26 @@ export default function MyDocuments() {
           an existing file instead.
         </p>
 
+        <label style={{ display: "flex", gap: 8, alignItems: "flex-start", fontSize: 13, color: "#14181f", marginBottom: 6 }}>
+          <input type="checkbox"
+            checked={keepLocal || FINGERPRINT_ONLY_TYPES.includes(documentType)}
+            disabled={FINGERPRINT_ONLY_TYPES.includes(documentType)}
+            onChange={(e) => setKeepLocal(e.target.checked)} style={{ marginTop: 3 }} />
+          <span>
+            <strong>Keep the file on my device.</strong> Nightlane saves only its fingerprint (with the date on
+            Cardano), not the file. You send the file yourself, and anyone can check it&apos;s unchanged.
+          </span>
+        </label>
+        <p style={{ fontSize: 12, color: "#8a92a0", margin: "0 0 12px 24px" }}>
+          {FINGERPRINT_ONLY_TYPES.includes(documentType)
+            ? "A W-9 has your tax ID, so it's always kept on your device. Only the fingerprint is saved."
+            : "Use this for anything you'd rather not store online."}
+        </p>
+        <p style={{ fontSize: 12, color: "#991b1b", margin: "0 0 12px" }}>
+          Never upload a file showing a Social Security number, tax ID, bank account or card number unless you
+          choose &quot;Keep the file on my device.&quot;
+        </p>
+
         <label style={{ display: "block", fontSize: 13, color: "#4b5568", marginBottom: 6 }}>
           Notes (optional)
         </label>
@@ -197,7 +235,7 @@ export default function MyDocuments() {
           background: "#1d4ed8", color: "#fff", border: "none", borderRadius: 6,
           padding: "10px 18px", fontSize: 14, fontWeight: 700, cursor: "pointer",
         }}>
-          {status === "uploading" ? "Uploading..." : "Save Document"}
+          {status === "uploading" ? "Saving..." : "Save Document"}
         </button>
         {error && <p style={{ color: "#991b1b", marginTop: 10, fontSize: 13 }}>{error}</p>}
       </form>
@@ -231,11 +269,17 @@ export default function MyDocuments() {
           )}
           {d.notes && <p style={{ fontSize: 13, color: "#4b5568", margin: "0 0 6px" }}>{d.notes}</p>}
           <div style={{ display: "flex", gap: 14, alignItems: "center", marginBottom: (d.sends && d.sends.length) ? 8 : 0 }}>
-            <a href={d.file_url} target="_blank" rel="noopener noreferrer" style={{
-              color: "#1d4ed8", fontSize: 13, fontWeight: 700, textDecoration: "none",
-            }}>
-              View file
-            </a>
+            {d.file_url ? (
+              <a href={d.file_url} target="_blank" rel="noopener noreferrer" style={{
+                color: "#1d4ed8", fontSize: 13, fontWeight: 700, textDecoration: "none",
+              }}>
+                View file
+              </a>
+            ) : (
+              <span style={{ fontSize: 12, color: "#4b5568" }} title="Only the fingerprint is saved on Nightlane">
+                Kept on your device (fingerprint only)
+              </span>
+            )}
             <select value={d.document_type} onChange={(e) => changeType(d.id, e.target.value)} title="Change type"
               style={{ border: "1px solid #e2e5ea", borderRadius: 6, padding: "3px 6px", fontSize: 12, color: "#4b5568", background: "#fff" }}>
               {DOCUMENT_TYPES.map((t) => <option key={t} value={t}>{t}</option>)}
@@ -334,8 +378,8 @@ export default function MyDocuments() {
 
       <DispatchNudge
         title={["W-9", "Insurance Certificate", "MC Authority Letter"].every((t) => (documents || []).some((d) => d.document_type === t))
-          ? "Your W-9, insurance and authority letter are already here"
-          : "Keep your W-9, insurance and authority letter here"}
+          ? "Your W-9 fingerprint, insurance and authority letter are already here"
+          : "Keep your insurance and authority letter here, and your W-9's fingerprint"}
         body="That's everything a dispatcher needs to start booking. Steady Wake Dispatch finds the loads, negotiates the rates and handles broker setup."
       />
     </div>
