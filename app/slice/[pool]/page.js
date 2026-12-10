@@ -37,7 +37,8 @@ export default async function SlicePoolPage({ params }) {
   return (
     <div style={wrap}>
       <p style={{ ...small, marginBottom: 4 }}>Slice (beta), a free tool for small Cardano pools</p>
-      <h1 style={h1}>Keep your pool. Just add a small slice for {who}.</h1>
+      <h1 style={h1}>Keep your pool. Add a slice for {who}.</h1>
+      <p style={{ ...p, fontWeight: 700 }}>No switching, no smart contract, no new token. Just your wallet.</p>
       {info?.name ? <p style={{ ...p, fontWeight: 600 }}>{info.name}</p> : null}
       {retired ? (
         <p style={{ ...p, color: "#991b1b" }}>
