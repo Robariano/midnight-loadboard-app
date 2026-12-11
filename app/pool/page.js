@@ -1,3 +1,4 @@
+import { GC_DELEGATE_URL } from "../../lib/nlaneDelegate";
 // Public page for Nightlane Pool [NLANE], Rob's Cardano stake pool.
 // The pool facts here must match the on-chain registration (pledge, cost,
 // margin) and public/pool.json. If the pool is updated on-chain, update this.
@@ -13,9 +14,7 @@ const POOL_ID = "pool1yd0l00uu54mdrhakflfh4dqxzqtfsv2zqxlzww3e27xk2962mhj";
 // One-tap delegation for the GameChanger wallet. Built from
 // docs/pool/nlane-delegate.gcscript (the wallet's own "Delegate to pool"
 // example with NLANE's pool key hash 235ff7bf...8d65), gzip + base64url
-// encoded. public/delegate-nlane-qr.svg is a QR code of this same link.
-const GC_DELEGATE_URL =
-  "https://wallet.gamechanger.finance/api/2/run/1-H4sIAAAAAAAC_61UwU7jMBD9FSsXQKoqSmkLe4valUC7qhDbC6o4TOJJajW1u_YEGlX59x0nDSRQYLXaU-vxmzczzy-zD0hRhsG3YIYZpkAoyIjl_Gc4__4Y9AKJLrZqS8poxoSRyckDZAMuTG5FOAt9cK7SFWWgUdwZkzUkPWFzLaJC3JtIhFaBNj0BYg5PhXhCQgtagJaCbB6vhVRuCxSv0AqlxSzn25TxU5MZC9L0xUNT0BEUzoOqFp4hy5AqIj6LmEnjFeei2HIvji8KQWqDfZ4Jd1tjKXQ8kAQCjlj8nSvLKuwDbcj_1HyLYou3PPgyiHKr0TI0VQkFj2Uv0EjPxq4XkDLPBpTmQMBx4hyO1LJV3MS5nnNjpL_JwFVAlsVHJW5RS9SxQufP7_JrWJxbi5pCKS26NjBFmnbvmBvqv7c6MS3oBmJrGspgz5nhK-6Uj6cnMbD2_XZP_W7lk7Oz0lfwsv7A4gbcqlXhoOcTZLk_XgxHSTKJkusYRpOxHMgkGl8mcjiB6PJ8PDgfjK-vhoPLi_NBhBeTIQyvR5MrOR4FZekFwlQ5suDNN0VLrToxH1WiYrYgl4sPl2ulJV_-IljjfSuZIds8OnR7g7vD8EenbSnXZ4sxZXpIPPGDl_6TqLz_L03NXlL_X0udp_iCqYVspqHdZ66LcpXJZjO0cFV8sWPg5-uDdpV3X4XhYss68L7Vt-9dtdj7CN19hgr72AtMtaqqkSAnM80QdNPCfccUjOGVg2VlNadSfWRMH16wQP7RCVSG8g7tRjlX5yeQOTxIuOw0x6F-RzuO8Ai-S787XB5tFB0rWF3UJSvad6ztTus3ZL5Ead5XxUef-r7ZB5954-1nXla76xmsDL9Oblu0k1TzeNfiXXtj_LVHvQ5HUo4K_GLrsvwDQndO-9gGAAA?networkTag=mainnet";
+// encoded. The link lives in lib/nlaneDelegate.js; the QR opens /go/nlane.
 
 const wrap = { maxWidth: 760, margin: "0 auto" };
 const p = { color: "#374151", fontSize: 15, lineHeight: 1.65, margin: "0 0 12px" };
