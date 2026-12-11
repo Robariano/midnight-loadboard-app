@@ -24,7 +24,7 @@ export default function RequestForm() {
       <div style={{ background: "#eff6ff", border: "1px solid #bfdbfe", borderRadius: 12, padding: 16 }}>
         <p style={{ margin: "0 0 6px", fontWeight: 700, color: "#1e3a8a" }}>Request sent</p>
         <p style={{ margin: 0, fontSize: 14, color: "#374151", lineHeight: 1.6 }}>
-          Nightlane will ask the carrier to approve it. Once they do, the proof is made on Midnight. Check back with
+          Nightlane texts the carrier a link to approve it. Once they do, the proof is made on Midnight. Check back with
           the request &ldquo;<b>{state.done}</b>&rdquo; in the box above.
         </p>
       </div>
