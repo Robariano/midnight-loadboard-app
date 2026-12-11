@@ -1,5 +1,5 @@
 import SliceForm from "./_SliceForm";
-import { wrap, p, h1, h2, small } from "./_styles";
+import { wrap, p, h1, h2, small, eyebrow, tagline } from "./_styles";
 
 export const metadata = {
   title: "Slice | Keep your pool. Add a slice for mine.",
@@ -10,9 +10,9 @@ export const metadata = {
 export default function SlicePage() {
   return (
     <div style={wrap}>
-      <p style={{ ...small, marginBottom: 4 }}>Free tool for small Cardano pools (beta)</p>
+      <p style={eyebrow}>Free tool for small Cardano pools (beta)</p>
       <h1 style={h1}>Keep your pool. Add a slice for mine.</h1>
-      <p style={{ ...p, fontWeight: 700 }}>No switching, no smart contract, no new token. Just your wallet.</p>
+      <p style={tagline}>No switching, no smart contract, no new token. Just your wallet.</p>
       <p style={p}>
         Most ADA holders are already staked and happy with their pool, so asking them to switch rarely works. Cardano
         lets one wallet stake to more than one pool. Slice gives your pool a page that asks for a small slice instead,

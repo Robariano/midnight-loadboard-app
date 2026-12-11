@@ -31,7 +31,7 @@ export default function SliceForm() {
         style={{ ...mono, width: "100%", padding: 12, border: "1px solid #e2e5ea", borderRadius: 6, fontSize: 16 }}
       />
       {err ? <p style={{ color: "#991b1b", fontSize: 13, margin: "6px 0 0" }}>{err}</p> : null}
-      <button type="submit" style={{ marginTop: 10, background: "#14181f", color: "#fff", border: 0, padding: "12px 20px", borderRadius: 8, fontWeight: 700, cursor: "pointer" }}>
+      <button type="submit" style={{ marginTop: 10, background: "#1d4ed8", color: "#fff", border: 0, padding: "12px 20px", borderRadius: 8, fontWeight: 700, cursor: "pointer" }}>
         Make my Slice page
       </button>
     </form>
