@@ -56,16 +56,19 @@ export default async function SlicePoolPage({ params }) {
         <div style={mono}>{id}</div>
         {info ? (
           <div style={{ fontSize: 13, color: "#374151", marginTop: 8 }}>
-            {info.delegators != null ? `${info.delegators} delegators` : null}
-            {info.liveStake != null ? ` · ${Math.round(info.liveStake).toLocaleString("en-US")} ADA live stake` : null}
-            {info.margin != null ? ` · ${(info.margin * 100).toFixed(2).replace(/\.00$/, "")}% margin` : null}
-            {info.fixedCost != null ? ` · ${Math.round(info.fixedCost)} ADA fixed fee` : null}
+            {/* Live stake and delegator counts from Koios can lag by days, so they
+                aren't shown here; the explorer links below have current figures. */}
+            {[
+              info.margin != null ? `${(info.margin * 100).toFixed(2).replace(/\.00$/, "")}% margin` : null,
+              info.fixedCost != null ? `${Math.round(info.fixedCost)} ADA fixed fee` : null,
+              info.pledge != null ? `${Math.round(info.pledge).toLocaleString("en-US")} ADA pledge` : null,
+            ].filter(Boolean).join(" · ")}
           </div>
         ) : (
           <div style={{ fontSize: 13, color: "#6b7280", marginTop: 8 }}>Pool details couldn&apos;t be loaded right now.</div>
         )}
         <div style={{ fontSize: 13, marginTop: 8 }}>
-          Check it yourself:{" "}
+          Live stake and delegators:{" "}
           <a href={`https://pool.pm/${id}`} target="_blank" rel="noopener noreferrer">pool.pm</a>
           {" · "}
           <a href={`https://cexplorer.io/pool/${id}`} target="_blank" rel="noopener noreferrer">Cexplorer</a>
