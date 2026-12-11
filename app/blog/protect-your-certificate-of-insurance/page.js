@@ -131,7 +131,7 @@ export default function CoiTheftPost() {
       <h2 style={h2}>Where this is heading</h2>
       <p style={p}>
         Brokers need proof of insurance, but every copy of a COI you send is a copy that can be stolen. Nightlane now
-        lets a carrier prove privately that its coverage meets a broker&apos;s minimum, and that a van and driver are on
+        lets a carrier prove privately that its coverage meets a broker&apos;s minimum, and that a truck or van and its driver are on
         the policy, so the COI only goes where it&apos;s really needed. Brokers can also{" "}
         <a href="/verify/document">check that a COI is real and unchanged</a>. Try the{" "}
         <a href="/coverage-check">Private Coverage Check</a>.
