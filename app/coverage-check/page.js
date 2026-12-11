@@ -98,7 +98,7 @@ export default async function CoverageCheckPage({ searchParams }) {
     <div style={{ maxWidth: 720 }}>
       <h1 style={{ color: "#14181f", marginBottom: 8 }}>Private Coverage Check</h1>
       <p style={p}>
-        Confirm a carrier&apos;s insurance, van and driver <b>privately, in seconds</b>, before you book. Nightlane
+        Confirm a carrier&apos;s insurance, vehicles and drivers <b>privately, in seconds</b>, before you book. Nightlane
         confirms the coverage with the carrier&apos;s insurance agent once. After that, the carrier answers your request
         with a zero-knowledge proof on the Midnight blockchain. You see whether they meet your numbers, and that FMCSA
         shows them allowed to operate, and nothing else: no policy, insurer or exact limits passed around in emails where
@@ -165,9 +165,9 @@ export default async function CoverageCheckPage({ searchParams }) {
 
       {vehicle && (
         <div style={{ background: "#f0fdf4", border: "1px solid #bbf7d0", borderRadius: 12, padding: 16, marginBottom: 16 }}>
-          <p style={{ margin: "0 0 6px", fontWeight: 800, color: "#166534", fontSize: 18 }}>✓ Yes, this van is on the policy</p>
+          <p style={{ margin: "0 0 6px", fontWeight: 800, color: "#166534", fontSize: 18 }}>✓ Yes, this vehicle is on the policy</p>
           <p style={{ ...p, margin: "0 0 8px" }}>
-            DOT <b>{vehicle.dot}</b>&apos;s van{vehicle.vinLast6 ? <> with VIN ending <b>{vehicle.vinLast6}</b></> : null} is on its
+            DOT <b>{vehicle.dot}</b>&apos;s vehicle{vehicle.vinLast6 ? <> with VIN ending <b>{vehicle.vinLast6}</b></> : null} is on its
             insurance policy, good through <b>{vehicle.coveredThrough}</b>.
           </p>
           <p style={{ margin: 0, fontSize: 13, color: "#6b7280" }}>
@@ -234,7 +234,7 @@ export default async function CoverageCheckPage({ searchParams }) {
       </p>
       <p style={{ fontSize: 12, color: "#6b7280", marginTop: 16, wordBreak: "break-all" }}>
         Insurance proofs: contract {stats?.config?.contractAddressV2 || stats?.config?.contractAddress || "(unavailable)"} on Midnight {stats?.config?.network || "preview"}.
-        {!demo && vehicleConfig().contractAddress ? <> Van proofs: contract {vehicleConfig().contractAddress}. Driver proofs: contract {driverConfig().contractAddress}.</> : null} Public
+        {!demo && vehicleConfig().contractAddress ? <> Vehicle proofs: contract {vehicleConfig().contractAddress}. Driver proofs: contract {driverConfig().contractAddress}.</> : null} Public
         FMCSA checks stay on Cardano: <a href="/verify">Verified on Cardano</a>.
       </p>
     </div>

@@ -38,11 +38,11 @@ export default async function ApprovePage({ params }) {
         <>
           <p style={p}>
             Request <b>&ldquo;{r.request_text}&rdquo;</b> for DOT <b>{r.dot_number}</b>. The broker wants to know that the
-            van with VIN ending <b>{String(r.vin).slice(-6)}</b> is on your insurance policy through <b>{r.covered_through}</b>.
+            vehicle with VIN ending <b>{String(r.vin).slice(-6)}</b> is on your insurance policy through <b>{r.covered_through}</b>.
           </p>
           <p style={p}>
             If you approve, Nightlane proves it on the Midnight blockchain from what it confirmed with your insurance agent.
-            The broker sees only <b>yes, this van is on the policy</b>. Your certificate of insurance, insurer, policy number
+            The broker sees only <b>yes, this vehicle is on the policy</b>. Your certificate of insurance, insurer, policy number
             and the rest of your vehicles are never shown or sent.
           </p>
         </>
