@@ -2,7 +2,7 @@ import { notFound } from "next/navigation";
 import QRCode from "qrcode";
 import { isPoolId } from "../../../lib/poolId";
 import { koiosPool } from "../../../lib/koios";
-import { wrap, p, h1, h2, mono, box, small } from "../_styles";
+import { wrap, p, h1, h2, mono, box, small, eyebrow, tagline, idBox } from "../_styles";
 
 export const revalidate = 3600;
 
@@ -36,9 +36,9 @@ export default async function SlicePoolPage({ params }) {
 
   return (
     <div style={wrap}>
-      <p style={{ ...small, marginBottom: 4 }}>Slice (beta), a free tool for small Cardano pools</p>
+      <p style={eyebrow}>Slice (beta), a free tool for small Cardano pools</p>
       <h1 style={h1}>Keep your pool. Add a slice for {who}.</h1>
-      <p style={{ ...p, fontWeight: 700 }}>No switching, no smart contract, no new token. Just your wallet.</p>
+      <p style={tagline}>No switching, no smart contract, no new token. Just your wallet.</p>
       {info?.name ? <p style={{ ...p, fontWeight: 600 }}>{info.name}</p> : null}
       {retired ? (
         <p style={{ ...p, color: "#991b1b" }}>
@@ -51,7 +51,7 @@ export default async function SlicePoolPage({ params }) {
         your wallet, and you can change it any time.
       </p>
 
-      <div style={box}>
+      <div style={idBox}>
         <div style={{ fontSize: 13, color: "#6b7280", marginBottom: 4 }}>Pool ID (search this in your wallet)</div>
         <div style={mono}>{id}</div>
         {info ? (
