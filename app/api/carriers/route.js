@@ -27,9 +27,11 @@ export async function POST(req) {
                 return Response.json({ error: "Password must be at least 8 characters." }, { status: 400 });
     }
 
-    const { data, error } = await supabase
-            .from("carriers")
-            .insert({
+    if (body.agent_contact_consent !== true) {
+                return Response.json({ error: "Please check the box allowing Nightlane to confirm your coverage with your insurance agent." }, { status: 400 });
+    }
+
+    const row = {
                             company_name: body.company_name,
                             contact_email: body.contact_email,
                             contact_phone: body.contact_phone || null,
@@ -42,9 +44,18 @@ export async function POST(req) {
                             insurance_expiration_date: body.insurance_expiration_date || null,
                             verified_status: "pending",
                             password_hash: hashPassword(body.password),
-            })
-            .select("id, company_name, verified_status")
-            .single();
+                            agent_contact_consent_at: new Date().toISOString(),
+    };
+    const insertRow = (r) => supabase.from("carriers").insert(r).select("id, company_name, verified_status").single();
+    let { data, error } = await insertRow(row);
+    // Until supabase-migration-agent-contact-consent.sql is run, the column
+    // doesn't exist yet: save the sign-up anyway and log it, rather than
+    // turning carriers away.
+    if (error && /agent_contact_consent_at/.test(error.message || "")) {
+                console.error("agent_contact_consent_at column missing; run supabase-migration-agent-contact-consent.sql");
+                const { agent_contact_consent_at, ...rest } = row;
+                ({ data, error } = await insertRow(rest));
+    }
 
     if (error) {
                 console.error(error);

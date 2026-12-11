@@ -30,6 +30,7 @@ export default function GetVerified() {
               insurance_expiration_date: "",
               password: "",
               website: "",
+              agent_contact_consent: false,
       });
       const [confirmPassword, setConfirmPassword] = useState("");
       const [status, setStatus] = useState(null);
@@ -156,6 +157,16 @@ export default function GetVerified() {
                       <label style={labelStyle}>Link to FMCSA / Operating Authority (optional)</label>
         <input style={inputStyle} value={form.authority_link}
           onChange={(e) => update("authority_link", e.target.value)} />
+
+        <label style={{ display: "flex", gap: 10, alignItems: "flex-start", margin: "6px 0 16px", fontSize: 14, color: "#14181f", lineHeight: 1.5 }}>
+          <input type="checkbox" required checked={form.agent_contact_consent}
+            onChange={(e) => update("agent_contact_consent", e.target.checked)}
+            style={{ marginTop: 4, width: 18, height: 18, flexShrink: 0 }} />
+          <span>
+            I allow Nightlane to contact my insurance agent or insurance company to confirm my coverage, drivers and
+            vehicles. I can take this back any time by contacting Nightlane.
+          </span>
+        </label>
 
                       <input type="text" name="website" value={form.website} tabIndex={-1} autoComplete="off"
           aria-hidden="true" style={honeypotStyle}

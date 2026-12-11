@@ -123,6 +123,11 @@ export default function AdminCarriers() {
 {c.insurance_link && <a href={c.insurance_link} target="_blank" style={{ color: "#1d4ed8", marginRight: 12 }}>Insurance</a>}
 {c.authority_link && <a href={c.authority_link} target="_blank" style={{ color: "#1d4ed8" }}>Authority</a>}
   </p>
+          <p style={{ fontSize: 12, margin: "0 0 4px", color: c.agent_contact_consent_at ? "#166534" : "#92400e" }}>
+            {c.agent_contact_consent_at
+              ? `Written OK to contact their insurance agent: ${new Date(c.agent_contact_consent_at).toLocaleDateString("en-US")}`
+              : "No written OK to contact their insurance agent on file. Ask the carrier before calling."}
+          </p>
           <p style={{ fontSize: 12, color: c.open_flag_count > 0 ? "#991b1b" : "#4b5568", margin: "0 0 10px" }}>
             Lifetime flags: {c.lifetime_flag_count} &middot; Open flags: {c.open_flag_count}
 </p>
