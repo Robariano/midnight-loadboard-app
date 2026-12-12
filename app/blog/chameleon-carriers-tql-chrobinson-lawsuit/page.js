@@ -17,8 +17,8 @@ const diffs = [
     body: "Every check is timestamped, so if a carrier selection is ever questioned — by a customer, an insurer, or in a courtroom — there's an actual process to point to, not a memory of what someone glanced at eight months ago.",
   },
   {
-    title: "It will stay live (coming soon)",
-    body: "Planned: authority, insurance, and safety status re-checked continuously, not just at signup — so a lapsed policy or a yanked authority shows up immediately, not the next time someone happens to look.",
+    title: "It stays live (live now in Authority Watch)",
+    body: "Authority, out-of-service status, and liability insurance on file get re-checked every day by our free Authority Watch, not just at signup — so a lapsed policy or a yanked authority shows up immediately, not the next time someone happens to look.",
   },
   {
     title: "It will cross-check for the pattern, not just the name (coming soon)",
@@ -116,8 +116,8 @@ export default function ChameleonCarriersPost() {
         </p>
         <p style={{ color: "#4b5568", fontSize: 14, lineHeight: 1.7, margin: 0 }}>
           That&rsquo;s the gap Nightwatch is being built to close &mdash; three things it&rsquo;s designed to do
-          differently than a one-time FMCSA lookup. The first is live today in the free Nightwatch Lite; the other two
-          are on the way:
+          differently than a one-time FMCSA lookup. The first two are live today (Nightwatch Lite and the free Authority Watch); the
+          pattern cross-check is on the way:
         </p>
       </div>
 
