@@ -1,8 +1,6 @@
 import { getServiceClient } from "../../../lib/supabase";
 import { parseCoverageRequest } from "../../../lib/midnight/coverageRequests";
-import { sendCoverageRequestSMS, looksLikePhoneNumber } from "../../../lib/twilio";
-
-const SITE = process.env.APP_BASE_URL || "https://www.nightlaneloads.com";
+import { textCarrierApproveLink } from "../../../lib/coverageNotify";
 
 export const dynamic = "force-dynamic";
 
@@ -36,23 +34,7 @@ export async function POST(req) {
   }
   // Text the carrier the approve link right away. Best effort: the request is
   // already saved, and it still shows on the admin page if the text fails.
-  let carrierTexted = false;
-  try {
-    const { data: carrier } = await supabase
-      .from("carriers")
-      .select("contact_phone")
-      .eq("dot_number", parsed.value.dot_number)
-      .neq("verified_status", "revoked")
-      .not("contact_phone", "is", null)
-      .limit(1)
-      .maybeSingle();
-    if (carrier && looksLikePhoneNumber(carrier.contact_phone)) {
-      await sendCoverageRequestSMS(carrier.contact_phone, parsed.value, `${SITE}/coverage-approve/${saved.approve_token}`);
-      carrierTexted = true;
-    }
-  } catch (err) {
-    console.error("Coverage request text failed:", err.message);
-  }
+  const carrierTexted = await textCarrierApproveLink(supabase, parsed.value, saved.approve_token);
 
   return Response.json({ ok: true, request: parsed.value.request_text, carrierTexted });
 }

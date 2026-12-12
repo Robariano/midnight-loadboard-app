@@ -3,21 +3,24 @@ import { isAdminRequest } from "../../../../../lib/admin-auth";
 
 export const dynamic = "force-dynamic";
 
-// Admin-only: the dispatcher approves or declines a broker's coverage-proof
-// request on the carrier's behalf (with the carrier's standing OK, the same
-// way the dispatcher signs rate cons for loads the carrier approved).
-// Same effect as the carrier's own approve link: only pending requests move.
+// Admin-only: the dispatcher can decline (cancel) a pending coverage-proof
+// request, e.g. a duplicate or a broker Rob isn't booking with. Approving is
+// the carrier's alone, through its own link (Steady Wake carrier agreement,
+// section 14.2), so "approve" is refused here.
 export async function PATCH(req, { params }) {
   if (!isAdminRequest(req)) return Response.json({ error: "Unauthorized" }, { status: 401 });
   const body = await req.json().catch(() => ({}));
-  const decision = body?.decision === "decline" ? "declined" : body?.decision === "approve" ? "approved" : null;
-  if (!decision) return Response.json({ error: "Choose approve or decline." }, { status: 400 });
+  if (body?.decision === "approve") {
+    return Response.json({ error: "The carrier approves its own requests. Send it the approve link." }, { status: 403 });
+  }
+  const decision = body?.decision === "decline" ? "declined" : null;
+  if (!decision) return Response.json({ error: "Only decline is allowed here." }, { status: 400 });
 
   const supabase = getServiceClient();
   const now = new Date().toISOString();
   const { data, error } = await supabase
     .from("coverage_requests")
-    .update({ status: decision, updated_at: now, ...(decision === "approved" ? { approved_at: now } : {}) })
+    .update({ status: decision, updated_at: now })
     .eq("id", params.id)
     .eq("status", "pending")
     .select("status")
