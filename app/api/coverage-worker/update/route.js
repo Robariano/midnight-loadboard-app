@@ -1,6 +1,7 @@
 import { getServiceClient } from "../../../../lib/supabase";
 import { isCoverageWorker } from "../../../../lib/midnight/coverageRequests";
 import { queueCoverageReceipt } from "../../../../lib/coverageReceipt";
+import { emailBrokerAnswer } from "../../../../lib/coverageNotify";
 
 export const dynamic = "force-dynamic";
 
@@ -33,5 +34,7 @@ export async function POST(req) {
   // Proved on Midnight: also put a public yes/no receipt on Cardano (next batch).
   // Never blocks or fails the update; the daily cron catches any that miss.
   if (status === "proved") await queueCoverageReceipt(data).catch(() => null);
+  // And tell the broker where to see the answer, if they left an email.
+  if (status === "proved") await emailBrokerAnswer(data);
   return Response.json({ ok: true });
 }
