@@ -37,7 +37,7 @@ Only for a real broker you're booking with, at the minimums they asked for.`)) r
         <label style={{ fontSize: 12, color: "#374151" }}>Min. liability ($)<input style={input} value={f.liability} onChange={set("liability")} /></label>
         <label style={{ fontSize: 12, color: "#374151" }}>Min. cargo ($)<input style={input} value={f.cargo} onChange={set("cargo")} /></label>
         <label style={{ fontSize: 12, color: "#374151" }}>Covered through (delivery date)<input type="date" style={input} value={f.through} onChange={set("through")} /></label>
-        <label style={{ fontSize: 12, color: "#374151" }}>Broker contact (optional)<input style={input} value={f.contact} onChange={set("contact")} placeholder="name / email" /></label>
+        <label style={{ fontSize: 12, color: "#374151" }}>Broker email (optional, gets the answer link)<input style={input} value={f.contact} onChange={set("contact")} placeholder="broker@company.com" /></label>
       </div>
       <button type="submit" disabled={saving || !f.request.trim() || !f.through} style={{ marginTop: 8, padding: "8px 14px", fontSize: 14, borderRadius: 6, border: "none", background: "#166534", color: "#fff", fontWeight: 700, cursor: "pointer", opacity: f.request.trim() && f.through ? 1 : 0.5 }}>
         {saving ? "Saving…" : "Create and text the carrier"}

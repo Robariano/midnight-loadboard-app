@@ -79,7 +79,7 @@ export default function RequestForm() {
         </div>
       </div>
       <div>
-        <label style={label} htmlFor="cr-contact">Your email or phone (optional)</label>
+        <label style={label} htmlFor="cr-contact">Your email (optional): we&apos;ll email you the answer link once the carrier approves</label>
         <input id="cr-contact" style={input} value={f.contact} onChange={set("contact")} maxLength={120} />
       </div>
       {state.error && <p style={{ margin: 0, color: "#991b1b", fontSize: 14 }}>{state.error}</p>}
