@@ -13,16 +13,16 @@ const cardStyle = {
 
 const diffs = [
   {
-    title: "It stays live",
-    body: "Authority, insurance, and safety status get re-checked continuously, not just at signup — so a lapsed policy or a yanked authority shows up immediately, not the next time someone happens to look.",
-  },
-  {
-    title: "It cross-checks for the pattern, not just the name",
-    body: "New registrants get compared against carriers already flagged for fraud — a shared address, phone, owner, or insurer surfaces right away, the same kind of link that took manual investigative work to find in this story.",
-  },
-  {
-    title: "It leaves a record",
+    title: "It leaves a record (live now in Nightwatch Lite)",
     body: "Every check is timestamped, so if a carrier selection is ever questioned — by a customer, an insurer, or in a courtroom — there's an actual process to point to, not a memory of what someone glanced at eight months ago.",
+  },
+  {
+    title: "It will stay live (coming soon)",
+    body: "Planned: authority, insurance, and safety status re-checked continuously, not just at signup — so a lapsed policy or a yanked authority shows up immediately, not the next time someone happens to look.",
+  },
+  {
+    title: "It will cross-check for the pattern, not just the name (coming soon)",
+    body: "Planned: new registrants compared against carriers already flagged for fraud — a shared address, phone, owner, or insurer surfaces right away, the same kind of link that took manual investigative work to find in this story.",
   },
 ];
 
@@ -115,8 +115,9 @@ export default function ChameleonCarriersPost() {
           Where Nightwatch fits
         </p>
         <p style={{ color: "#4b5568", fontSize: 14, lineHeight: 1.7, margin: 0 }}>
-          That&rsquo;s the specific gap Nightwatch is built to close &mdash; three things it does
-          differently than a one-time FMCSA lookup:
+          That&rsquo;s the gap Nightwatch is being built to close &mdash; three things it&rsquo;s designed to do
+          differently than a one-time FMCSA lookup. The first is live today in the free Nightwatch Lite; the other two
+          are on the way:
         </p>
       </div>
 
