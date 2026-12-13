@@ -11,6 +11,9 @@ const row = { display: "flex", justifyContent: "space-between", gap: 12, padding
 function verdict(s, dockets) {
   if (s.outOfService) return { color: "#991b1b", text: "Out of service. Skip for now." };
   if (!s.allowToOperate) return { color: "#991b1b", text: "Not authorized to operate. Can't haul for brokers right now." };
+  if (!dockets?.length && s.authorities?.some((a) => a.type === "Property")) {
+    return { color: "#92400e", text: "FMCSA shows for-hire authority, but no MC number came back. Tap SAFER below to see the MC before you skip." };
+  }
   if (!dockets?.length) {
     return { color: "#991b1b", text: "No MC number. Probably local, in-state or hauling its own goods. Can't book broker loads, so skip." };
   }
