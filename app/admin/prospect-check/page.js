@@ -58,7 +58,9 @@ function InsuranceNote({ s }) {
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
   }
-  const phone = String(s.telephone || "").replace(/[^\d+]/g, "");
+  // FMCSA often has no phone; Rob can type or paste the one from his call list.
+  const [phoneInput, setPhoneInput] = useState(s.telephone || "");
+  const phone = String(phoneInput || "").replace(/[^\d+]/g, "");
   const btn = { padding: "8px 12px", borderRadius: 6, fontSize: 14, fontWeight: 700, textDecoration: "none", cursor: "pointer" };
   return (
     <div style={{ marginTop: 14, background: "#fef3e2", border: "1px solid #f5d999", borderRadius: 10, padding: 12 }}>
@@ -69,11 +71,21 @@ function InsuranceNote({ s }) {
         Call first. If they don&apos;t answer, send this yourself:
       </p>
       <p style={{ margin: "0 0 10px", fontSize: 14, color: "#14181f", lineHeight: 1.5, background: "#fff", borderRadius: 6, padding: 10 }}>{msg}</p>
+      <label style={{ display: "block", fontSize: 13, color: "#4b5568", marginBottom: 10 }}>
+        Their phone {s.telephone ? "(from FMCSA)" : "(FMCSA has none: paste it from your call list)"}
+        <input
+          type="tel"
+          value={phoneInput}
+          onChange={(e) => setPhoneInput(e.target.value)}
+          placeholder="(505) 555-1234"
+          style={{ display: "block", width: "100%", marginTop: 4, padding: 10, fontSize: 16, border: "1px solid #e2e5ea", borderRadius: 6, boxSizing: "border-box" }}
+        />
+      </label>
       <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
         <button type="button" onClick={copy} style={{ ...btn, background: "#1d4ed8", color: "#fff", border: "none" }}>
           {copied ? "Copied" : "Copy message"}
         </button>
-        {phone && (
+        {phone.replace(/\D/g, "").length >= 10 && (
           <a href={`sms:${phone}?&body=${encodeURIComponent(msg)}`} style={{ ...btn, background: "#fff", color: "#1d4ed8", border: "1px solid #1d4ed8" }}>
             Open in Messages
           </a>
