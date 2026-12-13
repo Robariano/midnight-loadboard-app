@@ -117,6 +117,11 @@ export default function Roadside() {
         </div>
       )}
 
+      {!loading && listings && listings.length > 0 && (
+        <p style={{ fontSize: 12, color: "#6b7280", margin: "0 0 10px" }}>
+          Directions open Google Maps, which plans car routes. Call ahead and check truck restrictions on the way.
+        </p>
+      )}
       {!loading && listings && listings.map((l) => (
         <div key={l.id} style={{
           background: "#f7f8fa", border: l.featured ? "2px solid #1d4ed8" : "1px solid #e2e5ea",
@@ -140,13 +145,28 @@ export default function Roadside() {
               </p>
               {l.notes && <p style={{ fontSize: 12, color: "#6b7280", marginTop: 4 }}>{l.notes}</p>}
             </div>
-            {l.phone && (
-              <a href={`tel:${l.phone}`} style={{
-                color: "#1d4ed8", fontSize: 13, fontWeight: 700, textDecoration: "none",
-              }}>
-                {l.phone}
+            <div style={{ display: "flex", flexDirection: "column", alignItems: "flex-end", gap: 6 }}>
+              {l.phone && (
+                <a href={`tel:${l.phone}`} style={{
+                  color: "#1d4ed8", fontSize: 13, fontWeight: 700, textDecoration: "none",
+                }}>
+                  {l.phone}
+                </a>
+              )}
+              <a
+                href={`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(
+                  [l.business_name, l.city, l.state].filter(Boolean).join(", ")
+                )}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                style={{
+                  color: "#1d4ed8", fontSize: 13, fontWeight: 700, textDecoration: "none",
+                  border: "1px solid #1d4ed8", borderRadius: 6, padding: "4px 10px",
+                }}
+              >
+                Directions
               </a>
-            )}
+            </div>
           </div>
         </div>
       ))}
