@@ -98,6 +98,29 @@ function InsuranceNote({ s }) {
   );
 }
 
+// FMCSA only grants for-hire authority after liability insurance is filed, so
+// "authorized + no insurance on file" in the quick data feed is often a data
+// gap, not a lapse. Point Rob to FMCSA's Licensing & Insurance (L&I) record
+// before he tells anyone their insurance is missing.
+function InsuranceCheckFirst({ dot }) {
+  const li = `https://li-public.fmcsa.dot.gov/LIVIEW/pkg_carrquery.prc_carrlist?n_dotno=${encodeURIComponent(dot)}&s_prefix=MC&n_docketno=&s_legalname=&s_dbaname=&s_state=`;
+  return (
+    <div style={{ marginTop: 14, background: "#eef2ff", border: "1px solid #c7d2fe", borderRadius: 10, padding: 12 }}>
+      <p style={{ margin: "0 0 6px", fontWeight: 700, color: "#1e3a8a", fontSize: 14 }}>
+        Insurance shows &quot;No&quot;, but check before you mention it.
+      </p>
+      <p style={{ margin: "0 0 8px", fontSize: 13, color: "#4b5568", lineHeight: 1.5 }}>
+        This carrier has active for-hire authority, and FMCSA only grants that after insurance is filed.
+        So &quot;No&quot; here is often a gap in FMCSA&apos;s quick data. Open their Licensing &amp; Insurance record:
+        if it lists an active liability (BIPD) policy, they&apos;re fine and there&apos;s nothing to bring up.
+      </p>
+      <a href={li} target="_blank" rel="noopener noreferrer" style={{ color: "#1d4ed8", fontWeight: 700, fontSize: 14 }}>
+        Open FMCSA insurance record (L&amp;I) &rarr;
+      </a>
+    </div>
+  );
+}
+
 export default function ProspectCheck() {
   const [kind, setKind] = useState("dot");
   const [number, setNumber] = useState("");
@@ -187,7 +210,11 @@ export default function ProspectCheck() {
           <p style={{ margin: "8px 0 0", fontSize: 12, color: "#6b7280" }}>
             From FMCSA records today. Insurance on file isn&apos;t proof of active coverage.
           </p>
-          {s.allowToOperate && !s.outOfService && !s.bipdInsuranceOnFile && <InsuranceNote s={s} />}
+          {s.allowToOperate && !s.outOfService && !s.bipdInsuranceOnFile && (
+            s.authorities?.some((a) => a.type === "Property" && a.active)
+              ? <InsuranceCheckFirst dot={s.dotNumber} />
+              : <InsuranceNote s={s} />
+          )}
         </div>
       )}
     </div>
