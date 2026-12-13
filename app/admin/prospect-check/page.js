@@ -30,6 +30,62 @@ function YesNo({ ok, yes = "Yes", no = "No" }) {
   return <span style={{ fontWeight: 700, color: ok ? "#166534" : "#991b1b" }}>{ok ? yes : no}</span>;
 }
 
+const titleCase = (t) => String(t || "").toLowerCase().replace(/\b([a-z])/g, (m) => m.toUpperCase())
+  .replace(/\b(Llc|Inc|Ltd|Lp|Llp)\b/g, (m) => m.toUpperCase());
+
+// Shown when FMCSA has no liability insurance on file for a carrier that's
+// otherwise allowed to operate: a ready-made note for Rob to send himself
+// (copy, or open his phone's texting app with it filled in). Nothing is sent
+// automatically: cold texts from an automated system need the person's consent.
+function InsuranceNote({ s }) {
+  const [copied, setCopied] = useState(false);
+  const company = titleCase(s.dbaName || s.legalName || "your company");
+  const msg =
+    `Hi, this is Rob with Steady Wake Dispatch in Durango. I was looking at ${company}'s FMCSA record, ` +
+    `and it isn't showing liability insurance on file. Might be worth a quick call to your agent, because brokers check that. ` +
+    `It's the kind of thing I watch for my carriers every day. 970-903-9226`;
+  async function copy() {
+    try {
+      await navigator.clipboard.writeText(msg);
+    } catch {
+      const t = document.createElement("textarea");
+      t.value = msg;
+      document.body.appendChild(t);
+      t.select();
+      document.execCommand("copy");
+      t.remove();
+    }
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2000);
+  }
+  const phone = String(s.telephone || "").replace(/[^\d+]/g, "");
+  const btn = { padding: "8px 12px", borderRadius: 6, fontSize: 14, fontWeight: 700, textDecoration: "none", cursor: "pointer" };
+  return (
+    <div style={{ marginTop: 14, background: "#fef3e2", border: "1px solid #f5d999", borderRadius: 10, padding: 12 }}>
+      <p style={{ margin: "0 0 6px", fontWeight: 700, color: "#92400e", fontSize: 14 }}>
+        No liability insurance on file. A good reason to call.
+      </p>
+      <p style={{ margin: "0 0 4px", fontSize: 13, color: "#4b5568" }}>
+        Call first. If they don&apos;t answer, send this yourself:
+      </p>
+      <p style={{ margin: "0 0 10px", fontSize: 14, color: "#14181f", lineHeight: 1.5, background: "#fff", borderRadius: 6, padding: 10 }}>{msg}</p>
+      <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
+        <button type="button" onClick={copy} style={{ ...btn, background: "#1d4ed8", color: "#fff", border: "none" }}>
+          {copied ? "Copied" : "Copy message"}
+        </button>
+        {phone && (
+          <a href={`sms:${phone}?&body=${encodeURIComponent(msg)}`} style={{ ...btn, background: "#fff", color: "#1d4ed8", border: "1px solid #1d4ed8" }}>
+            Open in Messages
+          </a>
+        )}
+      </div>
+      <p style={{ margin: "8px 0 0", fontSize: 12, color: "#6b7280" }}>
+        FMCSA records can lag, so keep it friendly. Nothing is sent until you hit send.
+      </p>
+    </div>
+  );
+}
+
 export default function ProspectCheck() {
   const [kind, setKind] = useState("dot");
   const [number, setNumber] = useState("");
@@ -119,6 +175,7 @@ export default function ProspectCheck() {
           <p style={{ margin: "8px 0 0", fontSize: 12, color: "#6b7280" }}>
             From FMCSA records today. Insurance on file isn&apos;t proof of active coverage.
           </p>
+          {s.allowToOperate && !s.outOfService && !s.bipdInsuranceOnFile && <InsuranceNote s={s} />}
         </div>
       )}
     </div>
