@@ -107,7 +107,7 @@ function InsuranceCheckFirst({ dot }) {
   return (
     <div style={{ marginTop: 14, background: "#eef2ff", border: "1px solid #c7d2fe", borderRadius: 10, padding: 12 }}>
       <p style={{ margin: "0 0 6px", fontWeight: 700, color: "#1e3a8a", fontSize: 14 }}>
-        Insurance shows &quot;No&quot;, but check before you mention it.
+        Insurance isn&apos;t in FMCSA&apos;s quick data. Don&apos;t mention it.
       </p>
       <p style={{ margin: "0 0 8px", fontSize: 13, color: "#4b5568", lineHeight: 1.5 }}>
         This carrier has active for-hire authority, and FMCSA only grants that after insurance is filed.
@@ -194,7 +194,9 @@ export default function ProspectCheck() {
           <div style={row}><span>Authority</span><b>{authLabel}</b></div>
           <div style={row}><span>MC number</span><b>{result.dockets?.length ? result.dockets.join(", ") : "None found"}</b></div>
           <div style={row}><span>Liability insurance on file</span>
-            <YesNo ok={s.bipdInsuranceOnFile} yes={s.bipdInsuranceAmount ? `$${s.bipdInsuranceAmount.toLocaleString("en-US")}` : "Yes"} />
+            {!s.bipdInsuranceOnFile && s.authorities?.some((a) => a.type === "Property" && a.active)
+              ? <span style={{ fontWeight: 700, color: "#6b7280" }}>Not in quick data</span>
+              : <YesNo ok={s.bipdInsuranceOnFile} yes={s.bipdInsuranceAmount ? `$${s.bipdInsuranceAmount.toLocaleString("en-US")}` : "Yes"} />}
           </div>
           <div style={row}><span>USDOT</span><b>{s.dotNumber}</b></div>
           {s.address && <div style={row}><span>Based in</span><b style={{ textAlign: "right" }}>{s.address}</b></div>}
