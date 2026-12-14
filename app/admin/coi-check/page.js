@@ -75,6 +75,7 @@ export default function CoiCheck() {
   const [autoNeeded, setAutoNeeded] = useState("1,000,000");
   const [cargoNeeded, setCargoNeeded] = useState("100,000");
   const [truckVin, setTruckVin] = useState("");
+  const [drivers, setDrivers] = useState("");
 
   const [fileUrl, setFileUrl] = useState("");
   const [readMsg, setReadMsg] = useState("");
@@ -122,6 +123,7 @@ export default function CoiCheck() {
         cargoLimit: parsed.cargoLimit ? parsed.cargoLimit.toLocaleString("en-US") : "",
         vins: parsed.vins,
         agentPhone: parsed.agentPhone,
+        text: parsed.text,
       });
       setReadMsg(parsed.readable
         ? "Read it. Check each box below against the PDF and fix anything that's off."
@@ -134,8 +136,8 @@ export default function CoiCheck() {
 
   const checks = useMemo(() => {
     if (!f) return null;
-    return runChecks({ ...f, fmcsaNames, pickupDate, deliveryDate, autoNeeded, cargoNeeded, truckVin, source });
-  }, [f, fmcsaNames.join("|"), pickupDate, deliveryDate, autoNeeded, cargoNeeded, truckVin, source]);
+    return runChecks({ ...f, fmcsaNames, pickupDate, deliveryDate, autoNeeded, cargoNeeded, truckVin, drivers, source });
+  }, [f, fmcsaNames.join("|"), pickupDate, deliveryDate, autoNeeded, cargoNeeded, truckVin, drivers, source]);
 
   const worst = checks && (checks.some((c) => c.level === "bad") ? "bad" : checks.some((c) => c.level === "warn") ? "warn" : "ok");
   const verdict = {
@@ -186,7 +188,10 @@ export default function CoiCheck() {
         <Field name="Delivery date" type="date" value={deliveryDate} onChange={setDeliveryDate} />
         <Field name="Auto liability the broker needs ($)" value={autoNeeded} onChange={setAutoNeeded} />
         <Field name="Cargo the broker needs ($)" value={cargoNeeded} onChange={setCargoNeeded} />
-        <Field name="Truck VIN (optional)" value={truckVin} onChange={setTruckVin} placeholder="17 characters" />
+        <Field name="Every truck you dispatch for them (VINs)" value={truckVin} onChange={setTruckVin}
+          placeholder="VIN 1, VIN 2" hint="Separate with commas. Each one must be on their policy." />
+        <Field name="Every driver (names)" value={drivers} onChange={setDrivers}
+          placeholder="Christopher Smith, Second Driver" hint="Separate with commas. Each one must be a listed driver." />
       </div>
 
       <div style={card}>
