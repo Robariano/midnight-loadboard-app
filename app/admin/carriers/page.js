@@ -66,6 +66,8 @@ export default function AdminCarriers() {
         <div>
           <p style={{ margin: "0 0 12px" }}>
             <a href="/admin/prospect-check" style={{ color: "#1d4ed8", fontWeight: 700 }}>Prospect check &rarr;</a>
+            {" "}&middot;{" "}
+            <a href="/admin/coi-check" style={{ color: "#1d4ed8", fontWeight: 700 }}>COI check &rarr;</a>
           </p>
           {error
             ? <p style={{ color: "#991b1b" }}>Couldn&apos;t load carriers: {error}</p>
@@ -81,6 +83,8 @@ export default function AdminCarriers() {
           </p>
       <p style={{ color: "#4b5568", marginBottom: 20 }}>
         <a href="/admin/prospect-check" style={{ color: "#1d4ed8", fontWeight: 700 }}>Prospect check &rarr;</a>
+        {" "}&middot;{" "}
+        <a href="/admin/coi-check" style={{ color: "#1d4ed8", fontWeight: 700 }}>COI check &rarr;</a>
         {" "}&middot;{" "}
         <a href="/admin/flags" style={{ color: "#1d4ed8" }}>View coverage flags &rarr;</a>
         {" "}&middot;{" "}
