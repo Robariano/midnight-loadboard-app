@@ -5,7 +5,8 @@ import { sendAuthorityWatchAlertEmail, sendAuthorityWatchRecoveredEmail } from "
 import { watchStatus, compareStatus } from "../../../../lib/authorityWatch";
 import { cardanoHealth } from "../../../../lib/cardanoRecord";
 import { flushBatch } from "../../../../lib/cardanoBatch";
-import { sendCardanoHealthAlertEmail, sendCoverageWatchEmail, sendMidnightHealthAlertEmail } from "../../../../lib/email";
+import { sendCardanoHealthAlertEmail, sendCoverageWatchEmail, sendMidnightHealthAlertEmail, sendPendingCancellationEmail } from "../../../../lib/email";
+import { checkPendingCancellations, cancellationText } from "../../../../lib/insuranceCancel";
 import { midnightHealth } from "../../../../lib/midnight/coverageProof";
 import { dueReminders } from "../../../../lib/coverageWatch";
 import { backfillCoverageReceipts } from "../../../../lib/coverageReceipt";
@@ -136,6 +137,15 @@ export async function GET(req) {
     coverage = { error: String(e.message).slice(0, 200) };
   }
 
+  // Same carriers: has an insurer filed a cancellation with FMCSA that hasn't
+  // taken effect yet? Email Rob once per cancellation.
+  let cancellations = null;
+  try {
+    cancellations = await coverageCancellations(supabase);
+  } catch (e) {
+    cancellations = { error: String(e.message).slice(0, 200) };
+  }
+
   // Once a day, also check the Cardano records system and email Rob only if
   // something needs attention (low wallet, Dandelion or the Demeter backup down).
   let cardano = null;
@@ -175,7 +185,59 @@ export async function GET(req) {
   } catch (e) {
     batches.push({ error: String(e.message).slice(0, 200) });
   }
-  return Response.json({ checked: results.length, results, coverage, cardano, midnight, receipts, batches });
+  return Response.json({ checked: results.length, results, coverage, cancellations, cardano, midnight, receipts, batches });
+}
+
+async function coverageCancellations(supabase) {
+  const t0 = Date.now();
+  const { data: watches, error } = await supabase
+    .from("coverage_watches")
+    .select("id, carrier_name, dot_number, alerts_sent")
+    .eq("active", true)
+    .not("dot_number", "is", null);
+  if (error) throw error;
+
+  const items = [];
+  const checked = [];
+  const failed = [];
+  for (const w of watches) {
+    if (Date.now() - t0 > 15_000) break; // leave time for the jobs below; the rest go tomorrow
+    let found;
+    try {
+      found = await checkPendingCancellations(w.dot_number, { timeoutMs: 8000 });
+    } catch (e) {
+      failed.push({ id: w.id, error: String(e.message).slice(0, 120) });
+      continue; // FMCSA's data portal didn't answer: keep what we had, retry tomorrow
+    }
+    checked.push({ watch: w, found });
+    const sent = new Set(w.alerts_sent || []);
+    for (const c of found) {
+      const key = `cancel:${c.type}:${c.cancelDate}`;
+      if (!sent.has(key)) items.push({ ...c, key, watch: w });
+    }
+  }
+
+  if (items.length) {
+    await sendPendingCancellationEmail(items.map((i) => ({
+      carrier_name: i.watch.carrier_name, dot_number: i.watch.dot_number,
+      text: cancellationText(i),
+    })));
+  }
+
+  // Save what FMCSA shows (for the admin page) and mark emails sent, only
+  // after the email went out so a failed send retries tomorrow.
+  const now = new Date().toISOString();
+  for (const { watch: w, found } of checked) {
+    const keys = items.filter((i) => i.watch.id === w.id).map((i) => i.key);
+    const update = { pending_cancellations: found, cancellations_checked_at: now };
+    if (keys.length) update.alerts_sent = [...(w.alerts_sent || []), ...keys].slice(-50);
+    const { error: upErr } = await supabase.from("coverage_watches").update(update).eq("id", w.id);
+    if (upErr && keys.length) {
+      // Columns not added yet (migration not run): still record the email so it isn't repeated.
+      await supabase.from("coverage_watches").update({ alerts_sent: update.alerts_sent }).eq("id", w.id);
+    }
+  }
+  return { checked: checked.length, pending: items.length, failed };
 }
 
 async function coverageReminders(supabase) {

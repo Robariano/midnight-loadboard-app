@@ -3,6 +3,7 @@ import { recordCheckIfNeeded } from "../../../../lib/cardanoRecord";
 import { fingerprintSnapshot } from "../../../../lib/carrierFingerprint";
 import { watchStatus } from "../../../../lib/authorityWatch";
 import { isCoverageWorker } from "../../../../lib/midnight/coverageRequests";
+import { checkPendingCancellations, cancellationText } from "../../../../lib/insuranceCancel";
 
 export const dynamic = "force-dynamic";
 export const maxDuration = 30;
@@ -31,6 +32,19 @@ export async function GET(req) {
     s.propertyAuthority === false && "FMCSA does not show active for-hire (property) authority",
   ].filter(Boolean);
 
+  // An insurer that has filed a cancellation (not yet in effect, nothing
+  // replacing it) means no new insurance proofs: the worker clears authority
+  // on Midnight and refuses. If FMCSA's insurance data doesn't answer, the
+  // other checks still decide, and the answer says the insurance check was
+  // skipped.
+  let pendingCancellations = null;
+  try {
+    pendingCancellations = await checkPendingCancellations(dot, { timeoutMs: 8000 });
+    for (const c of pendingCancellations) reasons.push(cancellationText(c));
+  } catch (e) {
+    console.error(`[coverage-worker/authority] DOT ${dot}: insurance cancellation check skipped:`, e?.message || e);
+  }
+
   const fp = fingerprintSnapshot(snapshot);
   // Written right away (not batched): the proof links to this record, so a
   // broker clicking through should find it. Costs one small network fee.
@@ -44,5 +58,7 @@ export async function GET(req) {
     checkedOn: fp.record.checkedOn,
     sha256: fp.hash,
     cardano,
+    pendingCancellations,
+    insuranceCheck: pendingCancellations === null ? "skipped" : "done",
   });
 }
