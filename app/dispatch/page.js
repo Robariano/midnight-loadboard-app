@@ -4,6 +4,8 @@ export const metadata = {
   title: "Steady Wake Dispatch | Semi & Hotshot Dispatch | Four Corners",
   description:
     "Navy veteran Rob Ariano dispatches flatbed, step deck and hotshot loads, plus dry van, box truck and cargo van, for owner-operators in the Four Corners and Texas. First load free, then $100 a week plus 5% per load. Dedicated to my mom, Alfreda Sue Ariano (Hudson).",
+  openGraph: { title: 'Steady Wake Dispatch: your first load is free', description: "Dispatch for semi, hotshot and cargo van owner-operators in the Four Corners and Texas. Every broker checked, every carrier's insurance confirmed." },
+  twitter: { card: "summary_large_image", title: 'Steady Wake Dispatch: your first load is free', description: "Dispatch for semi, hotshot and cargo van owner-operators in the Four Corners and Texas. Every broker checked, every carrier's insurance confirmed." },
 };
 
 export default function DispatchHome() {

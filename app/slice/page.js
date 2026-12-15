@@ -5,6 +5,8 @@ export const metadata = {
   title: "Slice | Keep your pool. Add a slice for mine.",
   description:
     "No switching, no smart contract, no new token. Just your wallet. A free page for small Cardano stake pools: ask delegators to keep their current pool and add a small slice for yours, with wallet-by-wallet steps and a QR code.",
+  openGraph: { title: 'Slice: keep your pool, add a slice for mine', description: 'A free page for small Cardano stake pools. No switching, no smart contract, no token. Wallet-by-wallet steps and a QR code.' },
+  twitter: { card: "summary_large_image", title: 'Slice: keep your pool, add a slice for mine', description: 'A free page for small Cardano stake pools. No switching, no smart contract, no token. Wallet-by-wallet steps and a QR code.' },
 };
 
 export default function SlicePage() {
