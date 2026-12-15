@@ -7,7 +7,7 @@ import { SteadyWakePage, PhoneRibbon, dispatchHref } from "../_shared";
 export const metadata = {
   title: "Truck Dispatch in the Four Corners: Farmington, Durango, Cortez, Gallup | Steady Wake Dispatch",
   description:
-    "Local truck dispatch for owner-operators in Farmington, Aztec, Bloomfield, Durango, Cortez, Pagosa Springs, Gallup and Grand Junction. Flatbed, hotshot, dry van, reefer and box truck. First load free, then $100 a week plus 5% per load.",
+    "Local truck dispatch for owner-operators in Farmington, Aztec, Bloomfield, Durango, Cortez, Pagosa Springs, Gallup and Grand Junction. Cargo vans first, plus hotshot, box truck, dry van, reefer and flatbed. First load free, then $100 a week plus 5% per load.",
 };
 
 const towns = [
@@ -50,8 +50,8 @@ export default function FourCorners() {
         <div className="swd-prose">
           <p>
             I find loads that fit your equipment, your lanes and your home time, negotiate every rate, check every broker
-            on FMCSA before booking, and handle the setup packets and paperwork. Flatbed, step deck, hotshot, dry van,
-            reefer, box truck and cargo van, across the Four Corners and into Texas.
+            on FMCSA before booking, and handle the setup packets and paperwork. Cargo vans first, plus hotshot, box truck,
+            dry van, reefer, flatbed and step deck, across the Four Corners and into Texas.
           </p>
           <p>
             Every load is booked under your authority, and nothing books without your OK. Your first load is free. After

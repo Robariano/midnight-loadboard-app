@@ -3,7 +3,7 @@ import { SteadyWakePage, PhoneRibbon, dispatchHref } from "../_shared";
 export const metadata = {
   title: "Our Story | Steady Wake Dispatch",
   description:
-    "From the loading dock to dispatch. Navy veteran Rob Ariano, with 11 years on the routes and in the warehouse for a beverage distributor. Dry van, reefer, flatbed, hotshot, box truck and cargo van.",
+    "From the loading dock to dispatch. Navy veteran Rob Ariano, with 11 years on the routes and in the warehouse for a beverage distributor. Cargo vans first, plus hotshot, box truck, dry van, reefer and flatbed.",
 };
 
 export default function DispatchAbout() {
@@ -85,7 +85,7 @@ export default function DispatchAbout() {
           <dt>Cold freight</dt>
           <dd>Years in a beverage warehouse keg room, where temperatures were checked to keep the product cold. I know what it takes to keep a reefer load cold.</dd>
           <dt>Freight</dt>
-          <dd>Dry van, reefer, flatbed, hotshot, box truck and cargo van</dd>
+          <dd>Cargo vans first, plus hotshot, box truck, dry van, reefer and flatbed</dd>
         </dl>
       </section>
 

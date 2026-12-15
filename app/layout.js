@@ -32,7 +32,7 @@ const STEADY_WAKE_SHARE = {
   siteName: "Steady Wake Dispatch",
   title: "Steady Wake Dispatch",
   description:
-    "Dispatch for owner-operators in the Four Corners and Texas. Every broker checked, every carrier's insurance confirmed. Your first load is free.",
+    "Cargo van dispatch, plus hotshot and more, in the Four Corners and Texas. Every broker checked, every carrier's insurance confirmed. Your first load is free.",
 };
 
 export function generateMetadata() {
