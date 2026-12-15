@@ -6,7 +6,7 @@ import { GC_DELEGATE_URL } from "../../lib/nlaneDelegate";
 export const metadata = {
   title: "Nightlane Pool [NLANE] | Cardano stake pool",
   description:
-    "Nightlane Pool [NLANE] is a Cardano stake pool run by a working truck dispatcher in Durango, Colorado. Low fees, two relays in two regions, cold key on a hardware wallet.",
+    "Nightlane Pool [NLANE] is a Cardano stake pool run by a working truck dispatcher in Durango, Colorado. Staking helps keep Nightlane's free trucking tools running. Low fees, two relays in two regions, cold key on a hardware wallet.",
 };
 
 const POOL_ID = "pool1yd0l00uu54mdrhakflfh4dqxzqtfsv2zqxlzww3e27xk2962mhj";
@@ -51,6 +51,14 @@ export default function PoolPage() {
         I pledge my own ADA to this pool the same way I give every new carrier their first load free: I go first.
         A new pool has to earn trust before anyone stakes with it, just like a new dispatcher has to earn trust
         before a carrier runs a load with him.
+      </p>
+
+      <h2 style={h2}>Staking with NLANE keeps free trucking tools running</h2>
+      <p style={p}>
+        Nightlane gives owner-operators free tools: broker checks, Authority Watch, the ELD revoked check and
+        private coverage proofs. Every carrier check is written on Cardano so anyone can verify it later, and each
+        record costs a small network fee. The pool&apos;s fees help pay for those records and the servers behind
+        the tools, so truckers never have to.
       </p>
 
       <h2 style={h2}>Pool details</h2>
