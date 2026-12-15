@@ -9,7 +9,7 @@ export async function GET(req) {
   const supabase = getServiceClient();
   const { data, error } = await supabase
     .from("coverage_watches")
-    .select("id, carrier_name, dot_number, policy_expires, confirmed_through, note, alerts_sent, active, updated_at")
+    .select("*") // includes pending_cancellations once that migration has run
     .order("active", { ascending: false })
     .order("carrier_name", { ascending: true })
     .limit(200);

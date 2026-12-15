@@ -107,6 +107,22 @@ function WatchCard({ watch, onChanged }) {
         <div>Coverage confirmation ends: <b style={{ color: color(watch.confirmed_through) }}>{whenText(watch.confirmed_through)}</b></div>
         {watch.note && <div style={{ color: "#4b5568", fontSize: 13 }}>{watch.note}</div>}
       </div>
+      {(watch.pending_cancellations || []).length > 0 && (
+        <div style={{ marginTop: 10, padding: "10px 12px", borderRadius: 8, background: "#fdecec", color: "#991b1b", fontSize: 14 }}>
+          <b>Cancellation pending (FMCSA)</b>
+          {watch.pending_cancellations.map((c, i) => (
+            <div key={i}>{c.insurer}: {c.typeLabel} cancels {whenText(c.cancelDate)}</div>
+          ))}
+          <div style={{ fontSize: 13, marginTop: 4 }}>
+            New insurance proofs are off for this carrier. Call the carrier and their agent before dispatching past that date.
+          </div>
+        </div>
+      )}
+      {watch.dot_number && watch.cancellations_checked_at && !(watch.pending_cancellations || []).length && (
+        <div style={{ fontSize: 12, color: "#4b5568", marginTop: 6 }}>
+          No insurance cancellation on file with FMCSA (checked {watch.cancellations_checked_at.slice(0, 10)})
+        </div>
+      )}
 
       {editing ? (
         <div style={{ display: "grid", gap: 8, marginTop: 10 }}>
@@ -152,7 +168,7 @@ export default function CoverageWatchAdmin() {
     <div style={{ maxWidth: 640, margin: "0 auto" }}>
       <h1 style={{ color: "#14181f", fontSize: 22 }}>Coverage Watch</h1>
       <p style={{ color: "#4b5568", fontSize: 14, marginTop: -6 }}>
-        Nightlane emails you 30 days and 7 days before each date, and on the day. When you re-confirm with the agent, update the dates here.
+        Nightlane emails you 30 days and 7 days before each date, and on the day. With a DOT number, it also checks FMCSA every day for an insurance cancellation the insurer has filed. When you re-confirm with the agent, update the dates here.
       </p>
       <NewWatch onCreated={load} />
       {err && <p style={{ color: "#991b1b" }}>{err}</p>}
