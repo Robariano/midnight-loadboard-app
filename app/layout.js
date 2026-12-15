@@ -17,9 +17,34 @@ function isSteadyWakeHost() {
 const navLink = { color: "#1d4ed8", fontSize: 13, fontWeight: 700, textDecoration: "none" };
 const footLink = { color: "#4b5568" };
 
-export const metadata = {
+// Link previews (X, Facebook, texts). Each business gets its own card, so a
+// steadywakedispatch.com link never shows Nightlane's name. Pages can still
+// set their own title/description/openGraph; these are the defaults.
+const NIGHTLANE_SHARE = {
+  base: "https://www.nightlaneloads.com",
+  siteName: "Nightlane",
   title: "Nightlane - Carrier Verification & Load Management",
+  description:
+    "Free tools for owner-operators and brokers: broker checks, Authority Watch, ELD revoked check, and private insurance proofs. Carrier checks are recorded on Cardano.",
 };
+const STEADY_WAKE_SHARE = {
+  base: "https://www.steadywakedispatch.com",
+  siteName: "Steady Wake Dispatch",
+  title: "Steady Wake Dispatch",
+  description:
+    "Dispatch for owner-operators in the Four Corners and Texas. Every broker checked, every carrier's insurance confirmed. Your first load is free.",
+};
+
+export function generateMetadata() {
+  const s = isSteadyWakeHost() ? STEADY_WAKE_SHARE : NIGHTLANE_SHARE;
+  return {
+    metadataBase: new URL(s.base),
+    title: s.title,
+    description: s.description,
+    openGraph: { type: "website", siteName: s.siteName, title: s.title, description: s.description },
+    twitter: { card: "summary_large_image", title: s.title, description: s.description },
+  };
+}
 export default function RootLayout({ children }) {
   if (isSteadyWakeHost()) {
     return (

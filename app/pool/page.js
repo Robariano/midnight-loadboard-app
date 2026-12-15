@@ -7,6 +7,8 @@ export const metadata = {
   title: "Nightlane Pool [NLANE] | Cardano stake pool",
   description:
     "Nightlane Pool [NLANE] is a Cardano stake pool run by a working truck dispatcher in Durango, Colorado. Staking helps keep Nightlane's free trucking tools running. Low fees, two relays in two regions, cold key on a hardware wallet.",
+  openGraph: { title: 'Nightlane Pool [NLANE]: staking that keeps free trucking tools running', description: 'A Cardano stake pool run by a truck dispatcher in Durango, CO. 170 fixed, 1% margin. Already staked? Keep your pool and add a slice for NLANE.' },
+  twitter: { card: "summary_large_image", title: 'Nightlane Pool [NLANE]: staking that keeps free trucking tools running', description: 'A Cardano stake pool run by a truck dispatcher in Durango, CO. 170 fixed, 1% margin. Already staked? Keep your pool and add a slice for NLANE.' },
 };
 
 const POOL_ID = "pool1yd0l00uu54mdrhakflfh4dqxzqtfsv2zqxlzww3e27xk2962mhj";
