@@ -1,11 +1,11 @@
 import { SteadyWakePage, PhoneRibbon, Ornament, dispatchHref, BRAND } from "./_shared";
 
 export const metadata = {
-  title: "Steady Wake Dispatch | Semi & Hotshot Dispatch | Four Corners",
+  title: "Steady Wake Dispatch | Cargo Van Dispatch | Four Corners & Texas",
   description:
-    "Navy veteran Rob Ariano dispatches flatbed, step deck and hotshot loads, plus dry van, box truck and cargo van, for owner-operators in the Four Corners and Texas. First load free, then $100 a week plus 5% per load. Dedicated to my mom, Alfreda Sue Ariano (Hudson).",
-  openGraph: { title: 'Steady Wake Dispatch: your first load is free', description: "Dispatch for semi, hotshot and cargo van owner-operators in the Four Corners and Texas. Every broker checked, every carrier's insurance confirmed." },
-  twitter: { card: "summary_large_image", title: 'Steady Wake Dispatch: your first load is free', description: "Dispatch for semi, hotshot and cargo van owner-operators in the Four Corners and Texas. Every broker checked, every carrier's insurance confirmed." },
+    "Cargo van dispatch from Navy veteran Rob Ariano. We find cargo van loads the minute they post, check every broker, and confirm every carrier's insurance. Hotshot, box truck, dry van and flatbed too, in the Four Corners and Texas. First load free, then $100 a week plus 5% per load. Dedicated to my mom, Alfreda Sue Ariano (Hudson).",
+  openGraph: { title: 'Steady Wake Dispatch: your first load is free', description: "Cargo van dispatch, plus hotshot and more, in the Four Corners and Texas. Every broker checked, every carrier's insurance confirmed." },
+  twitter: { card: "summary_large_image", title: 'Steady Wake Dispatch: your first load is free', description: "Cargo van dispatch, plus hotshot and more, in the Four Corners and Texas. Every broker checked, every carrier's insurance confirmed." },
 };
 
 export default function DispatchHome() {
@@ -13,11 +13,19 @@ export default function DispatchHome() {
     <SteadyWakePage active="Home">
       <h1 className="swd-brand">
         Steady Wake Dispatch
-        <small>Semi, hotshot &amp; cargo van owner-operators · Four Corners &amp; Texas lanes</small>
+        <small>Cargo van owner-operators first · hotshot &amp; more · Four Corners &amp; Texas lanes</small>
       </h1>
 
+      <section aria-label="Our mission" style={{ borderLeft: "4px solid currentColor", padding: "4px 0 4px 16px", margin: "24px 0 24px" }}>
+        <p className="swd-eyebrow" style={{ margin: "0 0 6px" }}>Our mission</p>
+        <p style={{ fontSize: 19, fontStyle: "italic", lineHeight: 1.5, margin: 0 }}>
+          We find cargo van loads the minute they post, check every broker, and confirm every carrier&apos;s insurance,
+          so owner-operators can drive with confidence.
+        </p>
+      </section>
+
       <section aria-label="Quick summary" style={{ border: "2px solid currentColor", borderRadius: 12, padding: "18px 20px", margin: "0 0 28px" }}>
-        <p style={{ fontSize: 20, fontWeight: 700, margin: "0 0 10px" }}>Dispatch for owner-operators. Your first load is free.</p>
+        <p style={{ fontSize: 20, fontWeight: 700, margin: "0 0 10px" }}>Dispatch for cargo van owner-operators. Your first load is free.</p>
         <ul style={{ listStyle: "none", padding: 0, margin: "0 0 16px", fontSize: 17, lineHeight: 1.7 }}>
           <li>✓ <b>First load free</b>, then $100 a week + 5% per load</li>
           <li>✓ Loads you can legally finish, and no surprises at pickup</li>
@@ -124,7 +132,7 @@ export default function DispatchHome() {
             ["You approve every load", "I send you the details first. Nothing gets booked without your yes."],
             ["Your authority watched every day", "Every client gets Authority Watch free: a check of your FMCSA status every morning, with an alert if a Motus glitch or insurance mix-up shuts your authority off. No finding out at a pickup."],
             ["Planned around your hours and your ELD", "I watch your available hours so every load fits legally and gets you home on time, with no running out of clock halfway there. I also make sure your ELD is on FMCSA's approved list, so it never gets you put out of service. I've driven commercial routes myself."],
-            ["Flatbed, step deck, dry van, reefer, hotshot, box truck and cargo van", "New authority? I know which brokers work with new carriers, handle the setup paperwork, and open up the bigger brokers once you pass 90 days."],
+            ["Cargo vans first, plus hotshot, box truck, dry van, reefer, flatbed and step deck", "New authority? I know which brokers work with new carriers, handle the setup paperwork, and open up the bigger brokers once you pass 90 days."],
           ].map(([t, d]) => (
             <div className="swd-svc" key={t}>
               <div>

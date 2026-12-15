@@ -3,7 +3,7 @@ import { SteadyWakePage, PhoneRibbon, dispatchHref } from "../_shared";
 export const metadata = {
   title: "Dispatch Services | Steady Wake Dispatch",
   description:
-    "Load booking, rate negotiation, FMCSA broker checks, route planning and paperwork for dry van, flatbed, hotshot, box truck and cargo van owner-operators. First load free, then $100 a week plus 5% per load.",
+    "Load booking, rate negotiation, FMCSA broker checks, route planning and paperwork for cargo van owner-operators first, plus hotshot, box truck, dry van and flatbed. First load free, then $100 a week plus 5% per load.",
 };
 
 const services = [
@@ -26,7 +26,7 @@ export default function DispatchServices() {
         <p className="swd-eyebrow">Services</p>
         <h1 className="swd-h">Everything between pickup and delivery</h1>
         <p className="swd-lede">
-          You drive. I handle the freight hunting, the brokers and the paperwork. Dry van, reefer, flatbed, hotshot, box truck and cargo van, across the Four Corners and Texas.
+          You drive. I handle the freight hunting, the brokers and the paperwork. Cargo vans first, plus hotshot, box truck, dry van, reefer and flatbed, across the Four Corners and Texas.
         </p>
       </section>
 
