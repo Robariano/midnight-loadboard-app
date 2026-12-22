@@ -423,7 +423,13 @@ function SnapshotDetails({ snapshot }) {
     <>
       <p style={p}>
         <strong>Phone on file with FMCSA:</strong>{" "}
-        {snapshot.telephone ? formatPhone(snapshot.telephone) : <span style={sub}>none listed</span>}
+        {snapshot.telephone ? (
+          formatPhone(snapshot.telephone)
+        ) : (
+          <a href={`https://motus.dot.gov/customer/${encodeURIComponent(snapshot.dotNumber)}/account`} target="_blank" rel="noopener noreferrer" style={{ color: "#1d4ed8", fontSize: 13 }}>
+            see it on FMCSA Motus →
+          </a>
+        )}
         <br />
         <span style={sub}>
           Scammers use real company names with their own phone numbers. If the number that called or emailed you
