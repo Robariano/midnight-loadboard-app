@@ -286,6 +286,8 @@ function CheckBrokerInner() {
             </span>
           </p>
 
+          <SnapshotDetails snapshot={snapshot} />
+
           <div style={{ marginTop: 10 }}>
             <strong style={{ fontSize: 14 }}>Authority on file:</strong>{" "}
             {snapshot.authorities?.length > 0 ? (
@@ -392,5 +394,106 @@ function CheckBrokerInner() {
         </p>
       </div>
     </div>
+  );
+}
+
+const money = (n) => `$${Number(n).toLocaleString("en-US")}`;
+const pct = (n) => `${Number(n).toFixed(1)}%`;
+
+function formatPhone(p) {
+  const d = String(p || "").replace(/\D/g, "");
+  const ten = d.length === 11 && d.startsWith("1") ? d.slice(1) : d;
+  return ten.length === 10 ? `(${ten.slice(0, 3)}) ${ten.slice(3, 6)}-${ten.slice(6)}` : p;
+}
+
+// Phone, insurance/bond and safety numbers from FMCSA's record, so a broker
+// or carrier check is one stop instead of SAFER/Motus plus L&I.
+function SnapshotDetails({ snapshot }) {
+  const brokerOnly =
+    snapshot.authorities?.length > 0 && snapshot.authorities.every((a) => /broker/i.test(a.type || ""));
+  const isBroker = snapshot.authorities?.some((a) => /broker/i.test(a.type || ""));
+  const hasCarrier = snapshot.authorities?.some((a) => !/broker/i.test(a.type || ""));
+  const s = snapshot.safety;
+  const good = { color: "#166534" };
+  const bad = { color: "#991b1b" };
+  const p = { margin: "6px 0", fontSize: 14 };
+  const sub = { fontSize: 12, color: "#4b5568" };
+
+  return (
+    <>
+      <p style={p}>
+        <strong>Phone on file with FMCSA:</strong>{" "}
+        {snapshot.telephone ? formatPhone(snapshot.telephone) : <span style={sub}>none listed</span>}
+        <br />
+        <span style={sub}>
+          Scammers use real company names with their own phone numbers. If the number that called or emailed you
+          doesn&apos;t match this one, call this number to confirm before you book.
+        </span>
+      </p>
+
+      {hasCarrier && (
+        <p style={p}>
+          <strong>Liability insurance on file:</strong>{" "}
+          {snapshot.bipdInsuranceOnFile ? (
+            <span style={good}>
+              Yes{snapshot.bipdInsuranceAmount ? `, ${money(snapshot.bipdInsuranceAmount)}` : ""}
+              {snapshot.bipdRequiredAmount ? ` (${money(snapshot.bipdRequiredAmount)} required)` : ""}
+            </span>
+          ) : (
+            <span style={bad}>None on file. Don&apos;t book or haul until this is fixed.</span>
+          )}
+        </p>
+      )}
+
+      {isBroker && snapshot.bondKnown && (
+        <p style={p}>
+          <strong>Broker bond or trust on file:</strong>{" "}
+          {snapshot.bondInsuranceOnFile ? (
+            <span style={good}>Yes{snapshot.bondInsuranceAmount ? `, ${money(snapshot.bondInsuranceAmount)}` : ""}</span>
+          ) : (
+            <span style={bad}>None on file. The bond is what pays carriers if a broker doesn&apos;t.</span>
+          )}
+        </p>
+      )}
+
+      {snapshot.dotNumber && (
+        <p style={{ margin: "2px 0 6px", fontSize: 12 }}>
+          <a href="https://li-public.fmcsa.dot.gov" target="_blank" rel="noopener noreferrer" style={{ color: "#1d4ed8" }}>
+            See the insurance company and policy on FMCSA Licensing &amp; Insurance →
+          </a>{" "}
+          <span style={sub}>(Carrier Search, then DOT {snapshot.dotNumber}, then Active/Pending Insurance)</span>
+        </p>
+      )}
+
+      {s && !brokerOnly && (
+        <div style={{ margin: "10px 0 6px", fontSize: 14 }}>
+          <strong>Safety, last 24 months:</strong>
+          <ul style={{ margin: "4px 0 0", paddingLeft: 20, fontSize: 13 }}>
+            {s.vehicleInspections !== null && (
+              <li>
+                Truck inspections: {s.vehicleInspections}
+                {s.vehicleOosRate !== null && `, ${pct(s.vehicleOosRate)} put out of service`}
+                {s.vehicleOosNational !== null && ` (national ${pct(s.vehicleOosNational)})`}
+              </li>
+            )}
+            {s.driverInspections !== null && (
+              <li>
+                Driver inspections: {s.driverInspections}
+                {s.driverOosRate !== null && `, ${pct(s.driverOosRate)} put out of service`}
+                {s.driverOosNational !== null && ` (national ${pct(s.driverOosNational)})`}
+              </li>
+            )}
+            {s.crashTotal !== null && (
+              <li>
+                Crashes: {s.crashTotal}
+                {(s.fatalCrashes !== null || s.injuryCrashes !== null || s.towCrashes !== null) &&
+                  ` (${s.fatalCrashes ?? 0} fatal, ${s.injuryCrashes ?? 0} injury, ${s.towCrashes ?? 0} tow-away)`}
+              </li>
+            )}
+          </ul>
+          <span style={sub}>Lower out-of-service rates are better. Crash counts don&apos;t say who was at fault.</span>
+        </div>
+      )}
+    </>
   );
 }
