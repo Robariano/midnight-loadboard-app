@@ -99,6 +99,8 @@ export default async function Verify({ searchParams }) {
         </a>
         , November 2026).{" "}
         <a href="/verify/how">How to verify a record yourself →</a>
+        {" · "}
+        <a href="/verify/midnight">How the private insurance proofs work (Midnight) →</a>
       </p>
 
       {stats && stats.records > 0 && (
