@@ -124,3 +124,27 @@ test("skips a break with under an hour left; required overnight stays", () => {
   const v = planStops([{ points: line(), seconds: 11.5 * 3600 }], undefined, { required: false });
   assert.deepEqual(v.stops.map((s) => s.type), ["break"]);
 });
+
+import { tripShareQuery, tripSummaryText } from "../lib/trip.js";
+
+test("share link and text summary", () => {
+  const q = tripShareQuery({ pickup: "Aurora, CO", delivery: "Atlanta, GA", start: "", pay: "1550", vehicle: "cargo_van", mpg: "", diesel: "4.70" });
+  assert.equal(q, "pickup=Aurora%2C+CO&delivery=Atlanta%2C+GA&pay=1550&diesel=4.70");
+  assert.ok(tripShareQuery({ pickup: "A", delivery: "B", vehicle: "hotshot" }).includes("vehicle=hotshot"));
+
+  const plan = {
+    places: { pickup: { label: "Aurora, CO" }, delivery: { label: "Atlanta, GA" } },
+    loadedMiles: 1397, deadheadMiles: 18, driveSeconds: 19.5 * 3600, elapsedSeconds: 30 * 3600,
+    pay: 1550, ratePerLoadedMile: 1.11, fuelCost: 369.53, keep: 1180.47,
+    stops: [
+      { type: "break", drivenSeconds: 8 * 3600, near: "Wakarusa, KS (I-70 East)" },
+      { type: "overnight", drivenSeconds: 11 * 3600, near: "High Hill, MO", parking: [{ kind: "Truck stop", name: "Love's Travel Stop", address: "482 Tree Farm Road, New Florence, MO 63363" }] },
+    ],
+  };
+  const t = tripSummaryText(plan, "https://www.nightlaneloads.com/trip?x=1");
+  assert.match(t, /^Trip: Aurora, CO to Atlanta, GA/);
+  assert.match(t, /1,397 loaded mi \(\+18 deadhead\)/);
+  assert.match(t, /Left after fuel about \$1,180\.47/);
+  assert.match(t, /Overnight after 11 h 00 min near High Hill, MO \(truck stop: Love's Travel Stop/);
+  assert.match(t, /Map: https:\/\/www\.nightlaneloads\.com\/trip\?x=1$/);
+});
