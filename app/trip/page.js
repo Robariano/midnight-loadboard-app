@@ -69,6 +69,12 @@ function RouteMap({ plan }) {
           {(plan.stops || []).map((st, i) => (
             <g key={i}>{marker(fit.toPx(st.lat, st.lon), st.type === "overnight" ? "#6d28d9" : "#d97706", st.type === "overnight" ? "O" : "B")}</g>
           ))}
+          {(plan.stops || []).flatMap((st, i) =>
+            (st.parking || []).filter((pk) => pk.lat != null).map((pk, j) => {
+              const q = fit.toPx(pk.lat, pk.lon);
+              return <rect key={`${i}-${j}`} x={q[0] - 4} y={q[1] - 4} width="8" height="8" fill="#6d28d9" stroke="#fff" strokeWidth="1.5" />;
+            })
+          )}
           {dead.length > 1 && marker(dead[0], "#6b7280", "S")}
           {marker(loaded[0], "#15803d", "P")}
           {marker(loaded[loaded.length - 1], "#b91c1c", "D")}
@@ -115,12 +121,28 @@ function BreakPlan({ plan }) {
               </strong>
               {" "}after {fmtDuration(st.drivenSeconds)} driving{st.near ? `, near ${st.near}` : ""}
               {st.leg === 0 && plan.deadheadMiles > 0 ? " (on the way to pickup)" : ""}
+              {st.type === "overnight" && (
+                st.parking?.length ? (
+                  <ul style={{ margin: "2px 0 6px", paddingLeft: 18, fontSize: 13, color: "#374151", lineHeight: 1.6 }}>
+                    {st.parking.map((pk, j) => (
+                      <li key={j}>
+                        {pk.kind}: <strong>{pk.name}</strong>
+                        {pk.miles != null ? `, ${pk.miles.toFixed(0)} mi away` : ""}
+                        {pk.address ? ` (${pk.address})` : ""}
+                      </li>
+                    ))}
+                  </ul>
+                ) : (
+                  <div style={{ fontSize: 13, color: "#6b7280", margin: "2px 0 6px" }}>No truck stop or rest area found within 25 miles. Look a little earlier on the route.</div>
+                )
+              )}
             </li>
           ))}
         </ol>
       )}
       <p style={{ fontSize: 12, color: "#6b7280", margin: "8px 0 0" }}>
         Counts driving time only. Loading, fueling and waiting use the driver's 14-hour window too, so plan extra time.
+        Parking spots come from TomTom's map data: call ahead, since spaces fill up at night.
       </p>
     </div>
   );

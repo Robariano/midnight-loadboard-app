@@ -111,3 +111,16 @@ test("elapsed format and who must follow the rules", () => {
   assert.equal(hosRequired("cargo_van"), false);
   assert.equal(hosRequired("hotshot"), true);
 });
+
+test("skips a break with under an hour left; required overnight stays", () => {
+  // Aurora to Atlanta case: 19.5 h. Break at 19 h is 32 min before the end -> skipped.
+  const secs = 19.53 * 3600;
+  const p = planStops([{ points: line(), seconds: secs }], undefined, { required: false });
+  assert.deepEqual(p.stops.map((s) => s.type), ["break", "overnight"]);
+  // 11.5 h for a hotshot: the 11-hour stop is the law, keep it.
+  const h = planStops([{ points: line(), seconds: 11.5 * 3600 }], undefined, { required: true });
+  assert.deepEqual(h.stops.map((s) => s.type), ["break", "overnight"]);
+  // Same 11.5 h in a van: overnight skipped (30 min left).
+  const v = planStops([{ points: line(), seconds: 11.5 * 3600 }], undefined, { required: false });
+  assert.deepEqual(v.stops.map((s) => s.type), ["break"]);
+});

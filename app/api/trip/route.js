@@ -1,5 +1,5 @@
 import { normalizeTripInput, tripMath, downsample, planStops, hosRequired, VEHICLES } from "../../../lib/trip";
-import { geocode, route, nearestTown, hasTomTomKey } from "../../../lib/tomtom";
+import { geocode, route, nearestTown, parkingNear, hasTomTomKey } from "../../../lib/tomtom";
 import { checkRateLimit } from "../../../lib/rate-limit";
 
 // Public Trip Planner: places + pay in, real miles, drive time and fuel out.
@@ -42,9 +42,14 @@ export async function POST(req) {
 
     // Break plan over the whole drive: deadhead first, then the load.
     const legs = [...(deadhead ? [{ points: deadhead.points, seconds: deadhead.seconds }] : []), { points: loaded.points, seconds: loaded.seconds }];
-    const plan = planStops(legs);
+    const plan = planStops(legs, undefined, { required: hosRequired(vehicle) });
     const named = await Promise.all(
-      plan.stops.slice(0, 12).map(async (st) => ({ ...st, near: await nearestTown(st.lat, st.lon) }))
+      plan.stops.slice(0, 12).map(async (st) => ({
+        ...st,
+        near: await nearestTown(st.lat, st.lon),
+        // Parking only for overnights: that's where drivers need a spot.
+        parking: st.type === "overnight" ? await parkingNear(st.lat, st.lon) : [],
+      }))
     );
 
     return Response.json({
