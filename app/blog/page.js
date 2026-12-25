@@ -6,6 +6,13 @@ export const metadata = {
 // Newest first. Add a row here when a post is added under app/blog/.
 const posts = [
   {
+    href: "/blog/is-this-cargo-van-load-worth-it",
+    tag: "For Owner-Operators",
+    date: "Dec 25, 2026",
+    title: "Is This Cargo Van Load Worth It? How to Run the Math in 1 Minute",
+    blurb: "Deadhead, fuel and what's left after fuel, with a real $422 load and the free Trip Planner.",
+  },
+  {
     href: "/blog/how-to-spot-a-fake-certificate-of-insurance",
     tag: "Carrier Vetting",
     date: "Dec 25, 2026",
