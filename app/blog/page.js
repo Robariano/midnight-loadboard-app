@@ -6,6 +6,13 @@ export const metadata = {
 // Newest first. Add a row here when a post is added under app/blog/.
 const posts = [
   {
+    href: "/blog/how-to-spot-a-fake-certificate-of-insurance",
+    tag: "Carrier Vetting",
+    date: "Dec 25, 2026",
+    title: "How to Spot a Fake Certificate of Insurance in 30 Seconds",
+    blurb: "Three quick checks on every COI: who made the PDF, what doesn't line up, and calling the agent the right way.",
+  },
+  {
     href: "/blog/protect-your-certificate-of-insurance",
     tag: "Cargo Theft",
     date: "Nov 15, 2026",
