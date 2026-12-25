@@ -1,6 +1,8 @@
 import { SteadyWakePage, PhoneRibbon, dispatchHref } from "../_shared";
 
 export const metadata = {
+  // Same page is reachable at nightlaneloads.com/dispatch...; tell Google the Steady Wake domain is the real one.
+  alternates: { canonical: "https://www.steadywakedispatch.com/about" },
   title: "Our Story | Steady Wake Dispatch",
   description:
     "From the loading dock to dispatch. Navy veteran Rob Ariano, with 11 years on the routes and in the warehouse for a beverage distributor. Cargo vans first, plus hotshot, box truck, dry van, reefer and flatbed.",

@@ -1,6 +1,8 @@
 import { SteadyWakePage, PhoneRibbon, dispatchHref } from "../_shared";
 
 export const metadata = {
+  // Same page is reachable at nightlaneloads.com/dispatch...; tell Google the Steady Wake domain is the real one.
+  alternates: { canonical: "https://www.steadywakedispatch.com/services" },
   title: "Dispatch Services | Steady Wake Dispatch",
   description:
     "Load booking, rate negotiation, FMCSA broker checks, route planning and paperwork for cargo van owner-operators first, plus hotshot, box truck, dry van and flatbed. First load free, then $100 a week plus 5% per load.",

@@ -5,6 +5,8 @@ import { SteadyWakePage, PhoneRibbon, dispatchHref } from "../_shared";
 // (see middleware.js). Keep claims to what's true: towns, highways, and
 // the equipment and terms the rest of the site already states.
 export const metadata = {
+  // Same page is reachable at nightlaneloads.com/dispatch...; tell Google the Steady Wake domain is the real one.
+  alternates: { canonical: "https://www.steadywakedispatch.com/four-corners" },
   title: "Truck Dispatch in the Four Corners: Farmington, Durango, Cortez, Gallup | Steady Wake Dispatch",
   description:
     "Local truck dispatch for owner-operators in Farmington, Aztec, Bloomfield, Durango, Cortez, Pagosa Springs, Gallup and Grand Junction. Cargo vans first, plus hotshot, box truck, dry van, reefer and flatbed. First load free, then $100 a week plus 5% per load.",
