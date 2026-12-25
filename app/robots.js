@@ -5,7 +5,7 @@ export default function robots() {
     rules: {
       userAgent: "*",
       allow: "/",
-      disallow: ["/admin", "/api/", "/account", "/my-documents", "/shared/", "/confirm/", "/reverify/", "/reset-password", "/forgot-password", "/login"],
+      disallow: ["/admin", "/api/", "/account", "/my-documents", "/shared/", "/confirm/", "/agent-confirm/", "/reverify/", "/reset-password", "/forgot-password", "/login"],
     },
     sitemap: "https://www.nightlaneloads.com/sitemap.xml",
   };
