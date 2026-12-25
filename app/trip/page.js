@@ -1,0 +1,191 @@
+"use client";
+import { useState, useRef, useLayoutEffect } from "react";
+import { VEHICLES, fitMap, fmtMoney, fmtMiles, fmtDuration } from "../../lib/trip";
+
+const inputStyle = {
+  padding: "10px 12px",
+  background: "#f7f8fa",
+  border: "1px solid #e2e5ea",
+  borderRadius: 6,
+  color: "#14181f",
+  fontSize: 14,
+  width: "100%",
+  boxSizing: "border-box",
+};
+const labelStyle = { display: "block", fontSize: 13, fontWeight: 600, color: "#4b5568", marginBottom: 4 };
+
+function Field({ label, hint, children }) {
+  return (
+    <label style={{ display: "block" }}>
+      <span style={labelStyle}>{label}</span>
+      {children}
+      {hint && <span style={{ display: "block", fontSize: 12, color: "#6b7280", marginTop: 3 }}>{hint}</span>}
+    </label>
+  );
+}
+
+function RouteMap({ plan }) {
+  const ref = useRef(null);
+  const [width, setWidth] = useState(0);
+  useLayoutEffect(() => {
+    const update = () => ref.current && setWidth(ref.current.clientWidth);
+    update();
+    window.addEventListener("resize", update);
+    return () => window.removeEventListener("resize", update);
+  }, []);
+
+  const height = Math.round(Math.min(420, Math.max(240, width * 0.55)));
+  const all = [...plan.deadheadLine, ...plan.loadedLine];
+  const fit = width ? fitMap(all, width, height, 36) : null;
+  // Same projection for both lines: the loaded leg is the end of `all`.
+  const dead = fit ? fit.line.slice(0, plan.deadheadLine.length) : [];
+  const loaded = fit ? fit.line.slice(plan.deadheadLine.length) : [];
+  const pts = (line) => line.map(([x, y]) => `${x.toFixed(1)},${y.toFixed(1)}`).join(" ");
+  const marker = (p, color, text) =>
+    p && (
+      <g transform={`translate(${p[0]},${p[1]})`}>
+        <circle r="11" fill={color} stroke="#fff" strokeWidth="2.5" />
+        <text y="4" textAnchor="middle" fontSize="11" fontWeight="700" fill="#fff">{text}</text>
+      </g>
+    );
+
+  return (
+    <div ref={ref} style={{ position: "relative", width: "100%", height, overflow: "hidden", borderRadius: 10, background: "#e8ecef" }}>
+      {fit?.tiles.map((t) => (
+        <img
+          key={`${t.z}-${t.x}-${t.y}-${t.left}`}
+          src={`/api/trip/tile?z=${t.z}&x=${t.x}&y=${t.y}`}
+          alt=""
+          width={256}
+          height={256}
+          style={{ position: "absolute", left: t.left, top: t.top, width: 256, height: 256 }}
+        />
+      ))}
+      {fit && (
+        <svg width={width} height={height} style={{ position: "absolute", inset: 0 }}>
+          {dead.length > 1 && <polyline points={pts(dead)} fill="none" stroke="#6b7280" strokeWidth="4" strokeDasharray="8 7" strokeLinecap="round" />}
+          <polyline points={pts(loaded)} fill="none" stroke="#fff" strokeWidth="8" strokeLinejoin="round" strokeLinecap="round" />
+          <polyline points={pts(loaded)} fill="none" stroke="#1d4ed8" strokeWidth="5" strokeLinejoin="round" strokeLinecap="round" />
+          {dead.length > 1 && marker(dead[0], "#6b7280", "S")}
+          {marker(loaded[0], "#15803d", "P")}
+          {marker(loaded[loaded.length - 1], "#b91c1c", "D")}
+        </svg>
+      )}
+      <span style={{ position: "absolute", right: 6, bottom: 4, fontSize: 10, color: "#374151", background: "rgba(255,255,255,0.8)", padding: "1px 4px", borderRadius: 3 }}>
+        © TomTom
+      </span>
+    </div>
+  );
+}
+
+function Stat({ label, value, sub, strong }) {
+  return (
+    <div style={{ background: strong ? "#eef6f0" : "#f7f8fa", border: `1px solid ${strong ? "#c6e3cf" : "#e2e5ea"}`, borderRadius: 10, padding: "12px 14px" }}>
+      <div style={{ fontSize: 12, color: "#6b7280", fontWeight: 600 }}>{label}</div>
+      <div style={{ fontSize: 22, fontWeight: 700, color: strong ? "#166534" : "#14181f", marginTop: 2 }}>{value}</div>
+      {sub && <div style={{ fontSize: 12, color: "#6b7280", marginTop: 2 }}>{sub}</div>}
+    </div>
+  );
+}
+
+export default function TripPlanner() {
+  const [form, setForm] = useState({ start: "", pickup: "", delivery: "", pay: "", vehicle: "cargo_van", mpg: "", diesel: "" });
+  const [plan, setPlan] = useState(null);
+  const [error, setError] = useState("");
+  const [loading, setLoading] = useState(false);
+  const set = (k) => (e) => setForm((f) => ({ ...f, [k]: e.target.value }));
+
+  async function submit(e) {
+    e.preventDefault();
+    setLoading(true);
+    setError("");
+    const res = await fetch("/api/trip", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(form),
+    }).catch(() => null);
+    const data = res ? await res.json().catch(() => ({})) : {};
+    if (!res || !res.ok) {
+      setError(data.error || "Something went wrong. Try again.");
+      setPlan(null);
+    } else {
+      setPlan(data);
+    }
+    setLoading(false);
+  }
+
+  const v = VEHICLES[form.vehicle];
+
+  return (
+    <div>
+      <h1 style={{ color: "#14181f", marginBottom: 6 }}>Trip Planner</h1>
+      <p style={{ color: "#4b5568", marginTop: 0, marginBottom: 20 }}>
+        Type in a load and see the real trip: miles, drive time, fuel, and what the driver keeps. Free, no account needed.
+      </p>
+
+      <form onSubmit={submit} style={{ display: "grid", gap: 14, gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", marginBottom: 20 }}>
+        <Field label="Pickup" hint="City, state or full address">
+          <input style={inputStyle} value={form.pickup} onChange={set("pickup")} placeholder="Denver, CO" required />
+        </Field>
+        <Field label="Delivery">
+          <input style={inputStyle} value={form.delivery} onChange={set("delivery")} placeholder="Dallas, TX" required />
+        </Field>
+        <Field label="Driver starts from (optional)" hint="Adds deadhead miles to the pickup">
+          <input style={inputStyle} value={form.start} onChange={set("start")} placeholder="Durango, CO" />
+        </Field>
+        <Field label="Pay ($)">
+          <input style={inputStyle} value={form.pay} onChange={set("pay")} placeholder="1200" inputMode="decimal" required />
+        </Field>
+        <Field label="Vehicle">
+          <select style={inputStyle} value={form.vehicle} onChange={set("vehicle")}>
+            {Object.entries(VEHICLES).map(([k, x]) => (
+              <option key={k} value={k}>{x.label}</option>
+            ))}
+          </select>
+        </Field>
+        <Field label="Miles per gallon" hint={`Leave blank for ${v.defaultMpg}`}>
+          <input style={inputStyle} value={form.mpg} onChange={set("mpg")} placeholder={String(v.defaultMpg)} inputMode="decimal" />
+        </Field>
+        <Field label="Diesel price ($/gal)" hint="Today's price where the driver fuels">
+          <input style={inputStyle} value={form.diesel} onChange={set("diesel")} placeholder="4.70" inputMode="decimal" required />
+        </Field>
+        <div style={{ display: "flex", alignItems: "flex-end" }}>
+          <button
+            type="submit"
+            disabled={loading}
+            style={{ width: "100%", padding: "11px 16px", background: "#14181f", color: "#fff", border: 0, borderRadius: 6, fontSize: 15, fontWeight: 600, cursor: "pointer" }}
+          >
+            {loading ? "Planning…" : "Plan the trip"}
+          </button>
+        </div>
+      </form>
+
+      {error && (
+        <p style={{ background: "#fdecec", border: "1px solid #f5b5b5", color: "#991b1b", padding: "10px 14px", borderRadius: 8 }}>{error}</p>
+      )}
+
+      {plan && (
+        <div style={{ border: "1px solid #e2e5ea", borderRadius: 12, padding: 16, background: "#fff" }}>
+          <div style={{ fontWeight: 700, color: "#14181f", marginBottom: 10, fontSize: 16 }}>
+            {plan.places.pickup.label} → {plan.places.delivery.label}
+          </div>
+          <RouteMap plan={plan} />
+
+          <div style={{ display: "grid", gap: 10, gridTemplateColumns: "repeat(auto-fit, minmax(160px, 1fr))", marginTop: 14 }}>
+            <Stat label="Loaded miles" value={fmtMiles(plan.loadedMiles)} sub={`${fmtDuration(plan.loadedDriveSeconds)} driving`} />
+            {plan.deadheadMiles > 0 && <Stat label="Deadhead miles" value={fmtMiles(plan.deadheadMiles)} sub={`from ${plan.places.start.label}`} />}
+            <Stat label="Pay" value={fmtMoney(plan.pay)} sub={`${fmtMoney(plan.ratePerLoadedMile)}/loaded mi`} />
+            {plan.deadheadMiles > 0 && <Stat label="Pay per total mile" value={fmtMoney(plan.ratePerTotalMile)} sub={`${fmtMiles(plan.totalMiles)} total mi`} />}
+            <Stat label="Fuel" value={fmtMoney(plan.fuelCost)} sub={`${plan.gallons.toFixed(0)} gal at ${fmtMoney(plan.diesel)}, ${plan.mpg} mpg`} />
+            <Stat label="Left after fuel" value={fmtMoney(plan.keep)} sub={`${fmtMoney(plan.keepPerTotalMile)}/mi`} strong={plan.keep > 0} />
+          </div>
+
+          <p style={{ fontSize: 12, color: "#6b7280", marginTop: 12, marginBottom: 0 }}>
+            Fuel only: before tolls, maintenance, insurance and dispatch fees. Drive time is the map's estimate without traffic or rest breaks.
+            Nightlane Trip Planner · nightlaneloads.com/trip
+          </p>
+        </div>
+      )}
+    </div>
+  );
+}
