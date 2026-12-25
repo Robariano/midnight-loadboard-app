@@ -1,6 +1,6 @@
 "use client";
-import { useState, useRef, useLayoutEffect } from "react";
-import { VEHICLES, fitMap, fmtMoney, fmtMiles, fmtDuration, fmtElapsed } from "../../lib/trip";
+import { useState, useRef, useLayoutEffect, useEffect } from "react";
+import { VEHICLES, fitMap, fmtMoney, fmtMiles, fmtDuration, fmtElapsed, tripShareQuery, tripSummaryText, FORM_FIELDS } from "../../lib/trip";
 
 const inputStyle = {
   padding: "10px 12px",
@@ -148,6 +148,33 @@ function BreakPlan({ plan }) {
   );
 }
 
+function ShareBar({ plan, form }) {
+  const [note, setNote] = useState("");
+  const link = typeof window === "undefined" ? "" : `${window.location.origin}/trip?${tripShareQuery(form)}`;
+  const text = tripSummaryText(plan, link);
+  const copy = async (what, label) => {
+    try {
+      await navigator.clipboard.writeText(what);
+      setNote(`${label} copied.`);
+    } catch {
+      setNote("Couldn't copy. Select the text and copy it by hand.");
+    }
+    setTimeout(() => setNote(""), 3000);
+  };
+  const btn = { padding: "9px 14px", borderRadius: 6, border: "1px solid #d1d5db", background: "#fff", color: "#14181f", fontSize: 14, fontWeight: 600, cursor: "pointer", textDecoration: "none" };
+  return (
+    <div style={{ marginTop: 16, display: "flex", flexWrap: "wrap", gap: 8, alignItems: "center" }}>
+      <a href={`sms:?&body=${encodeURIComponent(text)}`} style={{ ...btn, background: "#15803d", color: "#fff", border: 0 }}>Text to driver</a>
+      <button type="button" style={btn} onClick={() => copy(link, "Link")}>Copy link</button>
+      <button type="button" style={btn} onClick={() => copy(text, "Summary")}>Copy summary</button>
+      {note && <span style={{ fontSize: 13, color: "#166534" }}>{note}</span>}
+      <span style={{ flexBasis: "100%", fontSize: 12, color: "#6b7280" }}>
+        "Text to driver" opens your phone's messages app with the plan typed in; you pick the driver and press send.
+      </span>
+    </div>
+  );
+}
+
 export default function TripPlanner() {
   const [form, setForm] = useState({ start: "", pickup: "", delivery: "", pay: "", vehicle: "cargo_van", mpg: "", diesel: "" });
   const [plan, setPlan] = useState(null);
@@ -155,14 +182,13 @@ export default function TripPlanner() {
   const [loading, setLoading] = useState(false);
   const set = (k) => (e) => setForm((f) => ({ ...f, [k]: e.target.value }));
 
-  async function submit(e) {
-    e.preventDefault();
+  async function run(values) {
     setLoading(true);
     setError("");
     const res = await fetch("/api/trip", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(form),
+      body: JSON.stringify(values),
     }).catch(() => null);
     const data = res ? await res.json().catch(() => ({})) : {};
     if (!res || !res.ok) {
@@ -170,9 +196,27 @@ export default function TripPlanner() {
       setPlan(null);
     } else {
       setPlan(data);
+      // Keep the address bar in step so the page can be bookmarked or shared.
+      window.history.replaceState(null, "", `/trip?${tripShareQuery(values)}`);
     }
     setLoading(false);
   }
+
+  function submit(e) {
+    e.preventDefault();
+    run(form);
+  }
+
+  // A shared link (/trip?pickup=...&delivery=...) opens straight to the plan.
+  useEffect(() => {
+    const q = new URLSearchParams(window.location.search);
+    if (!q.get("pickup") || !q.get("delivery")) return;
+    const values = { ...form };
+    for (const k of FORM_FIELDS) if (q.get(k) != null) values[k] = q.get(k);
+    setForm(values);
+    run(values);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const v = VEHICLES[form.vehicle];
 
@@ -242,6 +286,7 @@ export default function TripPlanner() {
           </div>
 
           <BreakPlan plan={plan} />
+          <ShareBar plan={plan} form={form} />
 
           <p style={{ fontSize: 12, color: "#6b7280", marginTop: 12, marginBottom: 0 }}>
             Fuel only: before tolls, maintenance, insurance and dispatch fees. Drive time is the map's estimate without traffic or rest breaks.
