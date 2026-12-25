@@ -1,6 +1,6 @@
 "use client";
 import { useMemo, useState } from "react";
-import { parseCoiText, runChecks } from "../../../lib/coiParse";
+import { parseCoiText, runChecks, classifyPdfSource } from "../../../lib/coiParse";
 
 // COI checker: Rob drops in a certificate of insurance (PDF) and gets the
 // beginner-mistake checks before booking: name vs FMCSA, dates vs delivery,
@@ -25,9 +25,26 @@ function loadPdfJs() {
   });
 }
 
+// The PDF's hidden "made with" fields. Best effort: blanks on failure.
+async function pdfMeta(doc) {
+  try {
+    const { info = {}, metadata } = await doc.getMetadata();
+    return {
+      producer: info.Producer || "",
+      creator: info.Creator || "",
+      creatorTool: metadata?.get?.("xmp:creatortool") || "",
+      created: info.CreationDate || "",
+      modified: info.ModDate || "",
+    };
+  } catch {
+    return {};
+  }
+}
+
 async function pdfText(file) {
   const pdfjs = await loadPdfJs();
   const doc = await pdfjs.getDocument({ data: await file.arrayBuffer() }).promise;
+  const meta = await pdfMeta(doc);
   let text = "";
   for (let p = 1; p <= Math.min(doc.numPages, 5); p++) {
     const page = await doc.getPage(p);
@@ -35,7 +52,7 @@ async function pdfText(file) {
     for (const item of content.items) text += item.str + (item.hasEOL ? "\n" : " ");
     text += "\n";
   }
-  return text;
+  return { text, meta };
 }
 
 const input = {
@@ -112,7 +129,7 @@ export default function CoiCheck() {
     setFileUrl(URL.createObjectURL(file));
     setReadMsg("Reading the COI…");
     try {
-      const text = await pdfText(file);
+      const { text, meta } = await pdfText(file);
       const parsed = parseCoiText(text, fmcsaNames);
       setF({
         insuredName: parsed.insuredName,
@@ -124,6 +141,7 @@ export default function CoiCheck() {
         vins: parsed.vins,
         agentPhone: parsed.agentPhone,
         text: parsed.text,
+        pdfSource: classifyPdfSource(meta),
       });
       setReadMsg(parsed.readable
         ? "Read it. Check each box below against the PDF and fix anything that's off."
@@ -239,6 +257,19 @@ export default function CoiCheck() {
                     A fake COI can carry a fake number. On a first load, look the agency up yourself too.
                   </span>
                 </p>
+              </>
+            )}
+            <Field
+              name="Agent's real phone (look it up yourself)"
+              value={f.realAgentPhone}
+              onChange={set("realAgentPhone")}
+              placeholder="(555) 555-1234"
+              hint="From the insurance company's website or agent finder, never from the COI or the carrier."
+            />
+            {f.pdfSource && (
+              <>
+                <span style={label}>PDF made with</span>
+                <p style={{ margin: 0, fontSize: 15 }}>{f.pdfSource.madeWith || "Not recorded in the file"}</p>
               </>
             )}
           </>
