@@ -1,6 +1,6 @@
 "use client";
 import { useState, useRef, useLayoutEffect } from "react";
-import { VEHICLES, fitMap, fmtMoney, fmtMiles, fmtDuration } from "../../lib/trip";
+import { VEHICLES, fitMap, fmtMoney, fmtMiles, fmtDuration, fmtElapsed } from "../../lib/trip";
 
 const inputStyle = {
   padding: "10px 12px",
@@ -66,6 +66,9 @@ function RouteMap({ plan }) {
           {dead.length > 1 && <polyline points={pts(dead)} fill="none" stroke="#6b7280" strokeWidth="4" strokeDasharray="8 7" strokeLinecap="round" />}
           <polyline points={pts(loaded)} fill="none" stroke="#fff" strokeWidth="8" strokeLinejoin="round" strokeLinecap="round" />
           <polyline points={pts(loaded)} fill="none" stroke="#1d4ed8" strokeWidth="5" strokeLinejoin="round" strokeLinecap="round" />
+          {(plan.stops || []).map((st, i) => (
+            <g key={i}>{marker(fit.toPx(st.lat, st.lon), st.type === "overnight" ? "#6d28d9" : "#d97706", st.type === "overnight" ? "O" : "B")}</g>
+          ))}
           {dead.length > 1 && marker(dead[0], "#6b7280", "S")}
           {marker(loaded[0], "#15803d", "P")}
           {marker(loaded[loaded.length - 1], "#b91c1c", "D")}
@@ -84,6 +87,41 @@ function Stat({ label, value, sub, strong }) {
       <div style={{ fontSize: 12, color: "#6b7280", fontWeight: 600 }}>{label}</div>
       <div style={{ fontSize: 22, fontWeight: 700, color: strong ? "#166534" : "#14181f", marginTop: 2 }}>{value}</div>
       {sub && <div style={{ fontSize: 12, color: "#6b7280", marginTop: 2 }}>{sub}</div>}
+    </div>
+  );
+}
+
+function BreakPlan({ plan }) {
+  const stops = plan.stops || [];
+  const req = plan.stopsRequired;
+  return (
+    <div style={{ marginTop: 16 }}>
+      <div style={{ fontWeight: 700, color: "#14181f", fontSize: 15 }}>
+        {req ? "Break plan (hours of service)" : "Suggested stops"}
+      </div>
+      <p style={{ fontSize: 12, color: "#6b7280", margin: "4px 0 10px" }}>
+        {req
+          ? "FMCSA rules for trucks 10,001 lbs and up: a 30-minute break by 8 hours of driving, at most 11 hours of driving, then 10 hours off."
+          : "Cargo vans under 10,001 lbs don't fall under hours-of-service rules. These stops follow the same pattern as a safe guide."}
+      </p>
+      {stops.length === 0 ? (
+        <p style={{ fontSize: 14, color: "#14181f", margin: 0 }}>Under 8 hours of driving: no stop needed.</p>
+      ) : (
+        <ol style={{ margin: 0, paddingLeft: 20, color: "#14181f", fontSize: 14, lineHeight: 1.7 }}>
+          {stops.map((st, i) => (
+            <li key={i}>
+              <strong style={{ color: st.type === "overnight" ? "#6d28d9" : "#b45309" }}>
+                {st.type === "overnight" ? "Overnight, 10 h off" : "30-minute break"}
+              </strong>
+              {" "}after {fmtDuration(st.drivenSeconds)} driving{st.near ? `, near ${st.near}` : ""}
+              {st.leg === 0 && plan.deadheadMiles > 0 ? " (on the way to pickup)" : ""}
+            </li>
+          ))}
+        </ol>
+      )}
+      <p style={{ fontSize: 12, color: "#6b7280", margin: "8px 0 0" }}>
+        Counts driving time only. Loading, fueling and waiting use the driver's 14-hour window too, so plan extra time.
+      </p>
     </div>
   );
 }
@@ -176,9 +214,12 @@ export default function TripPlanner() {
             {plan.deadheadMiles > 0 && <Stat label="Deadhead miles" value={fmtMiles(plan.deadheadMiles)} sub={`from ${plan.places.start.label}`} />}
             <Stat label="Pay" value={fmtMoney(plan.pay)} sub={`${fmtMoney(plan.ratePerLoadedMile)}/loaded mi`} />
             {plan.deadheadMiles > 0 && <Stat label="Pay per total mile" value={fmtMoney(plan.ratePerTotalMile)} sub={`${fmtMiles(plan.totalMiles)} total mi`} />}
+            <Stat label="Trip time with stops" value={fmtElapsed(plan.elapsedSeconds)} sub={`${fmtDuration(plan.driveSeconds)} driving`} />
             <Stat label="Fuel" value={fmtMoney(plan.fuelCost)} sub={`${plan.gallons.toFixed(0)} gal at ${fmtMoney(plan.diesel)}, ${plan.mpg} mpg`} />
             <Stat label="Left after fuel" value={fmtMoney(plan.keep)} sub={`${fmtMoney(plan.keepPerTotalMile)}/mi`} strong={plan.keep > 0} />
           </div>
+
+          <BreakPlan plan={plan} />
 
           <p style={{ fontSize: 12, color: "#6b7280", marginTop: 12, marginBottom: 0 }}>
             Fuel only: before tolls, maintenance, insurance and dispatch fees. Drive time is the map's estimate without traffic or rest breaks.

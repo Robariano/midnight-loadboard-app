@@ -66,3 +66,48 @@ test("formats", () => {
   assert.equal(fmtMoney(-12.5), "-$12.50");
   assert.equal(fmtMoney(1234.5), "$1,234.50");
 });
+
+import { planStops, HOS, fmtElapsed, hosRequired } from "../lib/trip.js";
+
+const line = (n = 50) => Array.from({ length: n }, (_, i) => [39.7 - i * 0.14, -105 + i * 0.16]);
+
+test("short trip: no stops", () => {
+  const p = planStops([{ points: line(), seconds: 6 * 3600 }]);
+  assert.equal(p.stops.length, 0);
+  assert.equal(p.elapsedSeconds, 6 * 3600);
+});
+
+test("Denver to Dallas, 11 h 13 min: break at 8 h, overnight at 11 h", () => {
+  const secs = 11 * 3600 + 13 * 60;
+  const p = planStops([{ points: line(), seconds: secs }]);
+  assert.deepEqual(p.stops.map((s) => s.type), ["break", "overnight"]);
+  assert.equal(p.stops[0].drivenSeconds, 8 * 3600);
+  assert.equal(p.stops[1].drivenSeconds, 11 * 3600);
+  assert.equal(p.elapsedSeconds, secs + HOS.breakSeconds + HOS.offDutySeconds);
+  // The break sits along the route, between the ends.
+  assert.ok(p.stops[0].lat < 39.7 && p.stops[0].lat > line()[49][0]);
+});
+
+test("two-day run repeats the pattern; deadhead counts toward the clock", () => {
+  const p = planStops([
+    { points: line(10), seconds: 3 * 3600 }, // deadhead
+    { points: line(), seconds: 20 * 3600 },  // loaded
+  ]);
+  // 23 h total: break 8, overnight 11, break 19, overnight 22, then 1 h to go.
+  assert.deepEqual(p.stops.map((s) => [s.type, s.drivenSeconds / 3600, s.leg]), [
+    ["break", 8, 1], ["overnight", 11, 1], ["break", 19, 1], ["overnight", 22, 1],
+  ]);
+  assert.equal(p.driveSeconds, 23 * 3600);
+});
+
+test("stop exactly at the end of a leg is not added", () => {
+  const p = planStops([{ points: line(), seconds: 8 * 3600 }]);
+  assert.equal(p.stops.length, 0);
+});
+
+test("elapsed format and who must follow the rules", () => {
+  assert.equal(fmtElapsed(21.7 * 3600), "21 h 42 min");
+  assert.equal(fmtElapsed(30 * 3600), "1 day 6 h");
+  assert.equal(hosRequired("cargo_van"), false);
+  assert.equal(hosRequired("hotshot"), true);
+});
