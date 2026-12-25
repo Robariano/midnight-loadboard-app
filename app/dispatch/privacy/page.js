@@ -7,6 +7,8 @@ import { SteadyWakePage, BRAND } from "../_shared";
 // the URL to give a texting provider for SMS (A2P 10DLC) registration.
 
 export const metadata = {
+  // Same page is reachable at nightlaneloads.com/dispatch...; tell Google the Steady Wake domain is the real one.
+  alternates: { canonical: "https://www.steadywakedispatch.com/privacy" },
   title: "Privacy Policy & Text Messaging Terms | Steady Wake Dispatch",
   description: "How Steady Wake Dispatch uses the information you send, and the terms for text messages.",
 };

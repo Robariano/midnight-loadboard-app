@@ -1,6 +1,8 @@
 import { SteadyWakePage, PhoneRibbon, Ornament, dispatchHref, BRAND } from "./_shared";
 
 export const metadata = {
+  // Same page is reachable at nightlaneloads.com/dispatch...; tell Google the Steady Wake domain is the real one.
+  alternates: { canonical: "https://www.steadywakedispatch.com" },
   title: "Steady Wake Dispatch | Cargo Van Dispatch | Four Corners & Texas",
   description:
     "Cargo van dispatch from Navy veteran Rob Ariano. We find cargo van loads the minute they post, check every broker, and confirm every carrier's insurance. Hotshot, box truck, dry van and flatbed too, in the Four Corners and Texas. First load free, then $100 a week plus 5% per load. Dedicated to my mom, Alfreda Sue Ariano (Hudson).",

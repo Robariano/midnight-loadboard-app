@@ -2,6 +2,8 @@ import { SteadyWakePage, BRAND } from "../_shared";
 import DispatcherLeadForm from "../_DispatcherForm";
 
 export const metadata = {
+  // Same page is reachable at nightlaneloads.com/dispatch...; tell Google the Steady Wake domain is the real one.
+  alternates: { canonical: "https://www.steadywakedispatch.com/contact" },
   title: "Contact | Steady Wake Dispatch",
   description:
     "Get your truck loaded with Steady Wake Dispatch. Call or text (970) 903-9226, email, or send your info here.",

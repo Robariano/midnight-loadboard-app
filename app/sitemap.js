@@ -3,7 +3,7 @@ const BASE = "https://www.nightlaneloads.com";
 
 const PAGES = [
   "", "/check-broker", "/confirm-coverage", "/roadside", "/trip", "/load-reviews", "/carriers", "/loads",
-  "/get-verified", "/post-load", "/dispatch", "/nightwatch", "/revoked-carriers",
+  "/get-verified", "/post-load", "/nightwatch", "/revoked-carriers",
   "/authority-watch", "/eld-check", "/blog", "/about", "/verify", "/verify/midnight", "/coverage-check", "/blog/new-authority-brokers-wont-work-with-me", "/blog/protect-your-certificate-of-insurance", "/blog/how-to-spot-a-fake-certificate-of-insurance", "/blog/is-this-cargo-van-load-worth-it",
   "/blog/chameleon-carriers-tql-chrobinson-lawsuit", "/pool", "/slice", "/terms-of-service", "/privacy-policy",
 ];
