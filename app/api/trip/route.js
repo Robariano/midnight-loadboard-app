@@ -1,6 +1,7 @@
 import { normalizeTripInput, tripMath, downsample, planStops, hosRequired, VEHICLES } from "../../../lib/trip";
 import { geocode, route, nearestTown, parkingNear, hasTomTomKey } from "../../../lib/tomtom";
 import { checkRateLimit } from "../../../lib/rate-limit";
+import { latestFuelPrice } from "../../../lib/fuelPrice";
 
 // Public Trip Planner: places + pay in, real miles, drive time and fuel out.
 export async function POST(req) {
@@ -9,7 +10,8 @@ export async function POST(req) {
   const body = await req.json().catch(() => ({}));
   const check = normalizeTripInput(body);
   if (!check.ok) return Response.json({ error: check.error }, { status: 400 });
-  const { pickup, delivery, start, vehicle, pay, mpg, diesel } = check.input;
+  const { pickup, delivery, start, vehicle, pay, mpg, fuel } = check.input;
+  let diesel = check.input.diesel; // fuel price per gallon (name kept for old share links)
 
   // Keeps one visitor from using up the free daily map allowance.
   try {
@@ -25,6 +27,16 @@ export async function POST(req) {
     if (!p) return Response.json({ error: `Couldn't find the pickup "${pickup}".` }, { status: 400 });
     if (!d) return Response.json({ error: `Couldn't find the delivery "${delivery}".` }, { status: 400 });
     if (start && !s) return Response.json({ error: `Couldn't find the starting point "${start}".` }, { status: 400 });
+
+    // Blank price: this week's EIA average where the driver first fuels
+    // (the starting point if given, else the pickup).
+    let fuelSource = null;
+    if (diesel === null) {
+      fuelSource = await latestFuelPrice(fuel, (s || p).state);
+      if (!fuelSource)
+        return Response.json({ error: "Couldn't get this week's fuel price. Type the price per gallon and try again." }, { status: 400 });
+      diesel = fuelSource.price;
+    }
 
     const mode = VEHICLES[vehicle].travelMode;
     const [loaded, deadhead] = await Promise.all([route(p, d, mode), s ? route(s, p, mode) : null]);
@@ -61,6 +73,8 @@ export async function POST(req) {
       pay,
       mpg,
       diesel,
+      fuel,
+      fuelSource,
       ...math,
       loadedLine: downsample(loaded.points, 400),
       deadheadLine: deadhead ? downsample(deadhead.points, 200) : [],

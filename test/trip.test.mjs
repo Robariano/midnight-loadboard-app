@@ -13,7 +13,7 @@ test("checks the typed-in load", () => {
   assert.equal(ok.input.mpg, 18); // cargo van default
   assert.equal(ok.input.vehicle, "cargo_van");
 
-  assert.equal(normalizeTripInput({ pickup: "Denver", delivery: "Dallas", pay: "1200" }).ok, false); // no diesel
+  assert.equal(normalizeTripInput({ pickup: "Denver", delivery: "Dallas", pay: "1200" }).input.diesel, null); // blank price = look it up
   assert.equal(normalizeTripInput({ pickup: "Denver", delivery: "", pay: "1200", diesel: "4.7" }).ok, false);
   assert.equal(normalizeTripInput({ pickup: "Denver", delivery: "Dallas", pay: "0", diesel: "4.7" }).ok, false);
   assert.equal(normalizeTripInput({ pickup: "Denver", delivery: "Dallas", pay: "900", diesel: "4.7", vehicle: "hotshot" }).input.mpg, 10);
@@ -147,4 +147,40 @@ test("share link and text summary", () => {
   assert.match(t, /Left after fuel about \$1,180\.47/);
   assert.match(t, /Overnight after 11 h 00 min near High Hill, MO \(truck stop: Love's Travel Stop/);
   assert.match(t, /Map: https:\/\/www\.nightlaneloads\.com\/trip\?x=1$/);
+});
+
+// ---- Fuel price (EIA) ----
+import { areaForState, pickLatest, defaultFuel } from "../lib/fuelPrice.js";
+
+test("states map to EIA regions", () => {
+  assert.equal(areaForState("CO"), "R40");
+  assert.equal(areaForState("ca"), "SCA");
+  assert.equal(areaForState("AZ"), "R5XCA");
+  assert.equal(areaForState("NJ"), "R1Y");
+  assert.equal(areaForState("TX"), "R30");
+  assert.equal(areaForState(null), "NUS");
+});
+
+test("pickLatest takes the newest week for the area", () => {
+  const json = { response: { data: [
+    { period: "2026-12-14", duoarea: "R40", value: "3.10" },
+    { period: "2026-12-21", duoarea: "R40", value: "3.05" },
+    { period: "2026-12-21", duoarea: "NUS", value: "2.95" },
+  ] } };
+  assert.deepEqual(pickLatest(json, "R40"), { price: 3.05, week: "2026-12-21" });
+  assert.equal(pickLatest(json, "R20"), null);
+  assert.equal(pickLatest({}, "R40"), null);
+});
+
+test("fuel defaults and blank price", () => {
+  assert.equal(defaultFuel("cargo_van"), "gas");
+  assert.equal(defaultFuel("hotshot"), "diesel");
+  const r = normalizeTripInput({ pickup: "Denver, CO", delivery: "Dallas, TX", pay: "1000", diesel: "" });
+  assert.equal(r.ok, true);
+  assert.equal(r.input.diesel, null);
+  assert.equal(r.input.fuel, "gas");
+  const h = normalizeTripInput({ pickup: "Denver, CO", delivery: "Dallas, TX", pay: "1000", vehicle: "hotshot", diesel: "4.10" });
+  assert.equal(h.input.fuel, "diesel");
+  assert.equal(h.input.diesel, 4.1);
+  assert.equal(normalizeTripInput({ pickup: "Denver, CO", delivery: "Dallas, TX", pay: "1000", diesel: "0.2" }).ok, false);
 });

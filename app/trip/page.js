@@ -1,6 +1,7 @@
 "use client";
 import { useState, useRef, useLayoutEffect, useEffect } from "react";
 import { VEHICLES, fitMap, fmtMoney, fmtMiles, fmtDuration, fmtElapsed, tripShareQuery, tripSummaryText, FORM_FIELDS } from "../../lib/trip";
+import { defaultFuel } from "../../lib/fuelPrice";
 
 const inputStyle = {
   padding: "10px 12px",
@@ -176,7 +177,7 @@ function ShareBar({ plan, form }) {
 }
 
 export default function TripPlanner() {
-  const [form, setForm] = useState({ start: "", pickup: "", delivery: "", pay: "", vehicle: "cargo_van", mpg: "", diesel: "" });
+  const [form, setForm] = useState({ start: "", pickup: "", delivery: "", pay: "", vehicle: "cargo_van", fuel: "", mpg: "", diesel: "" });
   const [plan, setPlan] = useState(null);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
@@ -250,8 +251,14 @@ export default function TripPlanner() {
         <Field label="Miles per gallon" hint={`Leave blank for ${v.defaultMpg}`}>
           <input style={inputStyle} value={form.mpg} onChange={set("mpg")} placeholder={String(v.defaultMpg)} inputMode="decimal" />
         </Field>
-        <Field label="Diesel price ($/gal)" hint="Today's price where the driver fuels">
-          <input style={inputStyle} value={form.diesel} onChange={set("diesel")} placeholder="4.70" inputMode="decimal" required />
+        <Field label="Fuel">
+          <select style={inputStyle} value={form.fuel || defaultFuel(form.vehicle)} onChange={set("fuel")}>
+            <option value="gas">Gas</option>
+            <option value="diesel">Diesel</option>
+          </select>
+        </Field>
+        <Field label="Fuel price ($/gal)" hint="Leave blank for this week's average in the region">
+          <input style={inputStyle} value={form.diesel} onChange={set("diesel")} placeholder="this week's average" inputMode="decimal" />
         </Field>
         <div style={{ display: "flex", alignItems: "flex-end" }}>
           <button
@@ -281,7 +288,7 @@ export default function TripPlanner() {
             <Stat label="Pay" value={fmtMoney(plan.pay)} sub={`${fmtMoney(plan.ratePerLoadedMile)}/loaded mi`} />
             {plan.deadheadMiles > 0 && <Stat label="Pay per total mile" value={fmtMoney(plan.ratePerTotalMile)} sub={`${fmtMiles(plan.totalMiles)} total mi`} />}
             <Stat label="Trip time with stops" value={fmtElapsed(plan.elapsedSeconds)} sub={`${fmtDuration(plan.driveSeconds)} driving`} />
-            <Stat label="Fuel" value={fmtMoney(plan.fuelCost)} sub={`${plan.gallons.toFixed(0)} gal at ${fmtMoney(plan.diesel)}, ${plan.mpg} mpg`} />
+            <Stat label="Fuel" value={fmtMoney(plan.fuelCost)} sub={`${plan.gallons.toFixed(0)} gal ${plan.fuel === "gas" ? "gas" : "diesel"} at ${fmtMoney(plan.diesel)}, ${plan.mpg} mpg`} />
             <Stat label="Left after fuel" value={fmtMoney(plan.keep)} sub={`${fmtMoney(plan.keepPerTotalMile)}/mi`} strong={plan.keep > 0} />
           </div>
 
@@ -289,6 +296,11 @@ export default function TripPlanner() {
           <ShareBar plan={plan} form={form} />
 
           <p style={{ fontSize: 12, color: "#6b7280", marginTop: 12, marginBottom: 0 }}>
+            {plan.fuelSource && (
+              <>
+                {plan.fuel === "gas" ? "Gas" : "Diesel"} price: U.S. EIA weekly average, {plan.fuelSource.areaLabel}, week of {plan.fuelSource.week}. Pump prices vary; type your own price to change it.{" "}
+              </>
+            )}
             Fuel only: before tolls, maintenance, insurance and dispatch fees. Drive time is the map's estimate without traffic or rest breaks.
             Nightlane Trip Planner · nightlaneloads.com/trip
           </p>
