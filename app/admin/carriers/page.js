@@ -69,7 +69,7 @@ export default function AdminCarriers() {
             {" "}&middot;{" "}
             <a href="/admin/coi-check" style={{ color: "#1d4ed8", fontWeight: 700 }}>COI check &rarr;</a>
             {" "}&middot;{" "}
-            <a href="/admin/lane-rates" style={{ color: "#1d4ed8", fontWeight: 700 }}>Lane Rate Log &rarr;</a>
+            <a href="/admin/lane-rates" style={{ color: "#1d4ed8", fontWeight: 700 }}>Lane Rate Log &rarr;</a>{" · "}<a href="/admin/load-reviews" style={{ color: "#1d4ed8", fontWeight: 700 }}>Load Reviews &rarr;</a>
           </p>
           {error
             ? <p style={{ color: "#991b1b" }}>Couldn&apos;t load carriers: {error}</p>
@@ -88,7 +88,7 @@ export default function AdminCarriers() {
         {" "}&middot;{" "}
         <a href="/admin/coi-check" style={{ color: "#1d4ed8", fontWeight: 700 }}>COI check &rarr;</a>
         {" "}&middot;{" "}
-        <a href="/admin/lane-rates" style={{ color: "#1d4ed8", fontWeight: 700 }}>Lane Rate Log &rarr;</a>
+        <a href="/admin/lane-rates" style={{ color: "#1d4ed8", fontWeight: 700 }}>Lane Rate Log &rarr;</a>{" · "}<a href="/admin/load-reviews" style={{ color: "#1d4ed8", fontWeight: 700 }}>Load Reviews &rarr;</a>
         {" "}&middot;{" "}
         <a href="/admin/flags" style={{ color: "#1d4ed8" }}>View coverage flags &rarr;</a>
         {" "}&middot;{" "}
