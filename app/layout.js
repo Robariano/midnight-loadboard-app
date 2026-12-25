@@ -101,6 +101,7 @@ export default function RootLayout({ children }) {
             <a href="/confirm-coverage" style={footLink}>Confirm Coverage</a>{" · "}
             <a href="/my-documents" style={footLink}>My Documents</a>{" · "}
             <a href="/trip" style={footLink}>Trip Planner</a>{" · "}
+            <a href="/load-reviews" style={footLink}>Load Reviews</a>{" · "}
             <a href="/roadside" style={footLink}>Roadside &amp; Repair</a>{" · "}
             <a href="/revoked-carriers" style={footLink}>Revoked Credentials</a>{" · "}
             <a href="/blog" style={footLink}>Blog</a>{" · "}
