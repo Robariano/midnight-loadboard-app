@@ -43,3 +43,15 @@ test("runChecks adds the file and phone results", () => {
   // No PDF read (typed in by hand): no file check at all.
   assert.ok(!texts(base).some((t) => t.includes("PDF was made") || t.includes("made with")));
 });
+
+import { friendlyMadeWith } from "../lib/coiParse.js";
+
+test("short labels for common makers", () => {
+  assert.equal(
+    classifyPdfSource({ producer: "Skia/PDF m158", creator: "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36" }).madeWith,
+    "Chrome (print to PDF)"
+  );
+  assert.equal(friendlyMadeWith(["Microsoft: Print To PDF"]), "Microsoft Print to PDF");
+  assert.equal(friendlyMadeWith(["macOS Version 15.1 (Build 24B83) Quartz PDFContext"]), "Mac (print to PDF)");
+  assert.equal(friendlyMadeWith(["iText 7.2", "iText 7.2"]), "iText 7.2");
+});
