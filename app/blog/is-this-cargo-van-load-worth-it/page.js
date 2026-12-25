@@ -52,8 +52,9 @@ export default function LoadMathPost() {
         </tbody>
       </table>
       <p style={p}>
-        That&apos;s before tolls, food, wear on the van, insurance and getting back from New Jersey, and it ties up
-        the van for about three days. My verdict was easy: pass. You can see the review on{" "}
+        And that assumes zero deadhead: the van was already sitting at the pickup. Add 50 empty miles to reach it
+        and gas alone eats another $8 or so. It&apos;s also before tolls, food, wear on the van, insurance and
+        getting back from New Jersey, and it ties up the van for about three days. My verdict was easy: pass. You can see the review on{" "}
         <a href="/load-reviews" style={a}>Load Reviews</a>.
       </p>
 
