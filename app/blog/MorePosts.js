@@ -24,6 +24,16 @@ export default function MorePosts() {
         </a>
       ))}
       <a href="/blog" style={{ color: "#1d4ed8", fontSize: 14 }}>All posts →</a>
+      <a href="/get-verified" style={{
+        display: "block", textDecoration: "none", marginTop: 18, background: "#eff4ff", border: "1px solid #c7d7fe",
+        borderRadius: 10, padding: 14,
+      }}>
+        <span style={{ display: "block", color: "#14181f", fontWeight: 700, fontSize: 15 }}>Carriers: get one link brokers trust</span>
+        <span style={{ display: "block", color: "#4b5568", fontSize: 13, lineHeight: 1.5, marginTop: 4 }}>
+          Stop texting your COI and CDL to strangers. Get verified free and send brokers one page showing your authority,
+          agent-confirmed insurance and reviewed documents. →
+        </span>
+      </a>
     </aside>
   );
 }
