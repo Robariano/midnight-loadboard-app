@@ -205,6 +205,23 @@ export default function DispatchHome() {
         </ol>
       </section>
 
+      <section aria-labelledby="h-tools">
+        <p className="swd-eyebrow">Free tools</p>
+        <h3 id="h-tools">Use the same checks I use</h3>
+        <p>I built these for my own dispatching. They&apos;re free, no account needed, whether you work with me or not.</p>
+        <ul>
+          <li>
+            <a href="https://www.nightlaneloads.com/check-broker">Broker check</a>: is this DOT or MC real, active and bonded?
+          </li>
+          <li>
+            <a href="https://www.nightlaneloads.com/trip">Trip planner</a>: real miles, this week&apos;s fuel price, and what&apos;s left after fuel.
+          </li>
+          <li>
+            <a href="https://www.nightlaneloads.com/coi-check">COI check</a>: spot a fake or wrong certificate of insurance. The PDF never leaves your computer.
+          </li>
+        </ul>
+      </section>
+
       <section className="swd-cta" aria-labelledby="h-cta">
         <p className="swd-eyebrow">Talk to Rob</p>
         <h3 id="h-cta" style={{ marginBottom: 4 }}>Let&apos;s get your truck loaded</h3>
