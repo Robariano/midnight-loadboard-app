@@ -1,6 +1,6 @@
 "use client";
 import { useMemo, useState } from "react";
-import { parseCoiText, runChecks, classifyPdfSource } from "../../../lib/coiParse";
+import { parseCoiText, runChecks, classifyPdfSource, itemsToText } from "../../../lib/coiParse";
 
 // COI checker: Rob drops in a certificate of insurance (PDF) and gets the
 // beginner-mistake checks before booking: name vs FMCSA, dates vs delivery,
@@ -49,8 +49,7 @@ async function pdfText(file) {
   for (let p = 1; p <= Math.min(doc.numPages, 5); p++) {
     const page = await doc.getPage(p);
     const content = await page.getTextContent();
-    for (const item of content.items) text += item.str + (item.hasEOL ? "\n" : " ");
-    text += "\n";
+    text += itemsToText(content.items) + "\n";
   }
   return { text, meta };
 }
