@@ -6,6 +6,13 @@ export const metadata = {
 // Newest first. Add a row here when a post is added under app/blog/.
 const posts = [
   {
+    href: "/blog/how-to-check-a-freight-broker",
+    tag: "For Owner-Operators",
+    date: "Dec 26, 2026",
+    title: "How to Check a Freight Broker Before You Book",
+    blurb: "Three free checks in about 60 seconds: name and phone, active broker authority, and a bond on file.",
+  },
+  {
     href: "/blog/never-send-your-cdl-to-a-recruiter",
     tag: "For Drivers",
     date: "Dec 26, 2026",
