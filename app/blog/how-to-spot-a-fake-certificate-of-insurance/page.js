@@ -64,7 +64,9 @@ export default function SpotFakeCoiPost() {
       <p style={p}>
         Then compare the certificate with the carrier&apos;s FMCSA record. A{" "}
         <a href="/check-broker" style={a}>free Nightlane carrier check</a> shows whether FMCSA has insurance on file and
-        whether the authority is active.
+        whether the authority is active. Or drop the PDF into the{" "}
+        <a href="/coi-check" style={a}>free COI check</a>, which shows what made the file and flags limits, dates
+        and phone numbers that don&apos;t line up.
       </p>
 
       <h2 style={h2}>Check 3: Call the agent, the right way</h2>

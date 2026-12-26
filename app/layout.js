@@ -98,6 +98,7 @@ export default function RootLayout({ children }) {
           <div>
             <b style={{ color: "#4b5568" }}>Free tools:</b>{" "}
             <a href="/eld-check" style={footLink}>ELD Revoked Check</a>{" · "}
+            <a href="/coi-check" style={footLink}>COI Check</a>{" · "}
             <a href="/confirm-coverage" style={footLink}>Confirm Coverage</a>{" · "}
             <a href="/my-documents" style={footLink}>My Documents</a>{" · "}
             <a href="/trip" style={footLink}>Trip Planner</a>{" · "}
