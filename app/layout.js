@@ -109,7 +109,8 @@ export default function RootLayout({ children }) {
             <a href="/verify" style={footLink}>Permanent Check Records</a>{" · "}
             <a href="/pool" style={footLink}>Nightlane Pool [NLANE]</a>{" · "}
             <a href="/coverage-check" style={footLink}>Private Coverage Check</a>{" · "}
-            <a href="/about" style={footLink}>About</a>
+            <a href="/about" style={footLink}>About</a>{" · "}
+            <a href="https://www.youtube.com/@nightlaneloads" style={footLink} rel="me noreferrer" target="_blank">YouTube</a>
           </div>
           <div>
             <b style={{ color: "#4b5568" }}>Carriers &amp; brokers:</b>{" "}

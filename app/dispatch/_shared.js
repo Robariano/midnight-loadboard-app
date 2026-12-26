@@ -186,6 +186,10 @@ export function SteadyWakePage({ active, children }) {
           <a href={dispatchHref("/four-corners")} style={{ color: "var(--ink-soft)" }}>Serving the Four Corners</a>
           {" · "}
           <a href={dispatchHref("/privacy")} style={{ color: "var(--ink-soft)" }}>Privacy &amp; text messaging terms</a>
+          <br />
+          <a href="https://www.facebook.com/profile.php?id=61594636481896" style={{ color: "var(--ink-soft)" }} rel="me noreferrer" target="_blank">Facebook</a>
+          {" · "}
+          <a href="https://www.youtube.com/@nightlaneloads" style={{ color: "var(--ink-soft)" }} rel="me noreferrer" target="_blank">YouTube</a>
           <span className="mom">Dedicated to my mom, Alfreda Sue Ariano (Hudson).</span>
         </footer>
       </div>
