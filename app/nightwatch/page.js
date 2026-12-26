@@ -75,6 +75,22 @@ export default function Nightwatch() {
         </a>
       </div>
 
+      <div style={{ ...cardStyle, marginBottom: 24 }}>
+        <p style={{ color: "#14181f", fontWeight: 700, fontSize: 15, marginBottom: 6 }}>
+          Two more free checks for brokers
+        </p>
+        <p style={{ color: "#4b5568", fontSize: 14, lineHeight: 1.6, margin: "0 0 6px" }}>
+          <a href="/coi-check" style={{ color: "#1d4ed8", fontWeight: 700, textDecoration: "none" }}>COI check</a>: drop in a carrier&apos;s
+          certificate of insurance to see what program made the PDF and whether the limits, dates and agent phone line up. The
+          PDF never leaves your device.
+        </p>
+        <p style={{ color: "#4b5568", fontSize: 14, lineHeight: 1.6, margin: 0 }}>
+          <b style={{ color: "#14181f" }}>Ask carriers for their Nightlane link.</b> Verified carriers have one page showing FMCSA
+          authority, insurance on file, insurance confirmed by their agent, and reviewed documents.{" "}
+          <a href="/carriers" style={{ color: "#1d4ed8", fontWeight: 700, textDecoration: "none" }}>See verified carriers &rarr;</a>
+        </p>
+      </div>
+
       <div style={{ ...cardStyle, marginBottom: 24, borderLeft: "4px solid #f5a623" }}>
         <p style={{ color: "#14181f", fontWeight: 700, fontSize: 15, marginBottom: 10 }}>
           Why I built this
