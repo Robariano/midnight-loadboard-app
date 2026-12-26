@@ -143,7 +143,7 @@ export default function AdminAgentConfirm() {
         </div>
         <label style={{ display: "flex", gap: 8, alignItems: "center", fontSize: 13, color: "#14181f", marginBottom: 12 }}>
           <input type="checkbox" checked={form.consent_on_file} onChange={set("consent_on_file")} />
-          The carrier gave written OK to contact their insurance agent
+          The carrier gave written OK to contact their insurance agent (if the agent says yes, it also shows on the carrier&apos;s public Nightlane link, counts only)
         </label>
         <button type="submit" disabled={saving} style={{ background: "#1d4ed8", color: "#fff", border: "none", borderRadius: 8, padding: "10px 20px", fontWeight: 700, cursor: "pointer" }}>
           {saving ? "Creating..." : "Create link"}
