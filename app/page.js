@@ -50,6 +50,7 @@ const dispatchPoints = [
   ["Booked under your MC,", "with your OK on every load."],
   ["Every broker checked on FMCSA", "before I book."],
   ["Every truck and driver confirmed on your insurance", "before I book. No coverage, no load."],
+  ["Your own Nightlane link", "that brokers trust, showing your authority and agent-confirmed insurance."],
   ["New authority welcome.", "I know which brokers will set you up. Insurance gaps aren't."],
 ];
 
