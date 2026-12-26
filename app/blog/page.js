@@ -6,6 +6,13 @@ export const metadata = {
 // Newest first. Add a row here when a post is added under app/blog/.
 const posts = [
   {
+    href: "/blog/never-send-your-cdl-to-a-recruiter",
+    tag: "For Drivers",
+    date: "Dec 26, 2026",
+    title: "A Recruiter Wants a Photo of Your CDL? Read This First",
+    blurb: "How the fake recruiter scam works, three checks before you send anything, and what a real company asks for.",
+  },
+  {
     href: "/blog/is-this-cargo-van-load-worth-it",
     tag: "For Owner-Operators",
     date: "Dec 25, 2026",
