@@ -1,4 +1,6 @@
 import { getServiceClient } from "../../../lib/supabase";
+import { buildTrust } from "../../../lib/trustProfile";
+import ShareLink from "./ShareLink";
 
 // Public carrier profile — shows verification standing and shipper ratings.
 // Deliberately public-safe: no contact info, no document links, no internal
@@ -9,12 +11,33 @@ async function getCarrier(id) {
   const supabase = getServiceClient();
   const { data, error } = await supabase
     .from("carriers")
-    .select("id, company_name, dot_number, mc_number, verified_status, verified_date")
+    .select("id, company_name, dot_number, mc_number, verified_status, verified_date, fmcsa_snapshot, fmcsa_checked_at")
     .eq("id", id)
     .single();
   if (error || !data) return null;
   return data;
 }
+
+// Latest answered agent confirmation for this DOT (null if none or on error).
+async function getAgentConfirm(dot) {
+  if (!dot) return null;
+  try {
+    const supabase = getServiceClient();
+    const { data } = await supabase
+      .from("agent_confirms")
+      .select("answers, answered_at, policy_through, vins, drivers, consent_on_file")
+      .eq("dot", String(dot))
+      .not("answered_at", "is", null)
+      .order("answered_at", { ascending: false })
+      .limit(1);
+    return data?.[0] || null;
+  } catch {
+    return null;
+  }
+}
+
+const TRUST_ICON = { ok: "✅", warn: "⚠️", missing: "⬜" };
+const TRUST_COLOR = { ok: "#166534", warn: "#92400e", missing: "#6b7280" };
 
 async function getRatings(id) {
   const supabase = getServiceClient();
@@ -54,6 +77,8 @@ export default async function CarrierProfile({ params }) {
   }
 
   const { ratings, average, count } = await getRatings(params.id);
+  const agentConfirm = await getAgentConfirm(carrier.dot_number);
+  const trust = buildTrust({ carrier, snapshot: carrier.fmcsa_snapshot, checkedAt: carrier.fmcsa_checked_at, agentConfirm });
   const badge = statusBadge[carrier.verified_status] || statusBadge.pending;
 
   return (
@@ -90,6 +115,30 @@ export default async function CarrierProfile({ params }) {
           )}
         </div>
       )}
+
+      <div style={{ border: "1px solid #e2e5ea", borderRadius: 12, padding: "14px 18px", marginBottom: 20, background: "#fff" }}>
+        <p style={{ margin: "0 0 8px", fontWeight: 700, color: "#14181f", fontSize: 16 }}>
+          What&apos;s been checked ({trust.okCount} of {trust.total})
+        </p>
+        {trust.items.map((i) => (
+          <div key={i.key} style={{ padding: "8px 0", borderTop: "1px solid #f0f1f4" }}>
+            <p style={{ margin: 0, fontWeight: 700, color: TRUST_COLOR[i.status], fontSize: 14 }}>{TRUST_ICON[i.status]} {i.label}</p>
+            <p style={{ margin: "2px 0 0", color: "#4b5568", fontSize: 13, lineHeight: 1.5 }}>{i.detail}</p>
+          </div>
+        ))}
+        <p style={{ margin: "10px 0 0", fontSize: 13 }}>
+          {carrier.dot_number && (
+            <a href={`/verify?dot=${encodeURIComponent(carrier.dot_number)}`} style={{ color: "#1d4ed8" }}>Permanent check records on Cardano →</a>
+          )}
+          {carrier.dot_number && " · "}
+          <a href="/coverage-check" style={{ color: "#1d4ed8" }}>Brokers: request a private coverage check →</a>
+        </p>
+        <p style={{ margin: "8px 0 0", color: "#8a92a0", fontSize: 12, lineHeight: 1.5 }}>
+          These are checks, not a guarantee. Always confirm insurance with the agent at a number you look up yourself before you book.
+        </p>
+      </div>
+
+      <ShareLink path={`/carriers/${carrier.id}`} />
 
       <div style={{
         background: "#f7f8fa", border: "1px solid #e2e5ea", borderRadius: 12,
