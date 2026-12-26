@@ -84,11 +84,26 @@ export default function GetVerified() {
 
   return (
           <div>
-            <h1 style={{ color: "#14181f" }}>Get Your Carrier Credential</h1>
-      <p style={{ color: "#4b5568", marginBottom: 24 }}>
-        Verification is free. No fees. No subscriptions. New authority? You don't need history - just real,
-                    current documents.
-            </p>
+            <h1 style={{ color: "#14181f", marginBottom: 8 }}>One link brokers trust</h1>
+      <p style={{ color: "#374151", fontSize: 16, lineHeight: 1.6, margin: "0 0 14px" }}>
+        Stop texting your insurance certificate and CDL to people you&apos;ve never met. Get verified once, and send
+        brokers one Nightlane link that shows what&apos;s been checked, without handing over your documents.
+      </p>
+      <div style={{ border: "1px solid #e2e5ea", borderRadius: 12, padding: "12px 16px", margin: "0 0 14px", background: "#fff" }}>
+        <p style={{ margin: "0 0 6px", fontSize: 12, fontWeight: 700, color: "#6b7280", textTransform: "uppercase", letterSpacing: "0.05em" }}>What brokers see on your link</p>
+        {[
+          "Authority active with FMCSA",
+          "Insurance on file with FMCSA",
+          "Insurance confirmed by your agent, with your trucks and drivers listed (counts only, no VINs or names)",
+          "Documents reviewed by Nightlane",
+        ].map((t) => (
+          <p key={t} style={{ margin: "4px 0", fontSize: 14, color: "#166534" }}>✅ <span style={{ color: "#14181f" }}>{t}</span></p>
+        ))}
+      </div>
+      <p style={{ color: "#4b5568", marginBottom: 24, fontSize: 14, lineHeight: 1.6 }}>
+        Free. No fees, no subscriptions. New authority welcome: you don&apos;t need history, just real, current
+        documents. We review them once, and your link stays up to date.
+      </p>
       <form onSubmit={handleSubmit}>
                     <label style={labelStyle}>Company / Full Name</label>
         <input style={inputStyle} required value={form.company_name}
