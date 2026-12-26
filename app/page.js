@@ -35,6 +35,8 @@ const secondaryBtn = {
 // the coverage check to one short card (its own page explains the rest).
 const tools = [
   ["/check-broker", "Check a Broker", "Look up a broker's FMCSA registration before you haul."],
+  ["/trip", "Trip Planner", "Real miles, this week's fuel price, and what's left after fuel. Is this load worth it?"],
+  ["/coi-check", "COI Check", "Spot a fake or wrong certificate of insurance. The PDF never leaves your device."],
   ["/authority-watch", "Authority Watch", "Free daily check of your FMCSA authority, with an alert if it changes."],
   ["/loads", "Find Loads", "Browse loads posted on Nightlane."],
   ["/my-documents", "My Documents", "Keep your W-9, insurance and authority letter in one place."],
