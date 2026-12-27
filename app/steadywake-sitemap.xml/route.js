@@ -1,7 +1,7 @@
 // Sitemap for steadywakedispatch.com (submitted in that site's Search Console).
 // The Nightlane sitemap at /sitemap.xml lists only nightlaneloads.com pages.
 const BASE = "https://www.steadywakedispatch.com";
-const PAGES = ["", "/services", "/about", "/contact", "/four-corners", "/privacy"];
+const PAGES = ["", "/services", "/about", "/contact", "/four-corners", "/cargo-van", "/privacy"];
 
 export function GET() {
   const today = new Date().toISOString().slice(0, 10);

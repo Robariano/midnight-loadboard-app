@@ -1,0 +1,20 @@
+{
+  "name": "offchain",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@meshsdk/core": "^2.0.1",
+    "@meshsdk/tx-emulator": "^2.0.1",
+    "@meshsdk/wallet": "^2.0.1",
+    "tsx": "^4.23.16",
+    "typescript": "^7.1.2"
+  },
+  "type": "module"
+}

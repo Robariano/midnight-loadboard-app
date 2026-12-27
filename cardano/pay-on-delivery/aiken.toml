@@ -1,0 +1,11 @@
+name = "nightlane/pay-on-delivery"
+version = "0.1.0"
+compiler = "v1.1.24"
+plutus = "v3"
+license = "Apache-2.0"
+description = "USDM pay-on-delivery escrow. Broker and carrier control the funds; Nightlane only signs the delivery proof."
+
+[repository]
+user = "Robariano"
+project = "midnight-loadboard-app"
+platform = "github"
