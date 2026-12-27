@@ -79,7 +79,8 @@ export default function CargoVanDispatch() {
           <p>
             Not sure a load is worth it? Try the free{" "}
             <a href="https://nightlaneloads.com/trip">trip planner</a> or read{" "}
-            <a href="https://nightlaneloads.com/blog/is-this-cargo-van-load-worth-it">how I decide if a cargo van load is worth it</a>.
+            <a href="https://nightlaneloads.com/blog/is-this-cargo-van-load-worth-it">how I decide if a cargo van load is worth it</a>. Comparing dispatchers? See{" "}
+            <a href="https://nightlaneloads.com/blog/what-does-a-cargo-van-dispatcher-cost">what a cargo van dispatcher costs</a>.
           </p>
         </div>
       </section>
