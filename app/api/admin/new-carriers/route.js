@@ -16,9 +16,12 @@ export async function GET(req) {
   try {
     const carriers = await fetchNewCarriers({ states, days, maxTrucks });
     return Response.json({ states, days, maxTrucks, carriers });
-  } catch {
+  } catch (e) {
+    // Admin-only page, so show FMCSA's actual answer (e.g. "HTTP 429") to tell
+    // "busy / needs a token" apart from "down".
+    const detail = String(e?.message || e).slice(0, 120);
     return Response.json(
-      { error: "FMCSA's data site didn't answer. It gets busy; try again in a few minutes." },
+      { error: `FMCSA's data site didn't answer (${detail}). It gets busy; try again in a few minutes.` },
       { status: 502 },
     );
   }
