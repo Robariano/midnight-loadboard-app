@@ -31,6 +31,12 @@ export default function SpotFakeCoiPost() {
         plus one phone call.
       </p>
 
+      <p style={p}>
+        Prefer to watch? Here&apos;s{" "}
+        <a href="https://www.youtube.com/shorts/P7tUFsPW-s4" style={a} target="_blank" rel="noopener noreferrer">the 2-minute video version</a>{" "}
+        using a made-up sample certificate.
+      </p>
+
       <h2 style={h2}>Check 1: Who made the file?</h2>
       <p style={p}>
         Every PDF records the program that created it. In Chrome, open the PDF, click the three dots (⋮) at the top
