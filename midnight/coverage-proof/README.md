@@ -83,6 +83,6 @@ The worker needs the proof server running, a carrier enrolled for that DOT (`car
 ## Status
 
 - Contract compiles and passes its simulator tests.
-- **Live on Midnight Preview** since 2026-11-18: contract `9ccc58c5193805c62f09e8d596e450c8996220a8d7391587f0467fd5cfc94e99`, with Nightlane registered as attestor 1 (see `deployments/preview.json`; both checked on-chain after deploy).
-- Pilot scripts (`carrier:new`, `attest`, `prove`, `check`) ready. Next: run a test proof on Preview, then a simple web page for carriers and brokers.
-- Pilot with carriers and brokers from Steady Wake Dispatch.
+- **Live on Midnight mainnet** since 2026-11-21: contract `8d75b4b12ee4239e0c07c59d54bcaf52b87dec4341097ef7bd309e769be873f6`, and version 2 (adds the FMCSA authority check) at `5708a96e180397f267c5646993aea5799b99cfa0c9635b4ab366ed60ba45a956` (addresses also in `lib/midnight/coverageProof.js`). Pilot through Steady Wake Dispatch; no outside security audit.
+- Tested first on Midnight Preview (since 2026-11-18): contract `9ccc58c5193805c62f09e8d596e450c8996220a8d7391587f0467fd5cfc94e99`, Nightlane registered as attestor 1 (see `deployments/preview.json`). New versions go to Preview before mainnet.
+- **Indexer deadline:** the site reads mainnet through Blockfrost's Midnight indexer, which closes 2027-01-31. Set a replacement (`MIDNIGHT_COVERAGE_INDEXER`, plus `MIDNIGHT_COVERAGE_INDEXER_BACKUP`) before then.
