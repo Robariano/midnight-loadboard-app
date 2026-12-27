@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { parseAddDate, cleanStates, buildQuery, shapeRows, DEFAULT_STATES } from "../lib/newCarriers.js";
+import { parseAddDate, cleanStates, buildQuery, shapeRows, minDotFor, DEFAULT_STATES } from "../lib/newCarriers.js";
 
 test("parseAddDate handles FMCSA date formats", () => {
   assert.equal(parseAddDate("20261115"), "2026-11-15");
@@ -42,4 +42,11 @@ test("shapeRows keeps small, recent carriers, newest first", () => {
   assert.equal(out[0].email, "owner@example.com");
   assert.equal(out[0].state, "CO");
   assert.equal(out[1].phone, "(505) 555-0000");
+});
+
+test("minDotFor narrows the search to recent USDOT numbers", () => {
+  const d = new Date("2026-12-27T00:00:00Z");
+  assert.equal(minDotFor(60, d), 4_582_000 - 54_000 - 10_000);
+  assert.ok(minDotFor(60, new Date("2027-02-25T00:00:00Z")) > minDotFor(60, d));
+  assert.match(decodeURIComponent(buildQuery({ minDot: 4518000 })), /dot_number > 4518000/);
 });
