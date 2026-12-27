@@ -1,0 +1,153 @@
+{
+  "preamble": {
+    "title": "nightlane/pay-on-delivery",
+    "description": "USDM pay-on-delivery escrow. Broker and carrier control the funds; Nightlane only signs the delivery proof.",
+    "version": "0.1.0",
+    "plutusVersion": "v3",
+    "compiler": {
+      "name": "Aiken",
+      "version": "v1.1.24+unknown"
+    },
+    "license": "Apache-2.0"
+  },
+  "validators": [
+    {
+      "title": "pay_on_delivery.pay_on_delivery.spend",
+      "datum": {
+        "title": "datum",
+        "schema": {
+          "$ref": "#/definitions/pay_on_delivery~1EscrowDatum"
+        }
+      },
+      "redeemer": {
+        "title": "action",
+        "schema": {
+          "$ref": "#/definitions/pay_on_delivery~1Action"
+        }
+      },
+      "compiledCode": "5903be01010029800aba2aba1aba0aab9faab9eaab9dab9a488888896600264653001300800198041804800cdc3a400530080024888966002600460106ea800e2653001300d00198069807000cdc3a400091119912cc004c00c00626464b300130150028024590121bae3013001300f37540151598009804000c566002601e6ea802a00516404115980099b87480100062b3001300f37540150028b20208b201a40348068566002600260186ea800a330013010300d37540052301130123012001918089809000c8c044c048c048c048c048c048c048c048c04800644646600200200644b30010018a508acc004cdc79bae30140010038a51899801001180a800a01e4049300c375401123011301230123012301230123012301200148888888c9660026012007159800cc004dd71802980a9baa00899b8a3371466e292201064e4c504f443100375c6030602a6ea8020dd7180c180a9baa00b9800a51a4009375a600c602a6ea802d7929bae301830153754020b954566002660026004602a6ea8034dd6980c180c980c980c980c980c980c980a9baa008899198008009bac30083016375401c44b30010018a508acc004c96600266ebcc06cc060dd5180d980c1baa0013374a90001980d1805180c1baa00b4bd70456600266e24dd6980d980e180e180e180e180e180c1baa00b98009bab300930183754003375c603660386038603860306ea802e6eb8c06cc070c070c070c070c060dd5005c5200048888cc88cc004004008c8c8cc0040040188966002003003899192cc004cdc8804000c56600266e3c02000626eacc08400a00a80fa266008008604a00680f8dd7180f8009811000a04014bd6f7b630112cc004006007132325980099b910060018acc004cdc7803000c4dd69810001401501e44cc010010c09000d01e1bae301e0013021001407c899baf300a3018375400266e9520043301a00e4bd704528202c8a504058603400314a3133002002301b001405480c22941013452820268acc004c03800e2b30013300130023015375401a6eb4c008c054dd500444cc010dd61802980a9baa00d375c600c602a6ea802229410134566002660086eb0c014c054dd50069bae3006301537540111330043758600a602a6ea8034dd71803980a9baa0088a50404c80990131119192cc004c044006264b3001301230183754601460326ea8c070c064dd5002c4cdc4002000c4cdc4802000a02e375a603660306ea800a2b3001300c0018a508a51405880b0c058dd5000980c980b1baa3019301637540048b2016300c37540103009375400716401c300800130033754011149a26cac8009",
+      "hash": "51d04bfc5b48978e484bf35bd48b8fbd99de5ecebbc47a8dd69e866f"
+    },
+    {
+      "title": "pay_on_delivery.pay_on_delivery.else",
+      "redeemer": {
+        "schema": {}
+      },
+      "compiledCode": "5903be01010029800aba2aba1aba0aab9faab9eaab9dab9a488888896600264653001300800198041804800cdc3a400530080024888966002600460106ea800e2653001300d00198069807000cdc3a400091119912cc004c00c00626464b300130150028024590121bae3013001300f37540151598009804000c566002601e6ea802a00516404115980099b87480100062b3001300f37540150028b20208b201a40348068566002600260186ea800a330013010300d37540052301130123012001918089809000c8c044c048c048c048c048c048c048c048c04800644646600200200644b30010018a508acc004cdc79bae30140010038a51899801001180a800a01e4049300c375401123011301230123012301230123012301200148888888c9660026012007159800cc004dd71802980a9baa00899b8a3371466e292201064e4c504f443100375c6030602a6ea8020dd7180c180a9baa00b9800a51a4009375a600c602a6ea802d7929bae301830153754020b954566002660026004602a6ea8034dd6980c180c980c980c980c980c980c980a9baa008899198008009bac30083016375401c44b30010018a508acc004c96600266ebcc06cc060dd5180d980c1baa0013374a90001980d1805180c1baa00b4bd70456600266e24dd6980d980e180e180e180e180e180c1baa00b98009bab300930183754003375c603660386038603860306ea802e6eb8c06cc070c070c070c070c060dd5005c5200048888cc88cc004004008c8c8cc0040040188966002003003899192cc004cdc8804000c56600266e3c02000626eacc08400a00a80fa266008008604a00680f8dd7180f8009811000a04014bd6f7b630112cc004006007132325980099b910060018acc004cdc7803000c4dd69810001401501e44cc010010c09000d01e1bae301e0013021001407c899baf300a3018375400266e9520043301a00e4bd704528202c8a504058603400314a3133002002301b001405480c22941013452820268acc004c03800e2b30013300130023015375401a6eb4c008c054dd500444cc010dd61802980a9baa00d375c600c602a6ea802229410134566002660086eb0c014c054dd50069bae3006301537540111330043758600a602a6ea8034dd71803980a9baa0088a50404c80990131119192cc004c044006264b3001301230183754601460326ea8c070c064dd5002c4cdc4002000c4cdc4802000a02e375a603660306ea800a2b3001300c0018a508a51405880b0c058dd5000980c980b1baa3019301637540048b2016300c37540103009375400716401c300800130033754011149a26cac8009",
+      "hash": "51d04bfc5b48978e484bf35bd48b8fbd99de5ecebbc47a8dd69e866f"
+    }
+  ],
+  "definitions": {
+    "ByteArray": {
+      "dataType": "bytes"
+    },
+    "Int": {
+      "dataType": "integer"
+    },
+    "aiken/crypto/Signature": {
+      "title": "Signature",
+      "dataType": "bytes"
+    },
+    "aiken/crypto/VerificationKey": {
+      "title": "VerificationKey",
+      "dataType": "bytes"
+    },
+    "aiken/crypto/VerificationKeyHash": {
+      "title": "VerificationKeyHash",
+      "dataType": "bytes"
+    },
+    "cardano/assets/AssetName": {
+      "title": "AssetName",
+      "dataType": "bytes"
+    },
+    "cardano/assets/PolicyId": {
+      "title": "PolicyId",
+      "dataType": "bytes"
+    },
+    "pay_on_delivery/Action": {
+      "title": "Action",
+      "anyOf": [
+        {
+          "title": "Release",
+          "description": "Nightlane's signature over proof_message(load_id, this escrow's UTxO).",
+          "dataType": "constructor",
+          "index": 0,
+          "fields": [
+            {
+              "title": "proof",
+              "$ref": "#/definitions/aiken~1crypto~1Signature"
+            }
+          ]
+        },
+        {
+          "title": "Refund",
+          "dataType": "constructor",
+          "index": 1,
+          "fields": []
+        },
+        {
+          "title": "Cancel",
+          "dataType": "constructor",
+          "index": 2,
+          "fields": []
+        }
+      ]
+    },
+    "pay_on_delivery/EscrowDatum": {
+      "title": "EscrowDatum",
+      "anyOf": [
+        {
+          "title": "EscrowDatum",
+          "dataType": "constructor",
+          "index": 0,
+          "fields": [
+            {
+              "title": "load_id",
+              "description": "Nightlane load ID (also used in the Midnight proof).",
+              "$ref": "#/definitions/ByteArray"
+            },
+            {
+              "title": "broker",
+              "description": "Broker who funded the escrow.",
+              "$ref": "#/definitions/aiken~1crypto~1VerificationKeyHash"
+            },
+            {
+              "title": "carrier",
+              "description": "Carrier who gets paid on delivery.",
+              "$ref": "#/definitions/aiken~1crypto~1VerificationKeyHash"
+            },
+            {
+              "title": "usdm_policy",
+              "description": "USDM policy and asset name (Preprod test token for now).",
+              "$ref": "#/definitions/cardano~1assets~1PolicyId"
+            },
+            {
+              "title": "usdm_name",
+              "$ref": "#/definitions/cardano~1assets~1AssetName"
+            },
+            {
+              "title": "amount",
+              "description": "Load pay in USDM base units (6 decimals: 1 USDM = 1_000_000).",
+              "$ref": "#/definitions/Int"
+            },
+            {
+              "title": "release_after",
+              "description": "Earliest release time (POSIX ms): end of the objection window.",
+              "$ref": "#/definitions/Int"
+            },
+            {
+              "title": "deadline",
+              "description": "After this time (POSIX ms) the broker may refund if not released.",
+              "$ref": "#/definitions/Int"
+            },
+            {
+              "title": "attestor",
+              "description": "Nightlane's proof key (ed25519, 32 bytes).",
+              "$ref": "#/definitions/aiken~1crypto~1VerificationKey"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

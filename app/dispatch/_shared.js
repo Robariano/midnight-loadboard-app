@@ -18,7 +18,7 @@ import SourceTracker from "./_SourceTracker";
 
 const STEADY_WAKE_HOSTS = new Set(["steadywakedispatch.com", "www.steadywakedispatch.com"]);
 
-// path is "" (home), "/services", "/about", "/contact", "/privacy" or "/four-corners".
+// path is "" (home), "/services", "/about", "/contact", "/privacy", "/four-corners" or "/cargo-van".
 export function dispatchHref(path = "") {
   let host = "";
   try {
@@ -184,6 +184,8 @@ export function SteadyWakePage({ active, children }) {
           Independently owned and operated by Rob Ariano, who also runs Nightlane. Not affiliated with any family business.
           <br />
           <a href={dispatchHref("/four-corners")} style={{ color: "var(--ink-soft)" }}>Serving the Four Corners</a>
+          {" · "}
+          <a href={dispatchHref("/cargo-van")} style={{ color: "var(--ink-soft)" }}>Cargo van dispatch</a>
           {" · "}
           <a href={dispatchHref("/privacy")} style={{ color: "var(--ink-soft)" }}>Privacy &amp; text messaging terms</a>
           <br />

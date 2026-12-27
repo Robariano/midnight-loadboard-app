@@ -19,6 +19,7 @@ const CLEAN_PATH_MAP = {
   "/contact": "/dispatch/contact",
   "/privacy": "/dispatch/privacy",
   "/four-corners": "/dispatch/four-corners",
+  "/cargo-van": "/dispatch/cargo-van",
 };
 
 export function middleware(request) {
@@ -34,5 +35,5 @@ export function middleware(request) {
 }
 
 export const config = {
-  matcher: ["/", "/services", "/about", "/contact", "/privacy", "/four-corners"],
+  matcher: ["/", "/services", "/about", "/contact", "/privacy", "/four-corners", "/cargo-van"],
 };
