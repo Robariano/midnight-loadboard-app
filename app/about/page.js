@@ -13,6 +13,11 @@ export default function About() {
     <div style={{ maxWidth: 720 }}>
       <h1 style={{ color: "#14181f", marginBottom: 8 }}>About Nightlane</h1>
       <p style={{ ...p, color: "#6b7280" }}>Built by Rob Ariano, a Navy veteran who has spent his life around freight.</p>
+      <p style={p}>
+        Before dispatching, I completed doctoral coursework in business management (project and risk management) at
+        Capella University, including three years of peer-reviewed research. That research background is why I chose
+        Cardano: it&apos;s built on peer-reviewed research, not hype.
+      </p>
 
       <h2 style={h2}>Where it started</h2>
       <p style={p}>
