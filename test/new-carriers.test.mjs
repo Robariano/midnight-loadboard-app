@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { parseAddDate, cleanStates, buildQuery, shapeRows, minDotFor, DEFAULT_STATES } from "../lib/newCarriers.js";
+import { parseAddDate, cleanStates, buildQuery, shapeRows, minAddDateFor, DEFAULT_STATES } from "../lib/newCarriers.js";
 
 test("parseAddDate handles FMCSA date formats", () => {
   assert.equal(parseAddDate("20261115"), "2026-11-15");
@@ -23,7 +23,7 @@ test("buildQuery filters to active interstate MC carriers in the states", () => 
   assert.match(q, /phy_state in\('CO','NM'\)/);
   assert.match(q, /status_code='A'/);
   assert.match(q, /docket1prefix='MC'/);
-  assert.match(q, /\$order=dot_number DESC/);
+  assert.doesNotMatch(q, /\$order=/);
 });
 
 test("shapeRows keeps small, recent carriers, newest first", () => {
@@ -44,9 +44,12 @@ test("shapeRows keeps small, recent carriers, newest first", () => {
   assert.equal(out[1].phone, "(505) 555-0000");
 });
 
-test("minDotFor narrows the search to recent USDOT numbers", () => {
-  const d = new Date("2026-12-27T00:00:00Z");
-  assert.equal(minDotFor(60, d), 4_582_000 - 54_000 - 10_000);
-  assert.ok(minDotFor(60, new Date("2027-02-25T00:00:00Z")) > minDotFor(60, d));
-  assert.match(decodeURIComponent(buildQuery({ minDot: 4518000 })), /dot_number > 4518000/);
+test("minAddDateFor and buildQuery filter by the date FMCSA added the carrier", () => {
+  const d = new Date("2026-12-28T15:00:00Z");
+  assert.equal(minAddDateFor(60, d), "20261029");
+  assert.equal(minAddDateFor(1, d), "20261227");
+  const q = decodeURIComponent(buildQuery({ minAddDate: "20261029" }));
+  assert.match(q, /add_date >= '20261029'/);
+  assert.doesNotMatch(q, /dot_number >/);
+  assert.doesNotMatch(decodeURIComponent(buildQuery({ minAddDate: "2026-10-29; drop" })), /add_date >=/);
 });
