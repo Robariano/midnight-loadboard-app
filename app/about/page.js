@@ -14,8 +14,10 @@ export default function About() {
       <h1 style={{ color: "#14181f", marginBottom: 8 }}>About Nightlane</h1>
       <p style={{ ...p, color: "#6b7280" }}>Built by Rob Ariano, a Navy veteran who has spent his life around freight.</p>
       <p style={p}>
-        Before dispatching, I completed doctoral coursework in business management (project and risk management) at
-        Capella University, including three years of peer-reviewed research. That research background is why I chose
+        I have a bachelor&apos;s in Information Technology (network administration) and a master&apos;s in Information
+        Technology (project management) from Purdue University Global, plus doctoral coursework in business
+        management (project and risk management) at Capella University, including three years of peer-reviewed
+        research. That research background is why I chose
         Cardano: it&apos;s built on peer-reviewed research, not hype.
       </p>
 

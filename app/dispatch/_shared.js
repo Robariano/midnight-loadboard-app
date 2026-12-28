@@ -178,7 +178,7 @@ export function SteadyWakePage({ active, children }) {
         </nav>
         {children}
         <footer className="swd-footer">
-          {BRAND.name} · {BRAND.location} · Navy veteran owned · Master&apos;s in Project Management ·{" "}
+          {BRAND.name} · {BRAND.location} · Navy veteran owned · M.S. in IT (Project Management) ·{" "}
           <a href={`mailto:${BRAND.email}`} style={{ color: "var(--ink-soft)", textTransform: "none", letterSpacing: ".02em" }}>{BRAND.email}</a>
           <br />
           Independently owned and operated by Rob Ariano, who also runs Nightlane. Not affiliated with any family business.

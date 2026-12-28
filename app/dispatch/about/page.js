@@ -15,7 +15,7 @@ export default function DispatchAbout() {
         <p className="swd-eyebrow">Our story</p>
         <h1 className="swd-h">My road to dispatch</h1>
         <p className="swd-lede">
-          I worked the dock and ran deliveries growing up, played college football, served in the Navy, earned a Master&apos;s in Project Management, completed doctoral coursework in business management, and spent
+          I worked the dock and ran deliveries growing up, played college football, served in the Navy, earned a master&apos;s in Information Technology (Project Management), completed doctoral coursework in business management, and spent
           11 years on the routes and in the warehouse for a beverage distributor. Now everything I learned goes to work for
           owner-operators.
         </p>
@@ -65,7 +65,7 @@ export default function DispatchAbout() {
         <h3 id="h-bring2">I know both sides of the dock</h3>
         <p>
           Years of building loads and getting trucks out on time taught me how shippers and warehouses think. My
-          Master&apos;s in Project Management shows up in every load: planning, scheduling around your hours, managing
+          project management training shows up in every load: planning, scheduling around your hours, managing
           risk, and watching the numbers so your truck makes money.
         </p>
       </section>
@@ -77,7 +77,7 @@ export default function DispatchAbout() {
           <dt>Background</dt>
           <dd>U.S. Navy veteran</dd>
           <dt>Education</dt>
-          <dd>Master&apos;s in Project Management, plus doctoral coursework</dd>
+          <dd>B.S. in Information Technology (Network Administration) and M.S. in Information Technology (Project Management), Purdue University Global; doctoral coursework in business management, Capella University</dd>
           <dt>Experience</dt>
           <dd>Delivering since age 14. 11 years with a beverage distributor: route driver, then shipping and receiving in the warehouse</dd>
           <dt>Commitment</dt>
