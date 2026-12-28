@@ -34,6 +34,10 @@ const features = [
     title: "One status, not a stack of PDFs",
     body: "Verified, Expiring, or Flagged — a single badge instead of opening a certificate and judging it yourself.",
   },
+  {
+    title: "Inside your TMS",
+    body: "Planned: a connection (API) so your TMS checks a carrier automatically the moment you add them, with no extra tab to open. Tell us which TMS you use in the form below; we'll build it with the first brokers who ask.",
+  },
 ];
 
 export default function Nightwatch() {

@@ -22,6 +22,8 @@ export default function NightwatchLeadForm() {
   const [contactPhone, setContactPhone] = useState("");
   const [carrierVolume, setCarrierVolume] = useState("");
   const [notes, setNotes] = useState("");
+  const [tms, setTms] = useState("");
+  const [wantsApi, setWantsApi] = useState(false);
   const [status, setStatus] = useState(null);
   const [error, setError] = useState(null);
 
@@ -44,7 +46,12 @@ export default function NightwatchLeadForm() {
         contact_email: contactEmail,
         contact_phone: contactPhone,
         carrier_volume: carrierVolume,
-        notes,
+        // TMS interest rides in the notes field so no database change is needed.
+        notes: [
+          wantsApi ? "Wants TMS/API connection." : "",
+          tms.trim() ? `TMS: ${tms.trim()}.` : "",
+          notes.trim(),
+        ].filter(Boolean).join(" "),
         source,
       }),
     });
@@ -113,6 +120,17 @@ export default function NightwatchLeadForm() {
         <option value="500+/month">500+/month</option>
         <option value="Not sure / varies">Not sure / varies</option>
       </select>
+
+      <label style={{ display: "block", fontSize: 12, color: "#4b5568", marginBottom: 6 }}>
+        Which TMS do you use? (optional)
+      </label>
+      <input value={tms} onChange={(e) => setTms(e.target.value)}
+        placeholder="e.g. McLeod, Revenova, Aljex, Tai, in-house, none" style={inputStyle} />
+
+      <label style={{ display: "flex", gap: 8, alignItems: "flex-start", fontSize: 13, color: "#374151", marginBottom: 14, lineHeight: 1.5 }}>
+        <input type="checkbox" checked={wantsApi} onChange={(e) => setWantsApi(e.target.checked)} style={{ marginTop: 3 }} />
+        I&apos;d want Nightlane checks inside our TMS (API connection)
+      </label>
 
       <label style={{ display: "block", fontSize: 12, color: "#4b5568", marginBottom: 6 }}>
         Anything else about your current process? (optional)
