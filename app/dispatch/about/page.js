@@ -15,7 +15,7 @@ export default function DispatchAbout() {
         <p className="swd-eyebrow">Our story</p>
         <h1 className="swd-h">My road to dispatch</h1>
         <p className="swd-lede">
-          I worked the dock and ran deliveries growing up, played college football, served in the Navy, earned a Master&apos;s in Project Management, and spent
+          I worked the dock and ran deliveries growing up, played college football, served in the Navy, earned a Master&apos;s in Project Management, completed doctoral coursework in business management, and spent
           11 years on the routes and in the warehouse for a beverage distributor. Now everything I learned goes to work for
           owner-operators.
         </p>
