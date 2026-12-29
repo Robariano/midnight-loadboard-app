@@ -9,6 +9,7 @@ export const metadata = {
 };
 
 const VIDEOS = [
+  { id: "-ygG1foseWU", short: true, title: "What Should a Cargo Van Dispatcher Cost? (And When to Walk Away)", about: "Percentage, flat weekly fee, or both: how cargo van dispatchers charge, the one question to ask, and three red flags.", read: "/blog/what-does-a-cargo-van-dispatcher-cost" },
   { id: "P7tUFsPW-s4", short: true, title: "How to Spot a Fake Insurance Certificate in 30 Seconds", about: "Three checks before you trust a COI: who made the PDF, a close look, and calling the agent at a number you look up yourself.", read: "/blog/how-to-spot-a-fake-certificate-of-insurance", tool: ["/coi-check", "Try the free COI check"] },
   { id: "Ydl7dxZhOzs", short: true, title: "Never Send Your CDL by Text (Trucking Job Scam)", about: "A \"recruiter\" wants photos of your CDL and medical card before naming the company. Here's why that's how identity theft starts.", read: "/blog/never-send-your-cdl-to-a-recruiter" },
   { id: "i495dpxTaRA", short: false, title: "Double Brokers Are Stealing Your Pay. Here's How to Spot Them.", about: "The signs a load was re-brokered, and what to check before you haul it.", read: "/blog/how-to-spot-a-double-broker" },
