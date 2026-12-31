@@ -31,7 +31,7 @@ const secondaryBtn = {
 
 // Nightlane's job is to bring owner-operators in with free tools and turn
 // the ones who want help into Steady Wake Dispatch clients. So the page
-// leads with the tools, puts the dispatch offer right under them, and keeps
+// opens with a one-line dispatch offer, then the tools, then the full offer, and keeps
 // the coverage check to one short card (its own page explains the rest).
 const tools = [
   ["/check-broker", "Check a Broker", "Look up a broker's FMCSA registration before you haul."],
@@ -46,6 +46,7 @@ const tools = [
 ];
 
 const dispatchPoints = [
+  ["Dispatch from a CDL holder.", "I've had mine for over 20 years, and I've run delivery routes and the loading dock."],
   ["First load free.", "Then $100 a week plus 5% of each load, paid after the broker pays you."],
   ["Booked under your MC,", "with your OK on every load."],
   ["Every broker checked on FMCSA", "before I book."],
@@ -63,6 +64,13 @@ export default function Home() {
       <p style={{ color: "#4b5568", fontSize: 16, lineHeight: 1.6, marginBottom: 20, maxWidth: 560 }}>
         Check brokers, watch your authority and keep your documents in one place. Free, no subscription, no account needed to start.
       </p>
+      <a
+        href="/dispatch"
+        style={{ display: "block", background: "#fef7ea", border: "1px solid #f5a623", borderRadius: 12, padding: "14px 16px", marginBottom: 20, textDecoration: "none", color: "#14181f", fontSize: 15, lineHeight: 1.5 }}
+      >
+        <b>Need a dispatcher?</b> Work with a Navy veteran who&apos;s held a CDL for over 20 years. Your first load is free.{" "}
+        <span style={{ color: "#92400e", fontWeight: 700 }}>See how it works →</span>
+      </a>
       <div
         style={{
           display: "grid",

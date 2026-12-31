@@ -30,6 +30,7 @@ export default function DispatchHome() {
         <p style={{ fontSize: 20, fontWeight: 700, margin: "0 0 10px" }}>Dispatch for cargo van owner-operators. Your first load is free.</p>
         <ul style={{ listStyle: "none", padding: 0, margin: "0 0 16px", fontSize: 17, lineHeight: 1.7 }}>
           <li>✓ <b>First load free</b>, then $100 a week + 5% per load</li>
+          <li>✓ <b>Class A CDL holder for over 20 years</b>, Navy veteran</li>
           <li>✓ Loads you can legally finish, and no surprises at pickup</li>
           <li>✓ I keep you looking good to brokers</li>
           <li>✓ You approve every load before it&apos;s booked</li>
@@ -57,8 +58,8 @@ export default function DispatchHome() {
         </h2>
         <Ornament />
         <p>
-          My name is Rob Ariano. I grew up on a loading dock, started delivering at 14, spent two
-          years in the Navy blocking and bracing loads on flatbed trucks, and worked the routes and the warehouse for a beverage distributor until I was 44. Along the way I earned a bachelor&apos;s and a master&apos;s in Information Technology, the master&apos;s in Project Management. Now I dispatch for
+          My name is Rob Ariano. I&apos;ve held a CDL for over 20 years. I grew up on a loading dock, started delivering at 14, spent two
+          years in the Navy blocking and bracing loads on flatbed trucks, and worked the routes and the warehouse for a beverage distributor until I was 44. Along the way I earned a bachelor&apos;s and a master&apos;s in Information Technology, with the master&apos;s focused on project management. Now I dispatch for
           owner-operators, and I run your truck the way I&apos;d want mine run.
         </p>
       </div>
@@ -69,8 +70,8 @@ export default function DispatchHome() {
         <p className="swd-eyebrow">In her name</p>
         <h3 id="h-promise">Alfreda&apos;s Promise</h3>
         <p>
-          Your first load is on me. Every new client gets their first load with no dispatch fee and no strings
-          attached, in honor of my mom. After that it&apos;s $100 a week plus 5% of each
+          Your first load is on me. Every new client gets their first load with no dispatch fee,
+          in honor of my mom. After that it&apos;s $100 a week plus 5% of each
           load, with the 5% paid after you&apos;re paid. I keep a limited number of spots each month so every truck gets my full attention.
         </p>
         <p className="swd-note">
@@ -134,7 +135,7 @@ export default function DispatchHome() {
             ["Coverage checked, truck by truck", "Before your first load I confirm with your insurance agent which trucks (by VIN) and which drivers are on your policy. New truck or new driver? They go on the policy first, then they run loads. It protects you, your authority and your broker relationships."],
             ["You approve every load", "I send you the details first. Nothing gets booked without your yes."],
             ["Your authority watched every day", "Every client gets Authority Watch free: a check of your FMCSA status every morning, with an alert if a Motus glitch or insurance mix-up shuts your authority off. No finding out at a pickup."],
-            ["Planned around your hours and your ELD", "I watch your available hours so every load fits legally and gets you home on time, with no running out of clock halfway there. I also make sure your ELD is on FMCSA's approved list, so it never gets you put out of service. I've driven commercial routes myself."],
+            ["Planned around your hours and your ELD", "I watch your available hours so every load fits legally, with no running out of clock halfway there. I also make sure your ELD is on FMCSA's approved list, so it never gets you put out of service. I've driven commercial routes myself."],
             ["Cargo vans first, plus hotshot, box truck, dry van, reefer, flatbed and step deck", "New authority? I know which brokers work with new carriers, handle the setup paperwork, and open up the bigger brokers once you pass 90 days."],
           ].map(([t, d]) => (
             <div className="swd-svc" key={t}>
