@@ -12,7 +12,7 @@ export default function About() {
   return (
     <div style={{ maxWidth: 720 }}>
       <h1 style={{ color: "#14181f", marginBottom: 8 }}>About Nightlane</h1>
-      <p style={{ ...p, color: "#6b7280" }}>Built by Rob Ariano, a Navy veteran who has spent his life around freight.</p>
+      <p style={{ ...p, color: "#6b7280" }}>Built by Rob Ariano, a Navy veteran and Class A CDL holder who spent 11 years on the routes and in the warehouse for a beverage distributor.</p>
       <p style={p}>
         I have a bachelor&apos;s in Information Technology (network administration) and a master&apos;s in Information
         Technology (project management) from Purdue University Global, plus doctoral coursework in business

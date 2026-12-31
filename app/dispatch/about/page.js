@@ -76,6 +76,8 @@ export default function DispatchAbout() {
         <dl className="swd-facts">
           <dt>Background</dt>
           <dd>U.S. Navy veteran</dd>
+          <dt>License</dt>
+          <dd>Class A CDL, held for over 20 years</dd>
           <dt>Education</dt>
           <dd>B.S. in Information Technology (Network Administration) and M.S. in Information Technology (Project Management), Purdue University Global; doctoral coursework in business management, Capella University</dd>
           <dt>Experience</dt>
