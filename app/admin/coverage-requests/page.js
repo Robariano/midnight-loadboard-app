@@ -8,7 +8,7 @@ const input = { padding: "8px 10px", fontSize: 14, borderRadius: 6, border: "1px
 
 // Dispatcher fills in the broker's minimums; the carrier gets the approve link by text.
 function NewForBroker({ onDone }) {
-  const [f, setF] = useState({ request: "", dot: "4523542", liability: "1000000", cargo: "100000", through: "", contact: "" });
+  const [f, setF] = useState({ request: "", dot: "", liability: "1000000", cargo: "100000", through: "", contact: "" });
   const [saving, setSaving] = useState(false);
   const [err, setErr] = useState(null);
   const set = (k) => (e) => setF({ ...f, [k]: e.target.value });
@@ -25,7 +25,7 @@ Only for a real broker you're booking with, at the minimums they asked for.`)) r
     const d = await res.json().catch(() => ({}));
     setSaving(false);
     if (!res.ok) return setErr(d.error || "Couldn't save.");
-    setF({ ...f, request: "", through: "", contact: "" });
+    setF({ ...f, request: "", dot: "", through: "", contact: "" });
     onDone();
   }
   return (
@@ -33,13 +33,13 @@ Only for a real broker you're booking with, at the minimums they asked for.`)) r
       <b style={{ color: "#14181f" }}>New request for a broker (you fill it in, the carrier approves it from a text)</b>
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))", gap: 8, marginTop: 8 }}>
         <label style={{ fontSize: 12, color: "#374151" }}>Request name (broker + load)<input style={input} value={f.request} onChange={set("request")} placeholder="Swick Logistics order 524584" /></label>
-        <label style={{ fontSize: 12, color: "#374151" }}>Carrier DOT<input style={input} value={f.dot} onChange={set("dot")} /></label>
+        <label style={{ fontSize: 12, color: "#374151" }}>Carrier DOT<input style={input} value={f.dot} onChange={set("dot")} placeholder="Type the carrier's DOT" /></label>
         <label style={{ fontSize: 12, color: "#374151" }}>Min. liability ($)<input style={input} value={f.liability} onChange={set("liability")} /></label>
         <label style={{ fontSize: 12, color: "#374151" }}>Min. cargo ($)<input style={input} value={f.cargo} onChange={set("cargo")} /></label>
         <label style={{ fontSize: 12, color: "#374151" }}>Covered through (delivery date)<input type="date" style={input} value={f.through} onChange={set("through")} /></label>
         <label style={{ fontSize: 12, color: "#374151" }}>Broker email (optional, gets the answer link)<input style={input} value={f.contact} onChange={set("contact")} placeholder="broker@company.com" /></label>
       </div>
-      <button type="submit" disabled={saving || !f.request.trim() || !f.through} style={{ marginTop: 8, padding: "8px 14px", fontSize: 14, borderRadius: 6, border: "none", background: "#166534", color: "#fff", fontWeight: 700, cursor: "pointer", opacity: f.request.trim() && f.through ? 1 : 0.5 }}>
+      <button type="submit" disabled={saving || !f.request.trim() || !f.dot.trim() || !f.through} style={{ marginTop: 8, padding: "8px 14px", fontSize: 14, borderRadius: 6, border: "none", background: "#166534", color: "#fff", fontWeight: 700, cursor: "pointer", opacity: f.request.trim() && f.dot.trim() && f.through ? 1 : 0.5 }}>
         {saving ? "Saving…" : "Create and text the carrier"}
       </button>
       {err && <p style={{ color: "#991b1b", fontSize: 13, margin: "6px 0 0" }}>{err}</p>}
