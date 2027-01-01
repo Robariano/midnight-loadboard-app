@@ -1,8 +1,16 @@
 import { lookupCarrierByDot, lookupCarrierByMc, searchCarriersByName } from "../../../lib/fmcsa";
 import { checkRateLimit } from "../../../lib/rate-limit";
 import { recordCheckIfNeeded } from "../../../lib/cardanoRecord";
+import { isAdminRequest } from "../../../lib/admin-auth";
+import { getServiceClient } from "../../../lib/supabase";
+import { isRealCompany, logCheck } from "../../../lib/checkLog";
 
 export const runtime = "nodejs";
+
+// For the Check Log: Rob's own checks (logged in to admin) vs everyone else's.
+const sourceOf = (req) => {
+  try { return isAdminRequest(req) ? "admin" : "website"; } catch { return "website"; }
+};
 
 // Public broker/carrier lookup - anyone can check whether a DOT or MC
 // number belongs to a real, active entity on file with FMCSA. Reuses the
@@ -50,7 +58,9 @@ export async function POST(req) {
       ? await lookupCarrierByDot(dotNumber)
       : await lookupCarrierByMc(mcNumber);
 
-    if (!snapshot) {
+    await logCheck(getServiceClient(), { source: sourceOf(req), dot: dotNumber, mc: mcNumber, snapshot });
+
+    if (!isRealCompany(snapshot)) {
       return Response.json(
         { error: `No FMCSA record found for ${dotNumber ? "DOT " + dotNumber : "MC " + mcNumber}. Double-check the number.` },
         { status: 404 }
